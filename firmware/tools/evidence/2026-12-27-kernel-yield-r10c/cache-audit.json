@@ -1,0 +1,188 @@
+{
+  "completed": true,
+  "scope": "Reachable CFG blocks of project TX ISR roots; standard SDK ISR support and selected encoder implementation retained; valid API/data paths, not arbitrary future callbacks",
+  "symbols": {
+    "__wrap_xTaskGetTickCount": {
+      "address": 1077376616,
+      "bytes": 82,
+      "kind": "T"
+    },
+    "encode": {
+      "address": 1077413696,
+      "bytes": 62,
+      "kind": "t"
+    },
+    "copy_word": {
+      "address": 1077413656,
+      "bytes": 40,
+      "kind": "t"
+    },
+    "reset_encoder": {
+      "address": 1077413824,
+      "bytes": 29,
+      "kind": "t"
+    },
+    "on_sent": {
+      "address": 1077413760,
+      "bytes": 61,
+      "kind": "t"
+    },
+    "pulse_stream_encode": {
+      "address": 1077413964,
+      "bytes": 210,
+      "kind": "T"
+    },
+    "stream_half": {
+      "address": 1077414176,
+      "bytes": 85,
+      "kind": "t"
+    },
+    "rmt_encode_bytes": {
+      "address": 1077404588,
+      "bytes": 364,
+      "kind": "t"
+    },
+    "rmt_encode_copy": {
+      "address": 1077404952,
+      "bytes": 238,
+      "kind": "t"
+    },
+    "rmt_encoder_reset": {
+      "address": 1077414948,
+      "bytes": 47,
+      "kind": "T"
+    },
+    "rmt_tx_default_isr": {
+      "address": 1077417000,
+      "bytes": 108,
+      "kind": "t"
+    }
+  },
+  "calls": {
+    "__wrap_xTaskGetTickCount": [
+      {
+        "target": "xTaskGetTickCount",
+        "address": "0x4038773c"
+      },
+      {
+        "target": "xPortInIsrContext",
+        "address": "0x40385f2c"
+      },
+      {
+        "target": "xTaskGetCurrentTaskHandle",
+        "address": "0x403881d8"
+      },
+      {
+        "target": "esp_timer_get_time",
+        "address": "0x403774c8"
+      },
+      {
+        "target": "vTaskPrioritySet",
+        "address": "0x40388218"
+      }
+    ],
+    "encode": [
+      {
+        "target": "pulse_stream_encode",
+        "address": "0x4038084c"
+      }
+    ],
+    "copy_word": [],
+    "reset_encoder": [
+      {
+        "target": "rmt_encoder_reset",
+        "address": "0x40380c24"
+      }
+    ],
+    "on_sent": [
+      {
+        "target": "xPortEnterCriticalTimeout",
+        "address": "0x40385f50"
+      },
+      {
+        "target": "vPortExitCritical",
+        "address": "0x403860a0"
+      },
+      {
+        "target": "vTaskGenericNotifyGiveFromISR",
+        "address": "0x403891d0"
+      }
+    ],
+    "pulse_stream_encode": [
+      {
+        "target": "stream_half",
+        "address": "0x40380920"
+      },
+      {
+        "target": "stream_half",
+        "address": "0x40380920"
+      },
+      {
+        "target": "stream_half",
+        "address": "0x40380920"
+      },
+      {
+        "target": "stream_half",
+        "address": "0x40380920"
+      }
+    ],
+    "stream_half": []
+  },
+  "indirect_calls": {
+    "__wrap_xTaskGetTickCount": [],
+    "encode": [],
+    "copy_word": [
+      "0x4038072b"
+    ],
+    "reset_encoder": [],
+    "on_sent": [],
+    "pulse_stream_encode": [
+      "0x403808ba"
+    ],
+    "stream_half": []
+  },
+  "literal_addresses": {
+    "__wrap_xTaskGetTickCount": [
+      "40374724",
+      "40374728",
+      "4037472c",
+      "40374730"
+    ],
+    "encode": [
+      "40374a84"
+    ],
+    "copy_word": [],
+    "reset_encoder": [],
+    "on_sent": [
+      "40374a88",
+      "40374a8c"
+    ],
+    "pulse_stream_encode": [],
+    "stream_half": [
+      "40374aa0"
+    ]
+  },
+  "relaxed_wrapper_extents": {
+    "__wrap_xTaskGetTickCount": {
+      "nm_end": "0x403776ba",
+      "next_function": "0x403776bc"
+    }
+  },
+  "reset_symbol": {
+    "address": 1070216540,
+    "bytes": 4,
+    "kind": "d"
+  },
+  "inlined_helpers": [
+    "pulse_stream_init",
+    "pulse_stream_next"
+  ],
+  "indirect_call_contract": "copy_word calls SDK internal copy encoder; pulse_stream_encode calls private copy_word sink; all active TX data in static internal pools/jobs; no flash/PSRAM payload",
+  "sdk_flags": {
+    "CONFIG_RMT_ENCODER_FUNC_IN_IRAM": "y",
+    "CONFIG_RMT_TX_ISR_HANDLER_IN_IRAM": "y",
+    "CONFIG_RMT_RX_ISR_HANDLER_IN_IRAM": "y",
+    "CONFIG_RMT_TX_ISR_CACHE_SAFE": "y",
+    "CONFIG_RMT_OBJ_CACHE_SAFE": "y"
+  }
+}

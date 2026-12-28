@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "scope": "Entry and explicit Core1 branch target disassembled separately; Core1 calls wrapper, wrapper calls original exactly once with return preserved; diagnostic decision store precedes final MEMW/end timestamp. No SDK source edited",
+  "symbols": {
+    "__wrap_xTaskIncrementTickOtherCores": [
+      "0x403803f4",
+      34
+    ],
+    "xPortSysTickHandler": [
+      "0x40386614",
+      39
+    ],
+    "xTaskIncrementTickOtherCores": [
+      "0x40389390",
+      122
+    ]
+  },
+  "assemblies": {
+    "entry": "\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/timer-kernel-yield-r10c5-2026-12-27/sdk-board/backbone.elf:     file format elf32-xtensa-le\n\n\nDisassembly of section .iram0.text:\n\n40386614 <xPortSysTickHandler>:\n40386614:\t004136        \tentry\ta1, 32\n40386617:\tfe9965        \tcall8\t40384fac <esp_vApplicationTickHook>\n4038661a:\t03eb80        \trsr.prid\ta8\n4038661d:\t048d80        \textui\ta8, a8, 13, 1\n40386620:\t009856        \tbnez\ta8, 4038662d <xPortSysTickHandler+0x19>\n40386623:\t011da5        \tcall8\t403877fc <xTaskIncrementTick>\n40386626:\t0a2d      \tmov.n\ta2, a10\n40386628:\t0001c6        \tj\t40386633 <xPortSysTickHandler+0x1f>\n4038662b:\t650000        \textui\ta0, a0, 16, 7\n4038662e:\tf9dc      \tbnez.n\ta9, 40386651 <SysTickIsrHandler+0x15>\n40386630:\t202aa0        \tor\ta2, a10, a10\n40386633:\t002216        \tbeqz\ta2, 40386639 <xPortSysTickHandler+0x25>\n40386636:\tffb665        \tcall8\t4038619c <_frxt_setup_switch>\n40386639:\tf01d      \tretw.n\n",
+    "core1_branch": "\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/timer-kernel-yield-r10c5-2026-12-27/sdk-board/backbone.elf:     file format elf32-xtensa-le\n\n\nDisassembly of section .iram0.text:\n\n4038662d <xPortSysTickHandler+0x19>:\n4038662d:\tf9dc65        \tcall8\t403803f4 <__wrap_xTaskIncrementTickOtherCores>\n40386630:\t202aa0        \tor\ta2, a10, a10\n40386633:\t002216        \tbeqz\ta2, 40386639 <xPortSysTickHandler+0x25>\n40386636:\tffb665        \tcall8\t4038619c <_frxt_setup_switch>\n40386639:\tf01d      \tretw.n\n",
+    "wrapper": "\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/timer-kernel-yield-r10c5-2026-12-27/sdk-board/backbone.elf:     file format elf32-xtensa-le\n\n\nDisassembly of section .iram0.text:\n\n403803f4 <__wrap_xTaskIncrementTickOtherCores>:\n403803f4:\t004136        \tentry\ta1, 32\n403803f7:\t03ea80        \trsr.ccount\ta8\n403803fa:\td19571        \tl32r\ta7, 40374a50 <_iram_text_start+0x64c> (3fca9dbc <sbb_native_timer_state>)\n403803fd:\t0020c0        \tmemw\n40380400:\t046782        \ts32i\ta8, a7, 16\n40380403:\t08f8e5        \tcall8\t40389390 <xTaskIncrementTickOtherCores>\n40380406:\t202aa0        \tor\ta2, a10, a10\n40380409:\t0767a2        \ts32i\ta10, a7, 28\n4038040c:\t03ea80        \trsr.ccount\ta8\n4038040f:\t0020c0        \tmemw\n40380412:\t5789      \ts32i.n\ta8, a7, 20\n40380414:\tf01d      \tretw.n\n"
+  }
+}

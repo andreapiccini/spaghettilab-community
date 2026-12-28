@@ -162,3 +162,90 @@ memcpy/memsetsonoicallcondivisigiàpresenti,controllare avvio/protezioni/cleanup
 Delegaarchitetturaleutentevalida;preferirequestapiccolaumentotemporaneo a
 cambiareilpercorsoosservatoperinseguireunaframearbitraria. Restano8KiBIRAM e
 4KiBdati comeprima. DefaultsondaOFF,ritornonormaleesatto5f91.
+
+
+## R10b — durata kernel e persistenza appaiate
+
+Prima di correggere:misurare la routine xTaskIncrementTickOtherCores,non soltanto
+un punto prima delkernel. È definita in tasks.c e chiamata da port_systick.c:
+provare linker --wrap sull'undefinedreference e verificare sulcallsite finale.
+Ilwrapper registra CCOUNTprima/dopo e chiama lafunzioneoriginale esattamenteuna
+volta,preservando ilvalore ritornato. NessunSDKmodificato,IRQsbloccate,nessun
+hookaggiuntivoregistrato. Singolersr.ccount perconfine;contare l'interowrapper
+IRAM+letterali+padding. Se nonentra8192B noncaricare.
+
+Nellostessominuto registrare due soli timestamp hal_time_us attorno algruppo
+SHA/nome/slot inPM_TRIAL_OK (CommCore0). Seqlockdiagnostico consnapshotdopoStop,
+nessunpayload,nome,chiave ocredenzialenelreport. Ilbloccocontiene lemedesime3
+settings_write,nellostessoordine econstessipercorsierrori/rollback. Nessunarichiesta
+di ritardarle o sopprimerle. Ilreportconfrontaintervallo complessivopersistenza
+con ciascunpicco:non èancora una misura esclusiva disingola flashAPI.
+
+Reportversion4,617word:25header e8record74. Uncampoperrecord è ilterminekernel;
+header aggiunge massimo kernel,begin/end/seqpersistenza,prioritàRuntime eTmrSvc
+eaffinitàTmrSvc,letteSDKdopoStop. Stessobracketorologio eflagambiguitàR10.
+KernelEnd→clock restaseparato dalla duratainternakernel. Contare ancheroutine
+kernel lunghe senzapicchi;nessunfiltro dei tempiVM. Statici≤4096B,frameobserver
+Runtimeaggiuntive≤128Bdirette ewrapperIRQ≤64Bdiretti,stackallocati invariati.
+
+Solo diagnosi60s sufixturefd32c056/radioREADY,versione/count/duplicatiprovati,
+nessunJTAG. RitornoR9esatto5f91SDK/guard,poiarchivio e sorgentenormale. Non
+implementarepinning/priorità/compiler/masking finché questa misura non distingue
+kernel,cambio ditask/prefisso e finalizzazione. Autorizzazionetiming giàvalida.
+
+
+## R10c — registrare la decisione di cambio task
+
+R10b38.859attese/media7,018837/max34;kernel1µs nei massimi33–34,25–28µs dopo
+ilritornokernel. Massimokernelcampionato5,5375µs,Runtimepriorità1/TmrSvc1 senza
+affinità. Persistenza3settings_write7571µs a5s,nessuno degli8massimi la interseca;
+non è ricomparso796. L'intervallopersistenza è misurato,ma la causalità796nonè
+ancoraprovata. Iltempo nonè attribuibile alla sola routinekernel.
+
+Aggiungere alwrapper la sola copia delvalore ritornato xSwitchRequired e
+conservarla nelrecord dello stesso tick. Noncambiare ilreturnoriginale né lo
+SDK. La fonte xPortSysTickHandler chiama portYIELD_FROM_ISR quando quelreturn
+è diverso da0. Prima di fare untestpriorità/affinità verificare questa decisione
+sugli eventi maggiori. Version5,625word(25header+8record75),report+32B,entro
+4096Bdati,medesimi frame ecap8192IRAM;se ilnuovo store nonentra,nonflashare.
+Stessa fixture/radio/60s ebracketambigui contati,normalR9restorataSDK/guard.
+NessunmaskIRQ o modificafunzionale/autorizzazionenuova. È diagnosi,nonpromozione.
+
+
+R10c audit8195B,3oltrecap:NONcaricata. R10c2 dichiara ilsolo slotdiagnostico
+irqSerial(kernelYield) come atomic_uint32 allineato eusa store/loadrelaxed,
+invece delgenerico volatile conbarriera MEMW nonnecessaria persingoloCore1.
+Èunoggettoatomicoreale,nonuncast. La decisione ècopiatadopo ilkernel e letta
+nelRuntime dellostessoCore;timerbegin/end eflagfuture continuano a invalidare
+le coppie attraversate daun'altrainterruzione. Nessuna protezione/lock/IRQ del
+firmware cambia. Assertdimensione4B;nonrinunciare a coerenza/metadati per3B.
+Verificare codicegenerato ericalcolarecap8192,nessunflash seoltre.
+
+
+R10c2atomic produce8199B,NONcaricata:nonha ridotto ilcodiceXtensa eintroduce
+unletterale inpiù. R10c3ripristina lo slotvolatile32Core1 come tutti glialtri
+snapshotISRdelprobe;nessuncast o oggettoatomicofinto. Solo sulwrapperdiagnostico
+applica ilprofiloGCCOs peristruzionicompatte,invece dell'O2delprogetto. Ilbody
+rimaneCconunachiamataoriginale;controllaredisassembly/return/storeprima del
+caricamento. GliSDK eicompilatoriflagdelprogettorestano invariati;èunattributo
+solodell'osservatore,nonunanuovaottimizzazioneadottata. Cap8192immutato.
+
+
+R10c3NONcaricata8199B:ilformatteravevaspezzatolastoreatomicaduerighe e larimozione
+nonl'avevacorrisposta. Ilgettereraturnatovolatile,ma lastoreeraancoraatomicmacro;
+quella build nonprova ilplainstoreOsdescritto. R10c4ripristinalastorevolatilereale
+conassertsostituzione,stessa revisionedi piazzamentoOs. Nessunesitosullascheda
+ereditatodal tentativoerrato;nessunfilediauditallargatopersuperarecap.
+
+
+R10c4plainOs8195B,NONcaricata. R10c5 sostituisce solo lastore delnuovovalore
+osservatore con unsingolo s32iXtensa allineato,clobbermemory eoffsetofstatico.
+Legittimo solo inquestawrapperISRCore1:lettoreRuntimeCore1 nonpuòeseguire fra
+le storesISR;la successivastorevolatilekernelEnd contiene giàMEMW eordina
+anchequestometadato prima delritornoISR. Inlettura volatile la coerenza delword
+allineato restainvariata; nessunaltroCorelegge irqSerial. Nonèunamodificadelle
+primitiveKernel o disincronizzazionedelprodotto. AssertBaseType_t32 eoffset%4=0,
+disassemblyverifica unS32I senzaMEMWintermedio,conMEMW prima ditimestampEnd;
+chiamata/returnoriginali intatti. Nonusarequestometodo perstato condivisofunzionale.
+Compilare/verificare cap8192;seancoraoltre fermarequestavia,nienteulteriori
+cambi aifilefunzionaliperfarentrareunasondata. SondaOFFdefault,normaleR9intatta.

@@ -1,5 +1,13 @@
 # Timer: cause accertate, TODO e piano delle modifiche
 
+> **Stato corrente:** candidato normale R9 (5f91fa98), media7,000866µs,
+> massimo36µs in82.019attese. Il target è **media e massimo osservato entrambi
+> strettamente sotto10µs**: media raggiunta, massimo aperto. Le sonde temporanee
+> sono conservate separatamente e non sono risultati del profilo normale.
+> Ultimo ripristino normale confermatoSDK eguard70,boot742/crash0.
+> I paragrafi iniziali successivi sono cronologia; prevale questo stato.
+
+
 > **Ciclo atomico in corso, non chiuso.** R5 risvegli a bit non adottata: un picco aggiuntivo da 1.440 µs nella ripetizione. R6 debug inattivo confermata in due minuti e regressioni mirate; normale `5c8a232e`, media 7,062453 µs, massimo 53 µs, 1.145 eventi oltre 10 su 78.827. CPU aggregata 89,972%, sostanzialmente uguale al controllo R3 contemporaneo; lavoro utile +2,17%. Nessuna RAM statica aggiunta. Guard fresco passato, boot 732, crash 0. Il residuo richiede nuova localizzazione sul candidato, senza chiudere l'obiettivo sotto 10 µs.
 
 ## Stato attuale
@@ -259,3 +267,45 @@ R10rimossa: R9normale5f91esatta ripristinata e confermataSDK,guard60PASS,
 boot738/crash0/Standby/vuoto/16FREE/radioOFF/INFO. NessunJTAG. Evidenze in
 `tools/evidence/2026-12-27-tick-pair-r10`. Ilciclo resta aperto: misurare il lavoro
 interno delkernel e l'intervallo di persistenza prima di scegliere la correzione.
+
+
+## R10b/R10c — separati kernel, decisione e persistenza
+
+R10b ha38.859attese e massimo34µs. Nei picchi33–34 il lavoro della routine
+`xTaskIncrementTickOtherCores` dura circa1µs:restano25–28µs dopo il suo ritorno.
+Il massimo campionato della routine è5,54µs. Questo esclude che l'intero ritardo
+osservato sia il lock all'interno di quella routine. Non esclude altre attività
+nella coda dell'interrupt o nel percorso della VM.
+
+R10c registra anche la decisione restituita dalla medesima routine:38.981attese,
+media7,017778µs,max32µs,394oltre10. **Sette degli otto massimi hanno l'ultimo tick
+lontano e nessuna richiesta di cambio task.** In un caso26µs iltick vicino
+richiede invece un cambio;è una classe diversa. Non modificare le priorità
+per attribuzione generica di tutti i massimi al cambio task.
+
+Le3scritture di conferma del programma durano7.571 e7.749µs complessivi nei due
+minuti. Nessuno degli otto massimi di ciascun minuto interseca quell'intervallo.
+Il796della sonda precedente non è ricomparso: la causa resta aperta,senza filtrare
+l'avvio iniziale o dichiararlo risolto.
+
+SDK metadata:Runtimepriorità1,TmrSvcpriorità1,daemon senzaaffinità. Nessuna
+priorità,affinità o routine SDK è stata cambiata. Le sonde richiamano l'originale
+una volta e sono rimosse dal sorgente attivo;normalR9 ripristinataSDK/guard70,
+boot742/crash0/Standby/vuoto/16FREE/radioOFF/INFO. Il piccolo assembler per la
+sola copia del metadato nella sondaR10c non fa parte del firmware normale.
+
+## Vincoli riconfermati dall'utente e confronto Obsidian
+
+L'utente riconferma:funzioni previste invariate,documentazione completa e
+resoconto finale delle modifiche architetturali;target medio e massimo<10µs.
+Rilette nelvault `VAULT_ARCHITETTURA_FIRMWARE` le pagine contesti_esecuzione,
+flussi_5_esecuzione,dati_8_servizi,backlog_e3_interprete_scheduler e guida corrente.
+Restano invariati servizi/argomenti/errori,32contesti,1.000istruzioni perturno
+logico,isolamento,comandi ai confini delturno,prova5s/persistenza/rollback,
+Safety proprietaria I2C e gruppo sistema separato dalgruppo utente.
+
+Ilvault contiene anche i valori iniziali del12dicembre;la sua guida rinvia al
+checkout e alle approvazioni registrate per lo stato corrente. Non riscrivere
+quelle specifiche né annullare modifiche già approvate per un confronto con una
+pagina storica. Le eventuali nuove revisioni di risorse o contratti saranno
+registrate singolarmente,con funzioni preservate e verifiche reali.

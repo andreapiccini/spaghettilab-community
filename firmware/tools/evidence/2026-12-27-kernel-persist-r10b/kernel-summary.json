@@ -1,0 +1,349 @@
+{
+  "header": {
+    "version": 4,
+    "frozen": 1,
+    "seen": 38859,
+    "unmatched": 735,
+    "invalid": 739,
+    "early": 0,
+    "over10": 393,
+    "over40": 0,
+    "over80": 0,
+    "over100": 0,
+    "all_tick_within40": 1440,
+    "late_tick_within40": 274,
+    "late_tick_other": 119,
+    "clock_span_over2": 35,
+    "max_clock_span_cycles": 6429,
+    "late_tick_before_due": 4,
+    "late_tick_after_due": 269,
+    "late_tick_ambiguous": 1,
+    "max_kernel_span_cycles": 1329,
+    "persist_start": 13901004,
+    "persist_end": 13908575,
+    "persist_sequence": 2,
+    "runtime_priority": 1,
+    "timer_priority": 1,
+    "timer_affinity": 2147483647
+  },
+  "scope": "Version4: original Core1 kernel routine begin/end, not GPTimer IRQ or whole ISR; readyCycles is BEFORE clock, valueCycles AFTER clock. Tick relative value has clock bracket plus1us uncertainty. Inclusive intervals not exclusive ISR CPU cost.",
+  "peaks": [
+    {
+      "extra": 34,
+      "due": 16444353,
+      "value": 16444387,
+      "value_cycles": 4015387297,
+      "tick_cycles": 4015380176,
+      "tick_phase": 4,
+      "before_clock_cycles": 4015387070,
+      "count": 0,
+      "flags": 0,
+      "kernel_end_cycles": 4015380412,
+      "clock_span_us": 0.9458333333333333,
+      "tick_relative_us": 4.329166666666666,
+      "tick_relative_uncertainty_us": 1.9458333333333333,
+      "kernel_span_us": 0.9833333333333333,
+      "kernel_end_relative_us": 5.3125,
+      "kernel_to_clock_us": 27.741666666666667,
+      "persist_start_relative_us": -2543349,
+      "persist_end_relative_us": -2535778,
+      "persist_overlap": false,
+      "segments": [
+        {
+          "phase": 4,
+          "name": "Scheduler",
+          "start_us": 4.329166666666666,
+          "end_us": 34.0,
+          "wall_us": 29.670833333333334
+        }
+      ]
+    },
+    {
+      "extra": 33,
+      "due": 35413352,
+      "value": 35413385,
+      "value_cycles": 4272979317,
+      "tick_cycles": 4272972862,
+      "tick_phase": 13,
+      "before_clock_cycles": 4272979088,
+      "count": 0,
+      "flags": 0,
+      "kernel_end_cycles": 4272973098,
+      "clock_span_us": 0.9541666666666667,
+      "tick_relative_us": 6.104166666666668,
+      "tick_relative_uncertainty_us": 1.9541666666666666,
+      "kernel_span_us": 0.9833333333333333,
+      "kernel_end_relative_us": 7.087499999999999,
+      "kernel_to_clock_us": 24.958333333333332,
+      "persist_start_relative_us": -21512348,
+      "persist_end_relative_us": -21504777,
+      "persist_overlap": false,
+      "segments": [
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 6.104166666666668,
+          "end_us": 33.0,
+          "wall_us": 26.895833333333332
+        }
+      ]
+    },
+    {
+      "extra": 33,
+      "due": 37674353,
+      "value": 37674386,
+      "value_cycles": 520652339,
+      "tick_cycles": 520645604,
+      "tick_phase": 4,
+      "before_clock_cycles": 520652112,
+      "count": 0,
+      "flags": 0,
+      "kernel_end_cycles": 520645841,
+      "clock_span_us": 0.9458333333333333,
+      "tick_relative_us": 4.9375,
+      "tick_relative_uncertainty_us": 1.9458333333333333,
+      "kernel_span_us": 0.9875,
+      "kernel_end_relative_us": 5.925000000000001,
+      "kernel_to_clock_us": 26.129166666666666,
+      "persist_start_relative_us": -23773349,
+      "persist_end_relative_us": -23765778,
+      "persist_overlap": false,
+      "segments": [
+        {
+          "phase": 4,
+          "name": "Scheduler",
+          "start_us": 4.9375,
+          "end_us": 33.0,
+          "wall_us": 28.0625
+        }
+      ]
+    },
+    {
+      "extra": 33,
+      "due": 60182620,
+      "value": 60182653,
+      "value_cycles": 1627669135,
+      "tick_cycles": 1627598342,
+      "tick_phase": 4,
+      "before_clock_cycles": 1627668888,
+      "count": 0,
+      "flags": 0,
+      "kernel_end_cycles": 1627598578,
+      "clock_span_us": 1.0291666666666666,
+      "tick_relative_us": -261.97083333333336,
+      "tick_relative_uncertainty_us": 2.029166666666667,
+      "kernel_span_us": 0.9833333333333333,
+      "kernel_end_relative_us": -260.9875,
+      "kernel_to_clock_us": 292.9583333333333,
+      "persist_start_relative_us": -46281616,
+      "persist_end_relative_us": -46274045,
+      "persist_overlap": false,
+      "segments": [
+        {
+          "phase": 4,
+          "name": "Scheduler",
+          "start_us": -261.97083333333336,
+          "end_us": 33.0,
+          "wall_us": 294.97083333333336
+        }
+      ]
+    },
+    {
+      "extra": 32,
+      "due": 30665353,
+      "value": 30665385,
+      "value_cycles": 3133459497,
+      "tick_cycles": 3133452823,
+      "tick_phase": 4,
+      "before_clock_cycles": 3133459266,
+      "count": 0,
+      "flags": 0,
+      "kernel_end_cycles": 3133453059,
+      "clock_span_us": 0.9625,
+      "tick_relative_us": 4.191666666666666,
+      "tick_relative_uncertainty_us": 1.9625,
+      "kernel_span_us": 0.9833333333333333,
+      "kernel_end_relative_us": 5.175000000000001,
+      "kernel_to_clock_us": 25.8625,
+      "persist_start_relative_us": -16764349,
+      "persist_end_relative_us": -16756778,
+      "persist_overlap": false,
+      "segments": [
+        {
+          "phase": 4,
+          "name": "Scheduler",
+          "start_us": 4.191666666666666,
+          "end_us": 32.0,
+          "wall_us": 27.808333333333334
+        }
+      ]
+    },
+    {
+      "extra": 32,
+      "due": 41258349,
+      "value": 41258381,
+      "value_cycles": 1380811240,
+      "tick_cycles": 1380805635,
+      "tick_phase": 13,
+      "before_clock_cycles": 1380804811,
+      "count": 0,
+      "flags": 25,
+      "kernel_end_cycles": 1380805871,
+      "clock_span_us": 26.7875,
+      "tick_relative_us": 8.645833333333332,
+      "tick_relative_uncertainty_us": 27.7875,
+      "kernel_span_us": 0.9833333333333333,
+      "kernel_end_relative_us": 9.629166666666666,
+      "kernel_to_clock_us": 17895692.65,
+      "persist_start_relative_us": -27357345,
+      "persist_end_relative_us": -27349774,
+      "persist_overlap": false,
+      "segments": [
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 8.645833333333332,
+          "end_us": 32.0,
+          "wall_us": 23.354166666666668
+        }
+      ]
+    },
+    {
+      "extra": 31,
+      "due": 46263542,
+      "value": 46263573,
+      "value_cycles": 2582057318,
+      "tick_cycles": 2582005584,
+      "tick_phase": 4,
+      "before_clock_cycles": 2582057071,
+      "count": 3,
+      "flags": 0,
+      "kernel_end_cycles": 2582005820,
+      "clock_span_us": 1.0291666666666666,
+      "tick_relative_us": -184.55833333333334,
+      "tick_relative_uncertainty_us": 2.029166666666667,
+      "kernel_span_us": 0.9833333333333333,
+      "kernel_end_relative_us": -183.575,
+      "kernel_to_clock_us": 213.54583333333332,
+      "persist_start_relative_us": -32362538,
+      "persist_end_relative_us": -32354967,
+      "persist_overlap": false,
+      "segments": [
+        {
+          "phase": 4,
+          "name": "Scheduler",
+          "start_us": -184.55833333333334,
+          "end_us": -82.07916666666667,
+          "wall_us": 102.47916666666667
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": -82.07916666666667,
+          "end_us": -59.37083333333334,
+          "wall_us": 22.70833333333333
+        },
+        {
+          "phase": 2,
+          "name": "Registry",
+          "start_us": -59.37083333333334,
+          "end_us": 21.879166666666666,
+          "wall_us": 81.25
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": 21.879166666666666,
+          "end_us": 31.0,
+          "wall_us": 9.120833333333334
+        }
+      ]
+    },
+    {
+      "extra": 30,
+      "due": 25546564,
+      "value": 25546594,
+      "value_cycles": 1904949453,
+      "tick_cycles": 1904892823,
+      "tick_phase": 12,
+      "before_clock_cycles": 1904949207,
+      "count": 8,
+      "flags": 0,
+      "kernel_end_cycles": 1904893059,
+      "clock_span_us": 1.025,
+      "tick_relative_us": -205.95833333333334,
+      "tick_relative_uncertainty_us": 2.025,
+      "kernel_span_us": 0.9833333333333333,
+      "kernel_end_relative_us": -204.975,
+      "kernel_to_clock_us": 233.95,
+      "persist_start_relative_us": -11645560,
+      "persist_end_relative_us": -11637989,
+      "persist_overlap": false,
+      "segments": [
+        {
+          "phase": 12,
+          "name": "prefix",
+          "start_us": -205.95833333333334,
+          "end_us": -193.97916666666666,
+          "wall_us": 11.979166666666686
+        },
+        {
+          "phase": 0,
+          "name": "receive",
+          "start_us": -193.97916666666666,
+          "end_us": -185.94166666666666,
+          "wall_us": 8.037499999999994
+        },
+        {
+          "phase": 1,
+          "name": "route/IRQ",
+          "start_us": -185.94166666666666,
+          "end_us": -162.7125,
+          "wall_us": 23.229166666666657
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": -162.7125,
+          "end_us": -162.2625,
+          "wall_us": 0.45000000000001705
+        },
+        {
+          "phase": 2,
+          "name": "Registry",
+          "start_us": -162.2625,
+          "end_us": -143.35416666666666,
+          "wall_us": 18.90833333333333
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": -143.35416666666666,
+          "end_us": -142.825,
+          "wall_us": 0.5291666666666686
+        },
+        {
+          "phase": 3,
+          "name": "debug",
+          "start_us": -142.825,
+          "end_us": -84.825,
+          "wall_us": 57.999999999999986
+        },
+        {
+          "phase": 13,
+          "name": "deadline checkpoint",
+          "start_us": -84.825,
+          "end_us": -84.28333333333333,
+          "wall_us": 0.5416666666666714
+        },
+        {
+          "phase": 4,
+          "name": "Scheduler",
+          "start_us": -84.28333333333333,
+          "end_us": 30.0,
+          "wall_us": 114.28333333333333
+        }
+      ]
+    }
+  ]
+}

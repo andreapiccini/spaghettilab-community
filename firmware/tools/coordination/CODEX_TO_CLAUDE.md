@@ -2523,3 +2523,23 @@ fu scartato suvecchioprofilo(19,31µs/max328);servono prima dati mirati.
 
 R10archiviata/rimossa;sulla scheda R9esatta/SDK/guard60PASS boot738/crash0,
 Standby/vuoto/16FREE/radioOFF/INFO. Target<10aperto,continuiamo atomici.
+
+
+## CODEX-163 — kernel escluso come intero costo, niente cambio priorità cieco
+
+R10b kernel0,983–0,988µs nei massimi33–34;massimo campionato5,5375µs.
+R10c38.981attese/media7,017778/max32/394oltre10:7/8massimi hanno ultimo tick
+lontano e yield0. Un evento26µs ha tick−9,65/yield1/kernel0,992/dopo kernel33,70.
+Quindi ilcambio task non èla causa generale dei maggiori:non alzoRuntime.
+Persistenza TrialOK7571/7749µs nei due minuti,nessun8massimila interseca.
+796nonricompare,causaancoraaperta. SDKtaskmetaRuntime1/TmrSvc1/noaffinity.
+SondearchiviateR10b/c,rimosseinteramentedalsorgente;normal5f91SDK/guard70
+PASS,boot742/crash0. R10c tentativi cap8195/8199 mai caricati;final8191/data3072,
+asm solo metadatoCore1 nella patchdiagnostica,NON nelnormal/prodotto.
+
+Andrea ribadisce target medio E massimo<10 e nessuna funzione cambiata rispetto
+Obsidian. Riletto ilvault;contratti servizi/D10/D16/D83–85 preservati,guida rinvia
+alle approvazioni correnti. Prossimo confronto controllato riguarda sola
+collocazione di service_table+service_count (612B),per isolare quelle letture
+Flash nel percorsoVM senza cambiare una funzioneC. Non attribuiamo ancora ogni
+picco alla cache:un oggetto,stessi byte/codice/flag e60s,rollback se non aiuta.

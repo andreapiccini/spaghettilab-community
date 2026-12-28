@@ -1,0 +1,15 @@
+{
+  "scope": "Direct Xtensa ENTRY frame sum, not task stack high-water proof; no allocated stack changed",
+  "frames": {
+    "svc_time_now": 32,
+    "timeNowObserved": 32,
+    "hal_native_timer_value": 80,
+    "__wrap_xTaskIncrementTickOtherCores": 32,
+    "hal_native_timer_stop": 32
+  },
+  "extra_runtime_direct_bytes": 112,
+  "runtime_direct_cap_bytes": 128,
+  "extra_irq_direct_bytes": 32,
+  "irq_direct_cap_bytes": 64,
+  "passed": true
+}
