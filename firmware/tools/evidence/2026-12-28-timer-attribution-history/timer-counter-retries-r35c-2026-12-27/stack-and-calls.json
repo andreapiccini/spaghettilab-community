@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "frames": {
+    "__wrap_systimer_hal_get_counter_value": 32,
+    "hal_native_timer_sample": 144,
+    "svc_time_now": 32,
+    "interpreter_run_fragment": 32,
+    "run_fast_fragment": 96,
+    "run_debug_fragment": 112
+  },
+  "sdkconfig_unchanged": true,
+  "static_delta_bytes": 3736,
+  "counter_id": 0,
+  "tick_conversion": "ESP32-S3 SDK ticks/16; source inspected",
+  "scope": "Runtime-only diagnostic clone of unchanged snapshot/LO-HI-LO algorithm; other tasks/ISRs/cores call SDK original; return64bit preserved",
+  "diagnostic_layout_changed": true
+}

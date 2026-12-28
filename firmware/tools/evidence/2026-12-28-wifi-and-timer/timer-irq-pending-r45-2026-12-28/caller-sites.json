@@ -1,0 +1,32 @@
+{
+  "0x4038e7d0": {
+    "normalized_return_pc": "0x4038e7d0",
+    "call_instruction_candidate": "0x4038e7cd",
+    "addr2line": "svc_time_now\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/app/interpreter/svc_time.c:39"
+  },
+  "0x403803ec": {
+    "normalized_return_pc": "0x403803ec",
+    "call_instruction_candidate": "0x403803e9",
+    "addr2line": "hal_deadline_ack\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/platform/esp32s3/hal_deadline_esp32s3.c:421"
+  },
+  "0x4038f7eb": {
+    "normalized_return_pc": "0x4038f7eb",
+    "call_instruction_candidate": "0x4038f7e8",
+    "addr2line": "r2_run\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/app/scheduler/scheduler.c:81"
+  },
+  "0x4038fd04": {
+    "normalized_return_pc": "0x4038fd04",
+    "call_instruction_candidate": "0x4038fd01",
+    "addr2line": "wake_waits\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/app/scheduler/scheduler.c:201"
+  },
+  "0x403806e1": {
+    "normalized_return_pc": "0x403806e1",
+    "call_instruction_candidate": "0x403806de",
+    "addr2line": "hal_native_timer_mark\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/platform/esp32s3/hal_native_fixture_esp32s3.c:117"
+  },
+  "0x4202d909": {
+    "normalized_return_pc": "0x4202d909",
+    "call_instruction_candidate": "0x4202d906",
+    "addr2line": "meter_round\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/meter/continuous.c:209"
+  }
+}

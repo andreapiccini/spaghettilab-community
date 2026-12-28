@@ -1,0 +1,451 @@
+{
+  "completed": true,
+  "scope": "R46 normal placement-only candidate, unchanged frequency body",
+  "image_sha256": "fa7314508084c8f057a1d0fca7079a392c3ba32a21474b83c069870e92726007",
+  "image_bytes": 1443312,
+  "readback_deferred": true,
+  "events": [
+    {
+      "request_id": 175072430,
+      "info": {
+        "unique_id": "30962499065124",
+        "hardware": "backbone",
+        "firmware_version": "1.0.0",
+        "isa_major": 1,
+        "api_level": 1,
+        "max_package_bytes": 131072,
+        "max_protothreads": 32,
+        "max_topics": 192,
+        "protocol_version": 1,
+        "optional_hardware_known": true
+      }
+    },
+    {
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "request_id": 175072431,
+      "status": {
+        "board_mode": 1,
+        "cpu_load": 31.0
+      }
+    },
+    {
+      "request_id": 175072432,
+      "rows_state": {
+        "rows": [
+          {
+            "volts": "NaN"
+          },
+          {
+            "row": 1,
+            "volts": "NaN"
+          },
+          {
+            "row": 2,
+            "volts": "NaN"
+          },
+          {
+            "row": 3,
+            "volts": "NaN"
+          },
+          {
+            "row": 4,
+            "volts": "NaN"
+          },
+          {
+            "row": 5,
+            "volts": "NaN"
+          },
+          {
+            "row": 6,
+            "volts": "NaN"
+          },
+          {
+            "row": 7,
+            "volts": "NaN"
+          },
+          {
+            "row": 8,
+            "volts": "NaN"
+          },
+          {
+            "row": 9,
+            "volts": "NaN"
+          },
+          {
+            "row": 10,
+            "volts": "NaN"
+          },
+          {
+            "row": 11,
+            "volts": "NaN"
+          },
+          {
+            "row": 12,
+            "volts": "NaN"
+          },
+          {
+            "row": 13,
+            "volts": "NaN"
+          },
+          {
+            "row": 14,
+            "volts": "NaN"
+          },
+          {
+            "row": 15,
+            "volts": "NaN"
+          }
+        ]
+      }
+    }
+  ],
+  "persistent_connection": true,
+  "preflight_warmup": "2s active keepalive/drain after cold identity/Standby/output checks; no passive gap",
+  "info_before": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "can_phase_source_level": 2,
+  "status_before": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 22.0,
+    "slowest_turn_us": 0
+  },
+  "archive_before": {
+    "generation": 28,
+    "boot_count": 496,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 19,
+    "data_sha256": "717d033b1307f08db523097c1c1d187faca32d84878438bb6293dfa30c1490fe"
+  },
+  "boot_count_before_upload": 795,
+  "firmware_begin_seconds": 17.087005790905096,
+  "last_chunk_sent": 2818,
+  "firmware_end_request_id": 2784785084,
+  "firmware_end_retries": [
+    {
+      "attempt": 1,
+      "same_request_id": 2784785084
+    },
+    {
+      "attempt": 2,
+      "same_request_id": 2784785084
+    }
+  ],
+  "firmware_end_retry_policy": "at most2 exact logical duplicates1s apart within original30s deadline; no new id, body or upload",
+  "firmware_end_seconds": 5.492610750021413,
+  "ota": {
+    "remote_confirmed": 0,
+    "gateway_trial_selected": true
+  },
+  "transfer_seconds": 86.48293433408253,
+  "startup_watchdog_lines": [],
+  "events_before_postboot_hello": [
+    {
+      "request_id": 2784782177,
+      "info": {
+        "unique_id": "30962499065124",
+        "hardware": "backbone",
+        "firmware_version": "1.0.0",
+        "isa_major": 1,
+        "api_level": 1,
+        "max_package_bytes": 131072,
+        "max_protothreads": 32,
+        "max_topics": 192,
+        "protocol_version": 1,
+        "optional_hardware_known": true
+      }
+    },
+    {
+      "log": {
+        "records": "SAAAAAHwAG4DAAAAGwMAAOAAAAAC8BZuAAAAAAEAAAAuBAAACfAQbVwAAAABAAAAXwwAAAbwC24AAAAAAAAAAIIMAAAH8AtuAAAAAAAAAACFDAAABvALbgAAAAAAAAAAypIAAAfwC24AAAAAAAAAAM2SAAAG8AtuAAAAAAAAAADmkwAAAvAWbgEAAAACAAAA5pgAAArwEG1aAAAAAAAAAIOaAQAC8BZuAgAAAAMAAADGmgEAcc4UbgAAAAAcAAAAxpoBAHHOFG4BAAAAAQAAAMaaAQBxzhRuAgAAACuUAADHmgEAcc4UbgMAAAAAAAAAyJoBAHHOFG4EAAAAAAAAAMmaAQBxzhRuBQAAAAAAAADKmgEAcc4UbgYAAABmAwAAy5oBAHHOFG4HAAAABAAAAMyaAQBxzhRuCAAAAAAAAADNmgEAcc4UbgkAAAAAAAAAzpoBAHHOFG4KAAAAK5QAANGaAQBxzhRuCwAAAAEAAADVmgEAcc4UbgwAAAAgAAAA15oBAHHOFG4NAAAAAAAAANyaAQBxzhRuDgAAAAAAAADhmgEAcc4Ubg8AAAAAAAAA6JoBAHHOFG4QAAAAAAAAAOyaAQBxzhRuEQAAAAAAAADwmgEAcc4UbhIAAAAAAAAA8ZoBAHHOFG4TAAAAAAAAAPKaAQBxzhRuFAAAAHMAAAA="
+      }
+    },
+    {
+      "request_id": 2784782178,
+      "read_setting": {
+        "key": 48,
+        "value": "AgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgI="
+      }
+    },
+    {
+      "log": {
+        "records": "9JoBAHHOFG4VAAAAAAAAAPaaAQBxzhRuFgAAAAAAAAADmwEAcc4UbhcAAABLzi0ACpsBAHHOFG4YAAAAAAAAAA6bAQBxzhRuGQAAAAAAAAARmwEAcc4UbhoAAAAAAAAAE5sBAHHOFG4bAAAAAAAAABibAQBxzhRuHAAAACsAAAAZmwEAcc4Ubh0AAAC2OFYFGpsBAHHOFG4eAAAA4ThWBRybAQBxzhRuHwAAAAAAAAAfmwEAcc4UbiAAAAA44O4EIZsBAHHOFG4hAAAA1ODuBCKbAQBxzhRuIgAAABOOY1UlmwEAcc4UbiMAAAAAAAAAKJsBAHHOFG4kAAAAAgAAACqbAQBxzhRuJQAAAAAAAAAumwEAcc4UbiYAAAC2pSUAMZsBAHHOFG4nAAAAAQAAADKbAQBxzhRuKAAAAO3f7gQ1mwEAcc4UbikAAAA+4e4EOJsBAHHOFG4qAAAA0Oc4QDubAQBxzhRuKwAAAHB87gQ9mwEAcc4UbiwAAAAR2O4EQJsBAHHOFG4tAAAArNjuBEObAQBxzhRuLgAAAIiNY1VGmwEAcc4Ubi8AAAAAAAAASZsBAHHOFG4wAAAAAgAAAEqbAQBxzhRuMQAAAAAAAABOmwEAcc4UbjIAAACzpSUAUZsBAHHOFG4zAAAAAgAAgFSbAQBxzhRuNAAAANjX7gQ="
+      }
+    },
+    {
+      "request_id": 2784782179,
+      "read_setting": {
+        "key": 48,
+        "value": "AgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgI="
+      }
+    },
+    {
+      "log": {
+        "records": "V5sBAHHOFG41AAAAFtnuBFqbAQBxzhRuNgAAAOwDOEBemwEAcc4UbjcAAABwfO4EYJsBAHHOFG44AAAAat3uBGGbAQBxzhRuOQAAAATe7gRkmwEAcc4UbjoAAADjjWNVZ5sBAHHOFG47AAAAAAAAAGqbAQBxzhRuPAAAAAIAAABtmwEAcc4Ubj0AAAAAAAAAcJsBAHHOFG4+AAAAtaUlAHObAQBxzhRuPwAAAAAAAAB3mwEAcc4UbkAAAABD3e4EepsBAHHOFG5BAAAAXN7uBH6bAQBxzhRuQgAAAOv3OECBmwEAcc4UbkMAAABwfO4EhJsBAHHOFG5EAAAAtdnuBIebAQBxzhRuRQAAAFDa7gSImwEAcc4UbkYAAACkjWNVi5sBAHHOFG5HAAAAAAAAAI6bAQBxzhRuSAAAAAIAAACPmwEAcc4UbkkAAAAAAAAAkpsBAHHOFG5KAAAAtKUlAJWbAQBxzhRuSwAAAAAAAACWmwEAcc4UbkwAAACO2e4EmpsBAHHOFG5NAAAAqNruBJ2bAQBxzhRuTgAAAAT9OECgmwEAcc4Ubk8AAABwfO4Eo5sBAHHOFG5QAAAAEdjuBKSbAQBxzhRuUQAAAKzY7gSnmwEAcc4UblIAAACIjWNVq5sBAHHOFG5TAAAAAAAAAK2bAQBxzhRuVAAAAAIAAAA="
+      }
+    },
+    {
+      "request_id": 2784782180,
+      "status": {
+        "board_mode": 1,
+        "cpu_load": 22.0
+      }
+    },
+    {
+      "log": {
+        "records": "rpsBAHHOFG5VAAAAAAAAALGbAQBxzhRuVgAAALOlJQC0mwEAcc4UblcAAAACAACAt5sBAHHOFG5YAAAA2NfuBLmbAQBxzhRuWQAAABbZ7gS9mwEAcc4UbloAAADsAzhAv5sBAHHOFG5bAAAAcHzuBMKbAQBxzhRuXAAAABfS7gTFmwEAcc4Ubl0AAACy0u4ExpsBAHHOFG5eAAAAIo1jVcmbAQBxzhRuXwAAAAAAAADLmwEAcc4UbmAAAAACAAAAzpsBAHHOFG5hAAAAAAAAANGbAQBxzhRuYgAAALKlJQDUmwEAcc4UbmMAAAA5GAGA1psBAHHOFG5kAAAA8NHuBNmbAQBxzhRuZQAAAArT7gTbmwEAcc4UbmYAAADhBjhA35sBAHHOFG5nAAAAcHzuBOGbAQBxzhRuaAAAAMvH7gTimwEAcc4UbmkAAABlyO4E5ZsBAHHOFG5qAAAAcoxjVeabAQAC8BZuAwAAAAEAAADnmwEAcc4UbmsAAAAAAAAA6ZsBAHHOFG5sAAAAAgAAAOubAQBxzhRubQAAAAAAAADumwEAcc4Ubm4AAACxpSUA8ZsBAHHOFG5vAAAAAAAAgPSbAQBxzhRucAAAAKTH7gT3mwEAcc4UbnEAAAC+yO4E+5sBAHHOFG5yAAAACdkCQv2bAQBxzhRucwAAAHB87gQ="
+      }
+    },
+    {
+      "request_id": 2784782181,
+      "rows_state": {
+        "rows": [
+          {
+            "volts": "NaN"
+          },
+          {
+            "row": 1,
+            "volts": "NaN"
+          },
+          {
+            "row": 2,
+            "volts": "NaN"
+          },
+          {
+            "row": 3,
+            "volts": "NaN"
+          },
+          {
+            "row": 4,
+            "volts": "NaN"
+          },
+          {
+            "row": 5,
+            "volts": "NaN"
+          },
+          {
+            "row": 6,
+            "volts": "NaN"
+          },
+          {
+            "row": 7,
+            "volts": "NaN"
+          },
+          {
+            "row": 8,
+            "volts": "NaN"
+          },
+          {
+            "row": 9,
+            "volts": "NaN"
+          },
+          {
+            "row": 10,
+            "volts": "NaN"
+          },
+          {
+            "row": 11,
+            "volts": "NaN"
+          },
+          {
+            "row": 12,
+            "volts": "NaN"
+          },
+          {
+            "row": 13,
+            "volts": "NaN"
+          },
+          {
+            "row": 14,
+            "volts": "NaN"
+          },
+          {
+            "row": 15,
+            "volts": "NaN"
+          }
+        ]
+      }
+    },
+    {
+      "log": {
+        "records": "AJwBAHHOFG50AAAAasbuBAOcAQBxzhRudQAAAAbH7gQGnAEAcc4UbnYAAABbjGNVCJwBAHHOFG53AAAAAAAAAAucAQBxzhRueAAAAAIAAAAOnAEAcc4UbnkAAAAAAAAAEZwBAHHOFG56AAAAsKUlABScAQBxzhRuewAAAFcYAYAXnAEAcc4UbnwAAABDxu4EGpwBAHHOFG59AAAAXsfuBB2cAQBxzhRufgAAAOEGOEAgnAEAcc4Ubn8AAABwfO4EI5wBAHHOFG6AAAAA4bbuBCacAQBxzhRugQAAAHy37gQpnAEAcc4UboIAAABSi2NVLJwBAHHOFG6DAAAAAAAAAC+cAQBxzhRuhAAAAAIAAAAynAEAcc4UboUAAAAAAAAANZwBAHHOFG6GAAAAr6UlADecAQBxzhRuhwAAAFYYAYA5nAEAcc4UbogAAAC6tu4EPJwBAHHOFG6JAAAA1LfuBD+cAQBxzhRuigAAAOEGOEBCnAEAcc4UbosAAABwfO4ERJwBAHHOFG6MAAAAYbPuBEecAQBxzhRujQAAAPuz7gRKnAEAcc4Ubo4AAAAWi2NVTJwBAHHOFG6PAAAAAAAAAE6cAQBxzhRukAAAAAIAAABRnAEAcc4UbpEAAAAAAAAAVJwBAHHOFG6SAAAArqUlAFacAQBxzhRukwAAAE0YAYA="
+      }
+    },
+    {
+      "request_id": 2784782182,
+      "black_box": {
+        "records": "SQAAAAHwAMIDAAAA8AEAAOMAAAAC8BbCAAAAAAEAAAAyBAAACfAQwVwAAAABAAAA/xgAAAbwC8IAAAAAAAAAADoZAAAH8AvCAAAAAAAAAAA9GQAABvALwgAAAAAAAAAAhxkAAAfwC8IAAAAAAAAAAIkZAAAG8AvCAAAAAAAAAADRGQAAB/ALwgAAAAAAAAAA0xkAAAbwC8IAAAAAAAAAABUaAAAH8AvCAAAAAAAAAAAYGgAABvALwgAAAAAAAAAAYhoAAAfwC8IAAAAAAAAAAGUaAAAG8AvCAAAAAAAAAACtGgAAB/ALwgAAAAAAAAAArxoAAAbwC8IAAAAAAAAAAFbfAAAC8BbCAQAAAAYAAABJ5gAACvAQwVIAAAAAAAAA1/IAAArwEMJPAAAAAAAAAA==",
+        "reset_reason": 1,
+        "boot_count": 496,
+        "total_records": 19,
+        "next_offset": 19,
+        "cause": 3332,
+        "detail": -1,
+        "generation": 28
+      }
+    },
+    {
+      "log": {
+        "records": "WJwBAHHOFG6UAAAAOLPuBFucAQBxzhRulQAAAFO07gRdnAEAcc4UbpYAAADhBjhAYJwBAHHOFG6XAAAAcHzuBGOcAQBxzhRumAAAALqX7gRmnAEAcc4UbpkAAABWmO4EaJwBAHHOFG6aAAAAPoljVWucAQBxzhRumwAAAAAAAABtnAEAcc4UbpwAAAACAAAAb5wBAHHOFG6dAAAAAAAAAHGcAQBxzhRungAAAK2lJQBznAEAcc4Ubp8AAABMGAGAdZwBAHHOFG6gAAAAk5fuBHecAQBxzhRuoQAAAK6Y7gR5nAEAcc4UbqIAAADhBjhAe5wBAHHOFG6jAAAAcHzuBH2cAQBxzhRupAAAAAOV7gR/nAEAcc4UbqUAAACele4EgZwBAHHOFG6mAAAAEIljVYOcAQBxzhRupwAAAAAAAACFnAEAcc4UbqgAAAACAAAAh5wBAHHOFG6pAAAAAAAAAImcAQBxzhRuqgAAAKylJQCLnAEAcc4UbqsAAABDGAGAjZwBAHHOFG6sAAAA3JTuBI+cAQBxzhRurQAAAPaV7gSRnAEAcc4Ubq4AAADhBjhAk5wBAHHOFG6vAAAAcHzuBJacAQBxzhRusAAAACkAAACYnAEAcc4UbrEAAADjqaQFmpwBAHHOFG6yAAAADKqkBZycAQBxzhRuswAAAAAAAAA="
+      }
+    },
+    {
+      "request_id": 2784782183,
+      "read_setting": {
+        "key": 2,
+        "value": "GwMAAA=="
+      }
+    },
+    {
+      "log": {
+        "records": "npwBAHHOFG60AAAAx/h4TqCcAQBxzhRutQAAAGP5eE6inAEAcc4UbrYAAADHoEpapJwBAHHOFG63AAAAAAAAAKacAQBxzhRuuAAAAAIAAAConAEAcc4UbrkAAAAAAAAAqpwBAHHOFG66AAAA9GUpAKycAQBxzhRuuwAAAAEAAACunAEAcc4UbrwAAAB8+HhOsJwBAHHOFG69AAAAzfl4TrKcAQBxzhRuvgAAANDnOEC0nAEAcc4Ubr8AAACQl3hOtpwBAHHOFG7AAAAAoPB4TrmcAQBxzhRuwQAAADvxeE67nAEAcc4UbsIAAAA8oEpavZwBAHHOFG7DAAAAAAAAAL+cAQBxzhRuxAAAAAIAAADBnAEAcc4UbsUAAAAAAAAAw5wBAHHOFG7GAAAA8WUpAMWcAQBxzhRuxwAAAAIAAIDHnAEAcc4UbsgAAABn8HhOyZwBAHHOFG7JAAAApfF4TsucAQBxzhRuygAAAOwDOEDNnAEAcc4UbssAAACQl3hOz5wBAHHOFG7MAAAA+fV4TtGcAQBxzhRuzQAAAJP2eE7UnAEAcc4Ubs4AAACXoEpa1pwBAHHOFG7PAAAAAAAAANicAQBxzhRu0AAAAAIAAADanAEAcc4UbtEAAAAAAAAA3JwBAHHOFG7SAAAA82UpAN6cAQBxzhRu0wAAAAAAAAA="
+      }
+    },
+    {
+      "log": {
+        "records": "4JwBAHHOFG7UAAAA0vV4TuKcAQBxzhRu1QAAAOv2eE7knAEAcc4UbtYAAADr9zhA5pwBAHHOFG7XAAAAkJd4TuicAQBxzhRu2AAAAETyeE7qnAEAcc4UbtkAAADf8nhO7JwBAHHOFG7aAAAAWKBKWu6cAQBxzhRu2wAAAAAAAADwnAEAcc4UbtwAAAACAAAA8pwBAHHOFG7dAAAAAAAAAPScAQBxzhRu3gAAAPJlKQD2nAEAcc4Ubt8AAAAAAAAA+ZwBAHHOFG7gAAAAHfJ4TvucAQBxzhRu4QAAADfzeE79nAEAcc4UbuIAAAAE/ThA/5wBAHHOFG7jAAAAkJd4TgGdAQBxzhRu5AAAAKDweE4DnQEAcc4UbuUAAAA78XhOBZ0BAHHOFG7mAAAAPKBKWgedAQBxzhRu5wAAAAAAAAAJnQEAcc4UbugAAAACAAAAC50BAHHOFG7pAAAAAAAAAA2dAQBxzhRu6gAAAPFlKQAQnQEAcc4UbusAAAACAACAEp0BAHHOFG7sAAAAZ/B4ThSdAQBxzhRu7QAAAKXxeE4WnQEAcc4Ubu4AAADsAzhAGJ0BAHHOFG7vAAAAkJd4ThqdAQBxzhRu8AAAAKbqeE4cnQEAcc4UbvEAAABB63hOHp0BAHHOFG7yAAAA1p9KWiCdAQBxzhRu8wAAAAAAAAA="
+      }
+    },
+    {
+      "log": {
+        "records": "Ip0BAHHOFG70AAAAAgAAACSdAQBxzhRu9QAAAAAAAAAmnQEAcc4UbvYAAADwZSkAKJ0BAHHOFG73AAAAORgBgCqdAQBxzhRu+AAAAH/qeE4snQEAcc4UbvkAAACZ63hOLp0BAHHOFG76AAAA4QY4QDCdAQBxzhRu+wAAAJCXeE4ynQEAcc4UbvwAAAA+5HhONJ0BAHHOFG79AAAA2OR4TjadAQBxzhRu/gAAAGmfSlo4nQEAcc4Ubv8AAAAAAAAAO50BAHHOFG4AAQAAAgAAAD2dAQBxzhRuAQEAAAAAAAA/nQEAcc4UbgIBAADvZSkAQZ0BAHHOFG4DAQAAAAAAgEOdAQBxzhRuBAEAABfkeE5FnQEAcc4UbgUBAAAw5XhOR50BAHHOFG4GAQAACdkCQkmdAQBxzhRuBwEAAJCXeE5LnQEAcc4UbggBAADd4nhOTZ0BAHHOFG4JAQAAeeN4Tk+dAQBxzhRuCgEAAFGfSlpRnQEAcc4UbgsBAAAAAAAAU50BAHHOFG4MAQAAAgAAAFWdAQBxzhRuDQEAAAAAAABXnQEAcc4Ubg4BAADuZSkAWZ0BAHHOFG4PAQAAVxgBgFudAQBxzhRuEAEAALbieE5dnQEAcc4UbhEBAADR43hOX50BAHHOFG4SAQAA4QY4QGGdAQBxzhRuEwEAAJCXeE4="
+      }
+    },
+    {
+      "log": {
+        "records": "Y50BAHHOFG4UAQAAONd4TmWdAQBxzhRuFQEAANPXeE5nnQEAcc4UbhYBAACKnkpaaZ0BAHHOFG4XAQAAAAAAAGudAQBxzhRuGAEAAAIAAABtnQEAcc4UbhkBAAAAAAAAb50BAHHOFG4aAQAA7WUpAHGdAQBxzhRuGwEAAFYYAYBznQEAcc4UbhwBAAAR13hOdZ0BAHHOFG4dAQAAK9h4TnedAQBxzhRuHgEAAOEGOEB5nQEAcc4Ubh8BAACQl3hOe50BAHHOFG4gAQAAf9N4Tn2dAQBxzhRuIQEAABnUeE5/nQEAcc4UbiIBAABLnkpagZ0BAHHOFG4jAQAAAAAAAISdAQBxzhRuJAEAAAIAAACGnQEAcc4UbiUBAAAAAAAAiJ0BAHHOFG4mAQAA7GUpAIqdAQBxzhRuJwEAAE0YAYCMnQEAcc4UbigBAABY03hOjp0BAHHOFG4pAQAAcdR4TpCdAQBxzhRuKgEAAOEGOECSnQEAcc4UbisBAACQl3hOlJ0BAHHOFG4sAQAALbR4TpadAQBxzhRuLQEAAMm0eE6YnQEAcc4Ubi4BAAA0nEpam50BAHHOFG4vAQAAAAAAAJ2dAQBxzhRuMAEAAAIAAACfnQEAcc4UbjEBAAAAAAAAoZ0BAHHOFG4yAQAA62UpAKOdAQBxzhRuMwEAAEwYAYA="
+      }
+    },
+    {
+      "log": {
+        "records": "pp0BAHHOFG40AQAABrR4TqidAQBxzhRuNQEAACG1eE6qnQEAcc4UbjYBAADhBjhArJ0BAHHOFG43AQAAkJd4Tq6dAQBxzhRuOAEAAHaxeE6xnQEAcc4UbjkBAAARsnhOs50BAHHOFG46AQAABpxKWrWdAQBxzhRuOwEAAAAAAAC3nQEAcc4UbjwBAAACAAAAuZ0BAHHOFG49AQAAAAAAALudAQBxzhRuPgEAAOplKQC9nQEAcc4Ubj8BAABDGAGAv50BAHHOFG5AAQAAT7F4TsGdAQBxzhRuQQEAAGmyeE7DnQEAcc4UbkIBAADhBjhAxp0BAHHOFG5DAQAAkJd4TsidAQBxzhRuRAEAACoAAADKnQEAcc4UbkUBAAB4QmYDzJ0BAHHOFG5GAQAAokJmA86dAQBxzhRuRwEAAAAAAADQnQEAcc4UbkgBAAAZBfgz0p0BAHHOFG5JAQAAtQX4M9SdAQBxzhRuSgEAACIqZDbWnQEAcc4UbksBAAAAAAAA2J0BAHHOFG5MAQAAAgAAANqdAQBxzhRuTQEAAAAAAADcnQEAcc4Ubk4BAAC6DQ4A3p0BAHHOFG5PAQAAAQAAAOCdAQBxzhRuUAEAAM4E+DPinQEAcc4UblEBAAAfBvgz5J0BAHHOFG5SAQAA0Oc4QOadAQBxzhRuUwEAAHWh9zM="
+      }
+    },
+    {
+      "log": {
+        "records": "6J0BAHHOFG5UAQAA6fz3M+qdAQBxzhRuVQEAAIT99zPsnQEAcc4UblYBAACWKWQ27p0BAHHOFG5XAQAAAAAAAPCdAQBxzhRuWAEAAAIAAADynQEAcc4UblkBAAAAAAAA9J0BAHHOFG5aAQAAtw0OAPadAQBxzhRuWwEAAAIAAID4nQEAcc4UblwBAACw/Pcz+p0BAHHOFG5dAQAA7v33M/ydAQBxzhRuXgEAAOwDOED+nQEAcc4Ubl8BAAB1ofczAJ4BAHHOFG5gAQAARQL4MwKeAQBxzhRuYQEAAOUC+DMFngEAcc4UbmIBAADyKWQ2B54BAHHOFG5jAQAAAAAAAAmeAQBxzhRuZAEAAAIAAAALngEAcc4UbmUBAAAAAAAADZ4BAHHOFG5mAQAAuQ0OAA+eAQBxzhRuZwEAAAAAAAARngEAcc4UbmgBAAAeAvgzE54BAHHOFG5pAQAAPQP4MxWeAQBxzhRuagEAAOv3OEAXngEAcc4UbmsBAAB1ofczGZ4BAHHOFG5sAQAAjf73MxueAQBxzhRubQEAACj/9zMengEAcc4Ubm4BAACyKWQ2IJ4BAHHOFG5vAQAAAAAAACKeAQBxzhRucAEAAAIAAAAkngEAcc4UbnEBAAAAAAAAJp4BAHHOFG5yAQAAuA0OACieAQBxzhRucwEAAAAAAAA="
+      }
+    },
+    {
+      "log": {
+        "records": "Kp4BAHHOFG50AQAAZv73MyyeAQBxzhRudQEAAID/9zMungEAcc4UbnYBAAAE/ThAMZ4BAHHOFG53AQAAdaH3MzOeAQBxzhRueAEAAOn89zM0ngEAB/ALbgAAAAAAAAAANp4BAHHOFG55AQAAhP33MzeeAQBxzhRuegEAAJYpZDY3ngEABvALbgAAAAAAAAAAN54BAHHOFG57AQAAAAAAADieAQBxzhRufAEAAAIAAAA4ngEAcc4Ubn0BAAAAAAAAOZ4BAHHOFG5+AQAAtw0OADmeAQBxzhRufwEAAAIAAIA5ngEAcc4UboABAACw/PczPJ4BAHHOFG6BAQAA7v33Mz6eAQBxzhRuggEAAOwDOEBBngEAcc4UboMBAAB1ofczQ54BAHHOFG6EAQAAfPf3M0WeAQBxzhRuhQEAABf49zNIngEAcc4UboYBAAA6KWQ2Sp4BAHHOFG6HAQAAAAAAAEyeAQBxzhRuiAEAAAIAAABOngEAcc4UbokBAAAAAAAAUJ4BAHHOFG6KAQAAtg0OAFKeAQBxzhRuiwEAADkYAYBVngEAcc4UbowBAABV9/czV54BAHHOFG6NAQAAb/j3M1meAQBxzhRujgEAAOEGOEBbngEAcc4Ubo8BAAB1ofczXZ4BAHHOFG6QAQAABvP3M1+eAQBxzhRukQEAAKDz9zM="
+      }
+    },
+    {
+      "log": {
+        "records": "YZ4BAHHOFG6SAQAA7ihkNmOeAQBxzhRukwEAAAAAAABlngEAcc4UbpQBAAACAAAAZ54BAHHOFG6VAQAAAAAAAGmeAQBxzhRulgEAALUNDgBrngEAcc4UbpcBAAAAAACAbp4BAHHOFG6YAQAA3/L3M3CeAQBxzhRumQEAAPjz9zNyngEAcc4UbpoBAAAJ2QJCdJ4BAHHOFG6bAQAAdaH3M3aeAQBxzhRunAEAAKXx9zN5ngEAcc4Ubp0BAABB8vcze54BAHHOFG6eAQAA1ihkNn2eAQBxzhRunwEAAAAAAAB/ngEAcc4UbqABAAACAAAAgZ4BAHHOFG6hAQAAAAAAAIOeAQBxzhRuogEAALQNDgCFngEAcc4UbqMBAABXGAGAh54BAHHOFG6kAQAAfvH3M4meAQBxzhRupQEAAJny9zOMngEAcc4UbqYBAADhBjhAjp4BAHHOFG6nAQAAdaH3M5GeAQBxzhRuqAEAACrg9zOTngEAcc4UbqkBAADF4PczlZ4BAHHOFG6qAQAArCdkNpeeAQBxzhRuqwEAAAAAAACZngEAcc4UbqwBAAACAAAAm54BAHHOFG6tAQAAAAAAAJ2eAQBxzhRurgEAALMNDgCfngEAcc4Ubq8BAABWGAGAoZ4BAHHOFG6wAQAAA+D3M6OeAQBxzhRusQEAAB3h9zM="
+      }
+    },
+    {
+      "log": {
+        "records": "pZ4BAHHOFG6yAQAA4QY4QKeeAQBxzhRuswEAAHWh9zOqngEAcc4UbrQBAACu3PczrJ4BAHHOFG61AQAASt33M66eAQBxzhRutgEAAHAnZDawngEAcc4UbrcBAAAAAAAAsp4BAHHOFG64AQAAAgAAALWeAQBxzhRuuQEAAAAAAAC3ngEAcc4UbroBAACyDQ4AuZ4BAHHOFG67AQAATRgBgLueAQBxzhRuvAEAAIfc9zO9ngEAcc4Ubr0BAACi3fczv54BAHHOFG6+AQAA4QY4QMGeAQBxzhRuvwEAAHWh9zPDngEAcc4UbsABAAADwfczxZ4BAHHOFG7BAQAAn8H3M8eeAQBxzhRuwgEAAJglZDbJngEAcc4UbsMBAAAAAAAAzJ4BAHHOFG7EAQAAAgAAAM6eAQBxzhRuxQEAAAAAAADQngEAcc4UbsYBAACxDQ4A0p4BAHHOFG7HAQAATBgBgNSeAQBxzhRuyAEAANzA9zPWngEAcc4UbskBAAD3wfcz2J4BAHHOFG7KAQAA4QY4QNqeAQBxzhRuywEAAHWh9zPcngEAcc4UbswBAABNvvcz3p4BAHHOFG7NAQAA5773M+CeAQBxzhRuzgEAAGolZDbingEAcc4Ubs8BAAAAAAAA5J4BAHHOFG7QAQAAAgAAAOaeAQBxzhRu0QEAAAAAAAA="
+      }
+    },
+    {
+      "log": {
+        "records": "6J4BAHHOFG7SAQAAsA0OAOqeAQBxzhRu0wEAAEMYAYDtngEAcc4UbtQBAAAmvvcz754BAHHOFG7VAQAAP7/3M/GeAQBxzhRu1gEAAOEGOEDzngEAcc4UbtcBAAB1ofcz9Z4BAHHOFG7YAQAALAAAAPeeAQBxzhRu2QEAAFVJdAX6ngEAcc4UbtoBAACBSXQF/J4BAHHOFG7bAQAAAAAAAP6eAQBxzhRu3AEAAJJ2HiEAnwEAcc4Ubt0BAAAudx4hAp8BAHHOFG7eAQAAGZhEVwSfAQBxzhRu3wEAAAAAAAAGnwEAcc4UbuABAAACAAAACJ8BAHHOFG7hAQAAAAAAAAqfAQBxzhRu4gEAAJ8WJwAMnwEAcc4UbuMBAAABAAAADp8BAHHOFG7kAQAAR3YeIRCfAQBxzhRu5QEAAJp3HiESnwEAcc4UbuYBAADQ5zhAFJ8BAHHOFG7nAQAAohAeIRafAQBxzhRu6AEAAF9uHiEYnwEAcc4UbukBAAD6bh4hGp8BAHHOFG7qAQAAjZdEVxyfAQBxzhRu6wEAAAAAAAAenwEAcc4UbuwBAAACAAAAIJ8BAHHOFG7tAQAAAAAAACKfAQBxzhRu7gEAAJwWJwAknwEAcc4Ubu8BAAACAACAJp8BAHHOFG7wAQAAJW4eISifAQBxzhRu8QEAAGVvHiE="
+      }
+    },
+    {
+      "log": {
+        "records": "Kp8BAHHOFG7yAQAA7AM4QC2fAQBxzhRu8wEAAKIQHiEvnwEAcc4UbvQBAADEcx4hMZ8BAHHOFG71AQAAXnQeITOfAQBxzhRu9gEAAOmXRFc1nwEAcc4UbvcBAAAAAAAAN58BAHHOFG74AQAAAgAAADmfAQBxzhRu+QEAAAAAAAA7nwEAcc4UbvoBAACeFicAPZ8BAHHOFG77AQAAAAAAAD+fAQBxzhRu/AEAAJ1zHiFBnwEAcc4Ubv0BAAC2dB4hQ58BAHHOFG7+AQAA6/c4QEWfAQBxzhRu/wEAAKIQHiFGnwEACvAQbioAAAAAAAAAR58BAHHOFG4AAgAADnAeIUmfAQBxzhRuAQIAAKpwHiFLnwEAcc4UbgICAACql0RXTZ8BAHHOFG4DAgAAAAAAAE+fAQBxzhRuBAIAAAIAAABRnwEAcc4UbgUCAAAAAAAAU58BAHHOFG4GAgAAnRYnAFWfAQBxzhRuBwIAAAAAAABXnwEAcc4UbggCAADmbx4hWZ8BAHHOFG4JAgAAAnEeIVufAQBxzhRuCgIAAAT9OEBdnwEAcc4UbgsCAACiEB4hX58BAHHOFG4MAgAAX24eIWGfAQBxzhRuDQIAAPpuHiFjnwEAcc4Ubg4CAACNl0RXZZ8BAHHOFG4PAgAAAAAAAGefAQBxzhRuEAIAAAIAAAA="
+      }
+    },
+    {
+      "log": {
+        "records": "aZ8BAHHOFG4RAgAAAAAAAGyfAQBxzhRuEgIAAJwWJwBunwEAcc4UbhMCAAACAACAcJ8BAHHOFG4UAgAAJW4eIXKfAQBxzhRuFQIAAGVvHiF0nwEAcc4UbhYCAADsAzhAdp8BAHHOFG4XAgAAohAeIXifAQBxzhRuGAIAANlrHiF6nwEAcc4UbhkCAAB1bB4hfJ8BAHHOFG4aAgAAYpdEV36fAQBxzhRuGwIAAAAAAACAnwEAcc4UbhwCAAACAAAAgp8BAHHOFG4dAgAAAAAAAISfAQBxzhRuHgIAAJsWJwCGnwEAcc4Ubh8CAAA5GAGAiJ8BAHHOFG4gAgAAsmseIYqfAQBxzhRuIQIAAM1sHiGMnwEAcc4UbiICAADhBjhAjp8BAHHOFG4jAgAAohAeIZCfAQBxzhRuJAIAAAtgHiGSnwEAcc4UbiUCAAClYB4hlJ8BAHHOFG4mAgAAmJZEV5afAQBxzhRuJwIAAAAAAACYnwEAcc4UbigCAAACAAAAmp8BAHHOFG4pAgAAAAAAAJyfAQBxzhRuKgIAAJoWJwCenwEAcc4UbisCAAAAAACAoJ8BAHHOFG4sAgAA5F8eIaKfAQBxzhRuLQIAAP1gHiGknwEAcc4Ubi4CAAAJ2QJCpp8BAHHOFG4vAgAAohAeIaifAQBxzhRuMAIAAElcHiE="
+      }
+    },
+    {
+      "log": {
+        "records": "qp8BAHHOFG4xAgAA5VweIayfAQBxzhRuMgIAAFiWRFeunwEAcc4UbjMCAAAAAAAAsJ8BAHHOFG40AgAAAgAAALKfAQBxzhRuNQIAAAAAAAC1nwEAcc4UbjYCAACZFicAt58BAHHOFG43AgAAVxgBgLmfAQBxzhRuOAIAACJcHiG7nwEAcc4UbjkCAAA9XR4hvZ8BAHHOFG46AgAA4QY4QL+fAQBxzhRuOwIAAKIQHiHBnwEAcc4UbjwCAACjUB4hw58BAHHOFG49AgAAP1EeIcWfAQBxzhRuPgIAAJKVRFfHnwEAcc4Ubj8CAAAAAAAAyZ8BAHHOFG5AAgAAAgAAAMufAQBxzhRuQQIAAAAAAADNnwEAcc4UbkICAACYFicAz58BAHHOFG5DAgAAVhgBgNGfAQBxzhRuRAIAAHxQHiHTnwEAcc4UbkUCAACXUR4h1p8BAHHOFG5GAgAA4QY4QNifAQBxzhRuRwIAAKIQHiHanwEAcc4UbkgCAAAoTR4h3J8BAHHOFG5JAgAAxE0eId6fAQBxzhRuSgIAAFaVRFfgnwEAcc4UbksCAAAAAAAA4p8BAHHOFG5MAgAAAgAAAOSfAQBxzhRuTQIAAAAAAADmnwEAcc4Ubk4CAACXFicA6J8BAHHOFG5PAgAATRgBgOqfAQBxzhRuUAIAAAFNHiE="
+      }
+    },
+    {
+      "log": {
+        "records": "7J8BAHHOFG5RAgAAHE4eIe6fAQBxzhRuUgIAAOEGOEDwnwEAcc4UblMCAACiEB4h8p8BAHHOFG5UAgAAfTEeIfSfAQBxzhRuVQIAABkyHiH3nwEAcc4UblYCAAB+k0RX+Z8BAHHOFG5XAgAAAAAAAPufAQBxzhRuWAIAAAIAAAD9nwEAcc4UblkCAAAAAAAA/58BAHHOFG5aAgAAlhYnAAGgAQBxzhRuWwIAAEwYAYADoAEAcc4UblwCAABWMR4hBaABAHHOFG5dAgAAcTIeIQegAQBxzhRuXgIAAOEGOEAJoAEAcc4Ubl8CAACiEB4hC6ABAHHOFG5gAgAAxi4eIQ6gAQBxzhRuYQIAAGEvHiEQoAEAcc4UbmICAABQk0RXEqABAHHOFG5jAgAAAAAAABSgAQBxzhRuZAIAAAIAAAAWoAEAcc4UbmUCAAAAAAAAGKABAHHOFG5mAgAAlRYnABqgAQBxzhRuZwIAAEMYAYAcoAEAcc4UbmgCAACfLh4hHqABAHHOFG5pAgAAuS8eISCgAQBxzhRuagIAAOEGOEAioAEAcc4UbmsCAACiEB4hfgYCAAfwC24AAAAAAAAAAIEGAgAG8AtuAAAAAAAAAACtLQUAB/ALbgAAAAAAAAAAsC0FAAbwC24AAAAAAAAAAI01BQAH8AtuAAAAAAAAAAA="
+      }
+    },
+    {
+      "log": {
+        "records": "kTUFAAbwC24AAAAAAAAAAP01BQAC8BZuAQAAAAYAAAA="
+      }
+    },
+    {
+      "request_id": 2784782184,
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "request_id": 2784785084,
+      "result": {
+        "ok": true
+      }
+    }
+  ],
+  "info_after": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "startup_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 31.0,
+    "slowest_turn_us": 0
+  },
+  "sdk_confirmation_observed": true,
+  "installation_only": true,
+  "archival_projection": {
+    "scope": "Routine transport ACK/PONG arrays omitted only from this readable projection; exact complete original preserved losslessly in adjacent gzip",
+    "original_sha256": "adc92f00c3ac5b7753560def77123f36e80da907296f2f0a424d8eb61f9850ee",
+    "original_bytes": 297544,
+    "raw_gzip": "result.full.json.gz",
+    "omitted_routine_events": {
+      "events_before_postboot_hello": {
+        "ack_count": 2819,
+        "pong_count": 86,
+        "first_omitted": {
+          "request_id": 2784782185,
+          "pong": {
+            "time_us": "342405525"
+          }
+        },
+        "last_omitted": {
+          "request_id": 2784785090,
+          "pong": {
+            "time_us": "427518836"
+          }
+        }
+      }
+    }
+  }
+}

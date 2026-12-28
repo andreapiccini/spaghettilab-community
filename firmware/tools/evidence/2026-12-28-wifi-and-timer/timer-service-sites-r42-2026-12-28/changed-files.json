@@ -1,0 +1,20 @@
+[
+  "firmware/CMakeLists.txt",
+  "firmware/platform/esp32s3/hal_native_fixture_esp32s3.c",
+  "firmware/platform/esp32s3/CMakeLists.txt",
+  "firmware/platform/esp32s3/native_fixture_tick.lf",
+  "firmware/platform/esp32s3/fast_fragment_body.lf",
+  "firmware/platform/esp32s3/native_clock_probe.h",
+  "firmware/platform/esp32s3/hal_platform_services_esp32s3.c",
+  "firmware/hal/platform_services/include/hal_platform_services.h",
+  "firmware/app/interpreter/CMakeLists.txt",
+  "firmware/app/interpreter/interpreter.c",
+  "firmware/app/interpreter/svc_time.c",
+  "firmware/app/entry/contexts.c",
+  "firmware/app/scheduler/scheduler.c",
+  "firmware/app/scheduler/include/scheduler.h",
+  "firmware/middleware/diagnostics/diagnostics.c",
+  "firmware/middleware/diagnostics/include/diagnostics.h",
+  "firmware/middleware/meter/continuous.c",
+  "firmware/middleware/internal_bus/internal_bus.c"
+]

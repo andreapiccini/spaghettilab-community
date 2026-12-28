@@ -1,0 +1,93 @@
+diff --git a/firmware/CMakeLists.txt b/firmware/CMakeLists.txt
+index 810662c..f256390 100644
+--- a/firmware/CMakeLists.txt
++++ b/firmware/CMakeLists.txt
+@@ -218,6 +218,7 @@ if(SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT)
+     endif()
+     add_compile_definitions(SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT=1)
+ endif()
++option(SBB_EXPERIMENT_METER_CAPTURE_BOUNDARY "Serve pending VM deadlines after complete Meter capture step" OFF)
+ option(SBB_EXPERIMENT_POST_SCHEDULER_CHECKPOINT "Check pending deadlines after ordinary VM work before Registry" OFF)
+ if(SBB_EXPERIMENT_POST_SCHEDULER_CHECKPOINT)
+     if(NOT SBB_EXPERIMENT_DEADLINE_TIMER OR NOT SBB_EXPERIMENT_RUNTIME_R2)
+diff --git a/firmware/app/entry/CMakeLists.txt b/firmware/app/entry/CMakeLists.txt
+index 1dda838..c34b614 100644
+--- a/firmware/app/entry/CMakeLists.txt
++++ b/firmware/app/entry/CMakeLists.txt
+@@ -6,6 +6,9 @@ set(_deadline_burst_defines)
+ if(SBB_EXPERIMENT_DEADLINE_BURST_BUDGET)
+   list(APPEND _deadline_burst_defines SBB_EXPERIMENT_DEADLINE_BURST_BUDGET=1)
+ endif()
++if(SBB_EXPERIMENT_METER_CAPTURE_BOUNDARY)
++  list(APPEND _deadline_burst_defines SBB_EXPERIMENT_METER_CAPTURE_BOUNDARY=1)
++endif()
+ sbb_module(REQUIRES runtime_services common generated platform_services comm system radio diagnostics
+            firmware_update internal_bus interpreter scheduler flow_channel program_manager power safety_supervisor row_manager led_manager io_access device_registry meter generator settings mode_manager health_supervisor debug_control can_bridge topology_discovery
+            DEFINES FW_VERSION="${FW_VERSION}" ${_deadline_burst_defines})
+diff --git a/firmware/app/entry/contexts.c b/firmware/app/entry/contexts.c
+index a75743a..a2cb298 100644
+--- a/firmware/app/entry/contexts.c
++++ b/firmware/app/entry/contexts.c
+@@ -1134,7 +1134,16 @@ static void roundRuntime(void)
+     if (!meter_runtime_idle())
+     {
+ #endif
+-        (void)meter_round();
++#if defined(SBB_EXPERIMENT_METER_CAPTURE_BOUNDARY) && SBB_EXPERIMENT_METER_CAPTURE_BOUNDARY
++        meter_capture_round();
++        if (hal_deadline_pending())
++        {
++            runtime_deadline_checkpoint();
++        }
++        (void)meter_round_after_capture();
++#else
++    (void)meter_round();
++#endif
+ #if defined(SBB_EXPERIMENT_RUNTIME_EMPTY_WORK_GUARDS) && SBB_EXPERIMENT_RUNTIME_EMPTY_WORK_GUARDS
+     }
+ #endif
+diff --git a/firmware/middleware/meter/continuous.c b/firmware/middleware/meter/continuous.c
+index 5470d84..12b0901 100644
+--- a/firmware/middleware/meter/continuous.c
++++ b/firmware/middleware/meter/continuous.c
+@@ -176,6 +176,11 @@ ErrorCode meter_round(void)
+ {
+     LIGHT_SPAN(201);
+     meter_capture_round();
++    return meter_round_after_capture();
++}
++
++ErrorCode meter_round_after_capture(void)
++{
+     LIGHT_SPAN(202);
+     meter_recorder_round();
+     LIGHT_SPAN(203);
+diff --git a/firmware/middleware/meter/include/meter.h b/firmware/middleware/meter/include/meter.h
+index 79b026f..68fd69d 100644
+--- a/firmware/middleware/meter/include/meter.h
++++ b/firmware/middleware/meter/include/meter.h
+@@ -19,6 +19,12 @@ void meter_cancel_pt(uint8_t pt);
+ ErrorCode meter_measure_level(uint8_t pt, RowId row, uint8_t *level);
+ ErrorCode meter_measure_voltage(uint8_t pt, RowId row, float *volts);
+ ErrorCode meter_round(void);
++/** Sole Runtime owner only. Capture and remainder run once, in this order.
++ * Capture retains no lock on return; Entry may serve VM deadlines between
++ * phases. The remainder reads current state after start/stop/cancel calls.
++ * meter_round preserves the compatible uninterrupted aggregate entry. */
++void meter_capture_round(void);
++ErrorCode meter_round_after_capture(void);
+ 
+ /** kind 0=level, 1=voltage. First sample is due after one interval. */
+ ErrorCode meter_start_continuous(uint8_t pt, RowId row, uint8_t kind, uint32_t interval_ms,
+diff --git a/firmware/middleware/meter/meter_private.h b/firmware/middleware/meter/meter_private.h
+index abc16e1..a28942d 100644
+--- a/firmware/middleware/meter/meter_private.h
++++ b/firmware/middleware/meter/meter_private.h
+@@ -9,7 +9,6 @@ void meter_frequency_cancel_pt(uint8_t pt);
+ void meter_frequency_round(void);
+ ErrorCode meter_frequency_stop(uint8_t pt, RowId row);
+ ErrorCode meter_capture_init(HalQueue *queue);
+-void meter_capture_round(void);
+ ErrorCode meter_capture_quiescent(void);
+ uint8_t meter_frequency_pending(uint8_t pt);
+ 

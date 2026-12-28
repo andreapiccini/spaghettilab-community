@@ -1,0 +1,37 @@
+{
+  "0x4038e78c": {
+    "normalized_return_pc": "0x4038e78c",
+    "call_instruction_candidate": "0x4038e789",
+    "addr2line": "svc_time_now\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/app/interpreter/svc_time.c:39"
+  },
+  "0x403803d8": {
+    "normalized_return_pc": "0x403803d8",
+    "call_instruction_candidate": "0x403803d5",
+    "addr2line": "hal_deadline_ack\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/platform/esp32s3/hal_deadline_esp32s3.c:414"
+  },
+  "0x4038f7a7": {
+    "normalized_return_pc": "0x4038f7a7",
+    "call_instruction_candidate": "0x4038f7a4",
+    "addr2line": "r2_run\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/app/scheduler/scheduler.c:81"
+  },
+  "0x4038fcc0": {
+    "normalized_return_pc": "0x4038fcc0",
+    "call_instruction_candidate": "0x4038fcbd",
+    "addr2line": "wake_waits\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/app/scheduler/scheduler.c:201"
+  },
+  "0x40380699": {
+    "normalized_return_pc": "0x40380699",
+    "call_instruction_candidate": "0x40380696",
+    "addr2line": "hal_native_timer_mark\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/platform/esp32s3/hal_native_fixture_esp32s3.c:109"
+  },
+  "0x4202d909": {
+    "normalized_return_pc": "0x4202d909",
+    "call_instruction_candidate": "0x4202d906",
+    "addr2line": "meter_round\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/middleware/meter/continuous.c:209"
+  },
+  "0x40380409": {
+    "normalized_return_pc": "0x40380409",
+    "call_instruction_candidate": "0x40380406",
+    "addr2line": "hal_deadline_ack\n/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/platform/esp32s3/hal_deadline_esp32s3.c:473 (discriminator 1)"
+  }
+}

@@ -1,0 +1,26 @@
+diff --git a/firmware/CMakeLists.txt b/firmware/CMakeLists.txt
+index 810662c..624f421 100644
+--- a/firmware/CMakeLists.txt
++++ b/firmware/CMakeLists.txt
+@@ -218,6 +218,7 @@ if(SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT)
+     endif()
+     add_compile_definitions(SBB_EXPERIMENT_R2_RECOVERY_EMPTY_HINT=1)
+ endif()
++option(SBB_EXPERIMENT_FREQUENCY_ROUND_IRAM "Place identical complete Runtime frequency round in IRAM" OFF)
+ option(SBB_EXPERIMENT_POST_SCHEDULER_CHECKPOINT "Check pending deadlines after ordinary VM work before Registry" OFF)
+ if(SBB_EXPERIMENT_POST_SCHEDULER_CHECKPOINT)
+     if(NOT SBB_EXPERIMENT_DEADLINE_TIMER OR NOT SBB_EXPERIMENT_RUNTIME_R2)
+diff --git a/firmware/platform/esp32s3/CMakeLists.txt b/firmware/platform/esp32s3/CMakeLists.txt
+index 727d93b..3266ceb 100644
+--- a/firmware/platform/esp32s3/CMakeLists.txt
++++ b/firmware/platform/esp32s3/CMakeLists.txt
+@@ -93,6 +93,9 @@ if(SBB_DIAG_FLASH_CACHE_PROBE)
+   list(APPEND _sampler_profile_src flash_cache_probe.c)
+   list(APPEND _timing_ldfragments flash_cache_probe.lf)
+ endif()
++if(SBB_EXPERIMENT_FREQUENCY_ROUND_IRAM)
++  list(APPEND _timing_ldfragments frequency_round.lf)
++endif()
+ if(SBB_EXPERIMENT_ROUND_ACCOUNTING_IRAM)
+   list(APPEND _timing_ldfragments round_accounting.lf)
+ endif()

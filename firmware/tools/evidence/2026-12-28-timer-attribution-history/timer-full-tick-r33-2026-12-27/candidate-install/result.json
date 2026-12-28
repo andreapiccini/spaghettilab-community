@@ -1,0 +1,356 @@
+{
+  "completed": true,
+  "scope": "R33 full tick interval correlation; original VM clock and protected SDK",
+  "image_sha256": "db3894084ee7d444d77592a92f575dbef5dee1867a81a9a2cfcf6f4ddd2ce52f",
+  "image_bytes": 1444688,
+  "readback_deferred": true,
+  "events": [
+    {
+      "request_id": 3589938465,
+      "info": {
+        "unique_id": "30962499065124",
+        "hardware": "backbone",
+        "firmware_version": "1.0.0",
+        "isa_major": 1,
+        "api_level": 1,
+        "max_package_bytes": 131072,
+        "max_protothreads": 32,
+        "max_topics": 192,
+        "protocol_version": 1,
+        "optional_hardware_known": true
+      }
+    },
+    {
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "request_id": 3589938466,
+      "status": {
+        "board_mode": 1,
+        "cpu_load": 31.0
+      }
+    },
+    {
+      "request_id": 3589938467,
+      "rows_state": {
+        "rows": [
+          {
+            "volts": "NaN"
+          },
+          {
+            "row": 1,
+            "volts": "NaN"
+          },
+          {
+            "row": 2,
+            "volts": "NaN"
+          },
+          {
+            "row": 3,
+            "volts": "NaN"
+          },
+          {
+            "row": 4,
+            "volts": "NaN"
+          },
+          {
+            "row": 5,
+            "volts": "NaN"
+          },
+          {
+            "row": 6,
+            "volts": "NaN"
+          },
+          {
+            "row": 7,
+            "volts": "NaN"
+          },
+          {
+            "row": 8,
+            "volts": "NaN"
+          },
+          {
+            "row": 9,
+            "volts": "NaN"
+          },
+          {
+            "row": 10,
+            "volts": "NaN"
+          },
+          {
+            "row": 11,
+            "volts": "NaN"
+          },
+          {
+            "row": 12,
+            "volts": "NaN"
+          },
+          {
+            "row": 13,
+            "volts": "NaN"
+          },
+          {
+            "row": 14,
+            "volts": "NaN"
+          },
+          {
+            "row": 15,
+            "volts": "NaN"
+          }
+        ]
+      }
+    }
+  ],
+  "persistent_connection": true,
+  "preflight_warmup": "2s active keepalive/drain after cold identity/Standby/output checks; no passive gap",
+  "info_before": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "can_phase_source_level": 2,
+  "status_before": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 20.0,
+    "slowest_turn_us": 0
+  },
+  "archive_before": {
+    "generation": 28,
+    "boot_count": 496,
+    "reset_reason": 1,
+    "cause": 3332,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 19,
+    "data_sha256": "717d033b1307f08db523097c1c1d187faca32d84878438bb6293dfa30c1490fe"
+  },
+  "boot_count_before_upload": 776,
+  "firmware_begin_seconds": 16.688530041021295,
+  "last_chunk_sent": 2821,
+  "firmware_end_request_id": 3562400561,
+  "firmware_end_retries": [
+    {
+      "attempt": 1,
+      "same_request_id": 3562400561
+    },
+    {
+      "attempt": 2,
+      "same_request_id": 3562400561
+    }
+  ],
+  "firmware_end_retry_policy": "at most2 exact logical duplicates1s apart within original30s deadline; no new id, body or upload",
+  "firmware_end_seconds": 5.15330400003586,
+  "ota": {
+    "remote_confirmed": 0,
+    "gateway_trial_selected": true
+  },
+  "transfer_seconds": 75.98498399998061,
+  "startup_watchdog_lines": [],
+  "events_before_postboot_hello": [
+    {
+      "request_id": 3562397661,
+      "info": {
+        "unique_id": "30962499065124",
+        "hardware": "backbone",
+        "firmware_version": "1.0.0",
+        "isa_major": 1,
+        "api_level": 1,
+        "max_package_bytes": 131072,
+        "max_protothreads": 32,
+        "max_topics": 192,
+        "protocol_version": 1,
+        "optional_hardware_known": true
+      }
+    },
+    {
+      "request_id": 3562397662,
+      "read_setting": {
+        "key": 48,
+        "value": "AgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgI="
+      }
+    },
+    {
+      "request_id": 3562397663,
+      "read_setting": {
+        "key": 48,
+        "value": "AgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgI="
+      }
+    },
+    {
+      "request_id": 3562397664,
+      "status": {
+        "board_mode": 1,
+        "cpu_load": 20.0
+      }
+    },
+    {
+      "request_id": 3562397665,
+      "rows_state": {
+        "rows": [
+          {
+            "volts": "NaN"
+          },
+          {
+            "row": 1,
+            "volts": "NaN"
+          },
+          {
+            "row": 2,
+            "volts": "NaN"
+          },
+          {
+            "row": 3,
+            "volts": "NaN"
+          },
+          {
+            "row": 4,
+            "volts": "NaN"
+          },
+          {
+            "row": 5,
+            "volts": "NaN"
+          },
+          {
+            "row": 6,
+            "volts": "NaN"
+          },
+          {
+            "row": 7,
+            "volts": "NaN"
+          },
+          {
+            "row": 8,
+            "volts": "NaN"
+          },
+          {
+            "row": 9,
+            "volts": "NaN"
+          },
+          {
+            "row": 10,
+            "volts": "NaN"
+          },
+          {
+            "row": 11,
+            "volts": "NaN"
+          },
+          {
+            "row": 12,
+            "volts": "NaN"
+          },
+          {
+            "row": 13,
+            "volts": "NaN"
+          },
+          {
+            "row": 14,
+            "volts": "NaN"
+          },
+          {
+            "row": 15,
+            "volts": "NaN"
+          }
+        ]
+      }
+    },
+    {
+      "request_id": 3562397666,
+      "black_box": {
+        "records": "SQAAAAHwAMIDAAAA8AEAAOMAAAAC8BbCAAAAAAEAAAAyBAAACfAQwVwAAAABAAAA/xgAAAbwC8IAAAAAAAAAADoZAAAH8AvCAAAAAAAAAAA9GQAABvALwgAAAAAAAAAAhxkAAAfwC8IAAAAAAAAAAIkZAAAG8AvCAAAAAAAAAADRGQAAB/ALwgAAAAAAAAAA0xkAAAbwC8IAAAAAAAAAABUaAAAH8AvCAAAAAAAAAAAYGgAABvALwgAAAAAAAAAAYhoAAAfwC8IAAAAAAAAAAGUaAAAG8AvCAAAAAAAAAACtGgAAB/ALwgAAAAAAAAAArxoAAAbwC8IAAAAAAAAAAFbfAAAC8BbCAQAAAAYAAABJ5gAACvAQwVIAAAAAAAAA1/IAAArwEMJPAAAAAAAAAA==",
+        "reset_reason": 1,
+        "boot_count": 496,
+        "total_records": 19,
+        "next_offset": 19,
+        "cause": 3332,
+        "detail": -1,
+        "generation": 28
+      }
+    },
+    {
+      "request_id": 3562397667,
+      "read_setting": {
+        "key": 2,
+        "value": "CAMAAA=="
+      }
+    },
+    {
+      "log": {
+        "records": "SAAAAAHwACIDAAAACAMAAOEAAAAC8BYiAAAAAAEAAAAlBAAACfAQIVwAAAABAAAAZQwAAAbwCyIAAAAAAAAAAIwMAAAH8AsiAAAAAAAAAACPDAAABvALIgAAAAAAAAAA2UAAAAfwCyIAAAAAAAAAANxAAAAG8AsiAAAAAAAAAAAtXAsAB/ALIgAAAAAAAAAAL1wLAAbwCyIAAAAAAAAAAE1cCwAH8AsiAAAAAAAAAABQXAsABvALIgAAAAAAAAAACp8LAAfwCyIAAAAAAAAAAKS8CwAG8AsiAAAAAAAAAAAebgwAB/ALIgAAAAAAAAAAIW4MAAbwCyIAAAAAAAAAAP11DAAH8AsiAAAAAAAAAAD/dQwABvALIgAAAAAAAAAAW3YMAALwFiIBAAAABgAAAA=="
+      }
+    },
+    {
+      "log": {
+        "records": "eogMAAIPAyEAAAAAAAAAAA=="
+      }
+    },
+    {
+      "request_id": 3562397668,
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "request_id": 3562400561,
+      "result": {
+        "ok": true
+      }
+    }
+  ],
+  "info_after": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "startup_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 31.0,
+    "slowest_turn_us": 0
+  },
+  "sdk_confirmation_observed": true,
+  "installation_only": true,
+  "archival_projection": {
+    "scope": "Routine transport ACK/PONG arrays omitted only from this readable projection; exact complete original preserved losslessly in adjacent gzip",
+    "original_sha256": "28164e2108e34f39c1812af739ac6abdc3990840d8f1d37ad0bcad63bbee898c",
+    "original_bytes": 282347,
+    "raw_gzip": "result.full.json.gz",
+    "omitted_routine_events": {
+      "events_before_postboot_hello": {
+        "ack_count": 2822,
+        "pong_count": 75,
+        "first_omitted": {
+          "request_id": 3562397669,
+          "pong": {
+            "time_us": "817655769"
+          }
+        },
+        "last_omitted": {
+          "request_id": 3562400566,
+          "pong": {
+            "time_us": "892422367"
+          }
+        }
+      }
+    }
+  }
+}

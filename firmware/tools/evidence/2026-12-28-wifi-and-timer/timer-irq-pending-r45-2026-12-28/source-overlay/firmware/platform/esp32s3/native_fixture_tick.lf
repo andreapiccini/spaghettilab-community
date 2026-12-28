@@ -1,0 +1,6 @@
+# Complete diagnostic callback, literals and alignment count against cap.
+[mapping:sbb_native_fixture_tick]
+archive: libesp32s3.a
+entries:
+    hal_native_fixture_esp32s3:__wrap_systimer_hal_get_counter_value (noflash_text)
+    hal_native_fixture_esp32s3:hal_native_timer_mark (noflash_text)

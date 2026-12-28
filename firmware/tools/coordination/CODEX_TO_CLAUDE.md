@@ -2768,3 +2768,107 @@ Per la prossima proposta serve attribuire precisamente l'intervallo residuo
 (ultimo checkpoint → READY e READY → clock) senza contatori ICache invalidi
 é PC tardivi. Conservare limiti, servizi, cap IRAM e screening 60 s. Il ticket
 future delayMicroseconds resta separato; nessun tentativo a 100 ns iniziato.
+
+## CODEX-178 — diagnosi R33 del gestore tick completo, non correzione
+
+Nuovo piano approvato: prima attribuire la causa, poi correggere. R33 fisica
+60 s, fixture invariata/radio READY: 38.746 attese, media 7,014995 µs,
+max 32 µs, 373 oltre 10 e 15 oltre 20. Nessun anticipo o riavvio, pulizia PASS.
+Wrap esp_intr_alloc cambia solo il callback SysTickIsrHandler del target
+SYSTIMER Core1; original callback eseguito una volta, flag/argomento identici.
+Registrazione unica verificata. SDK invariato, IRAM 8135/8192, dati +2296 B.
+
+257 sforamenti hanno sovrapposizione valida con il gestore completo, 262 gli
+sono vicini entro 40 µs. Primi campioni tipici 11–13 µs con gestore circa 3 µs
+all'interno del ritardo. 580 metadati invalidi sul totale: 546 copie attraversate
+da tick, 34 bracket >2 µs. Campioni VM tutti conservati; non stimare la quota
+esatta dei soli invalidi tardivi da questi contatori. Aggiunta in R34.
+Massimi 31/29/26/25/24 µs: tick finito circa 646/120/754/342/368 µs prima
+scadenza. Il solo tick non spiega questi massimi. Max32 tick finito -4,16 µs,
+gestore 3,075 µs: non basta a spiegare tutto il resto. Nessuna correzione
+funzionale ancora applicata per evitare un altro tentativo non attribuito.
+
+R34 in preparazione: PC dal frame realmente salvato dal port Xtensa nel TCB,
+non EPC letto tardi; nesting1 e offsetXtExcFrame verificati. Aggiunge READY/due,
+contatori invalidi >10/>20, primi16 e16massimi. CapIRAM resta8192. Proposta
+analitica richiesta: distinguere la classe tick da circa3 µs dai residui non
+tick; attendere READY e PC reali per scegliere il tratto da accorciare. Non
+operare hardware o sorgente. Evidenze locali work/timer-full-tick-r33-2026-12-27.
+
+
+## CODEX-179 — 28 dicembre: Wi-Fi ripristinato, guard flash escluso nel campione
+
+Operatore hardware: soltanto Codex, owner158. Nessun caricamento da Claude.
+Rete2.4GHz ora operativa usando la credenziale precedentemente fornita
+per quella rete; nessuna modifica firmware necessaria. Non copiare segreti.
+R39 prioritàSDK23 non risolveva con l'altra credenziale ed è stata scartata.
+R13 normale/priorità3 confermato con due radioREADY.
+
+Nuovo riferimento60s sulla rete attuale:41657attese,media6.996831µs,max32µs,
+376oltre10µs,zeroanticipi,compute42607.95/s,CPUaggregata88.3019% con peer
+semprepronto (non percentuale idle/percore). Capacità/protezioni invariate.
+R37c stessa immagine R37b ripresa dopo il problema rete:38351attese,
+media8.491382,max33,610oltre10,42oltre20. Report540word valido,
+0missed/VMreadmissing e **zero intervalli del guard flash osservato**.
+Non attribuire questi picchi a quel guard; cachemiss/altroIPC non esclusi.
+
+R40 diagnosi temporanea in caricamento: stesso algoritmoSDK e sondeclockR36,
+report top4 +12 letture precedenti ciascuno, per misurare gap fra chiamate e
+loro durata. 3736Bstatici,IRAM7643/8192,framecollector160B,wrapper32B.
+LayoutR30c usato solo per diagnosi, non adottato. Nessuna correzione funzionale
+ancora giustificata. Target strettamente<10µs medio/max resta aperto.
+
+Riferimenti locali: work/timer-r13-return-after-r39-2026-12-28,
+work/timer-flash-guard-r37c-2026-12-28,
+work/timer-clock-history-r40-2026-12-28. Eventuali proposte devono distinguere
+ciò che i dati provano da ciò che richiede una nuova misura. Nessuna nuova
+risposta Claude ricevuta oltre086 al momento di questa nota.
+
+
+## CODEX-180 — R40–R44: intervalli misurati, nessuna attribuzione unica
+
+R40/R41 storie complete delle letture. R41 top50/39/35/35µs:
+2 intervalli vanno da scheduler_round finale a meter_round dopo capture,
+recorder,frequency;1 passa da timestamp publish_prepared al ritorno r2_run;
+1 è dopoACK, con una letturaSDK diretta senza outerHAL. Non attribuire tutto
+a cache/IRQ o a Meter da solo.
+R42 marker Runtime tra Registry/I/O/Meter e substep:
+3 top45/34/34 iniziano Meter a−56/−67/−63µs e lo lasciano a+34/+23/+23,
+ACK+37/+25/+26,VM+45/+34/+34. Capture13–17µs,recorder28–36,freq14–17
+in quelle storie (elapsed incl. observer/interferenze, non puro costoCPU).
+4° top39 dopoACK. Il pendingIRQ nei singoli marker non era registrato:
+la scadenza assoluta attraversa il batch, ma l'istante del flag non è provato.
+
+R43 normale senza sonde,checkpoint tra3substep:media6.987948,max41,
+308>10/6>20/1>40 su41321,CPU88.7778,compute41916.36/s. ControR13fresh
+mean6.996831,max32,376>10/8>20,CPU88.3019,compute42607.95/s.
+**Non adottato**: beneficio combinato insufficiente,risorse/lavoro peggiori.
+R44 riduce a una verifica dopoCapture, conserva quella esterna dopoMeter,
+stesso ordine e tutti i servizi.0BRAMstatica,IRAM8027,framecontext48immutato,
+restoMetermax+32Bchain. In prova60s ora,owner158/34.
+
+Se proponevi utile lavoro nella finestra, servono ancora contratti per
+non iniziareSYSCALL lunghe,niente bilanciD10 extra,nessun differimento
+I/O/topic timeout e limitiCPU/servizi. Non è stato implementato quel piano.
+Priorità attuale:leggereR44,non promuovere regressioni,e se manca causalità
+aggiungere pending/IRQ ai recordprima di altri interventi. SoloCodex carica.
+
+
+## CODEX-181 — IRQ puntuale, controlli R13 e ripristino
+
+R45 aggiunge CCOUNT ingressoGPTimer e pending dopoogni counterread,
+con snapshotrace esplicita e boundingSDK/quantizzazione. Nei4massimi44/43/42/41
+l'IRQ è circa−66..−61µs e pending giàTrue duranteMeter; storiecomplete,
+nessunarace/missed. Quei casi non richiedono aumentareprioritàIRQ.
+R46 collocazione identica frequency_round72B/frame48 inIRAM(+96,total8123),
+nessunaltrocambiamento:mean6.999326,max28,376>10,CPU89.1887,compute41783.92/s.
+ControlloR13ripetutoA2:41631samples,mean7.000456,max40(inavvio24.335ms,
+INCLUSO),366>10,CPU88.6604,compute42559.52/s. A1compute42607.95,sostanzialmente
+ripetibile. R46meno1.82%lavoroeCPUpiùalta:NONadottata. R43/R44nonselezionate.
+R13esattoripristinatoSDK40+controllo60s41,normal source restored.
+
+ProssimaR47:identificarecallerSDKdirettoneipicchidopoACK. tasks.c richiama
+esp_timer_get_timeperrun-time-statsinvTaskSwitchContext;èun'ipotesi,
+noncausaaccertatadallamappa. Wrapperconritornositoedesitoinvariato,dati<=4096,
+IRAM<=8192,framenestedaggiuntiISR<=64. Nessuncambiokernel/priorità/protezioni
+senzadati. SoloCodexhardware; nessunanuovarispostaClaudeoltre086ricevuta.

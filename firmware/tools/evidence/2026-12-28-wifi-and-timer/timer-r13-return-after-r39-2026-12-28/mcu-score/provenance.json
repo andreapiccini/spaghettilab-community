@@ -1,0 +1,10 @@
+{
+  "scope": "Exact normal R13, new2.4GHz network baseline; no diagnostic code",
+  "image_sha256": "4b29fd9b49f07445c54bbfd2c90a7ba2e208fd7d73842bc86b1991bf4eaffd3f",
+  "asset": {
+    "package_sha256": "fd32c0568ae6b23912b09994e8d413c932cb1620ecf65b985d2a8412d2e7be4d",
+    "source_sha256": "9dfe03e63f727f526a8acff491593822047bb1e65af14c6f8c98762605a6ae4f",
+    "bytes": 775,
+    "change": "New fixture only: compute counter in existing global30, latched in PT0local15 at MCU end, timestamp global31. Timing firstpostwait syscall, phase counters and rest of compute arithmetic unchanged. Requires fresh baseline; no old/new rawscore mixing."
+  }
+}

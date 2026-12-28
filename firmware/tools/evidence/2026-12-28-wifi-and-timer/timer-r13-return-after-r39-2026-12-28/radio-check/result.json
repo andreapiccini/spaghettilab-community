@@ -1,0 +1,118 @@
+{
+  "completed": true,
+  "both_ready": true,
+  "scope": "Selected exact R13, radio initialization only; no VM or timing test",
+  "memory_percent": [
+    91.66069030761719,
+    92.5506591796875,
+    92.55237579345703,
+    92.5912857055664,
+    93.94454956054688,
+    93.9432144165039,
+    93.94493103027344
+  ],
+  "before": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 20.0,
+    "slowest_turn_us": 0
+  },
+  "boot_before": 788,
+  "wifi_start": {
+    "board": 30962499065124,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 1,
+    "ble_state": 0
+  },
+  "states": [
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 1,
+      "ble_state": 0
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 1,
+      "ble_state": 0
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 1,
+      "ble_state": 0
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 1,
+      "ble_state": 0
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 1,
+      "ble_state": 0
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 1,
+      "ble_state": 0
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 2,
+      "ble_state": 0
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 2,
+      "ble_state": 1
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 2,
+      "ble_state": 2
+    }
+  ],
+  "ble_start": {
+    "board": 30962499065124,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 2,
+    "ble_state": 1
+  },
+  "ready_status": {
+    "board": 30962499065124,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 2,
+    "ble_state": 2
+  },
+  "elapsed_seconds": 7.34772070904728,
+  "after": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 41.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 788,
+  "cleanup_completed": true
+}

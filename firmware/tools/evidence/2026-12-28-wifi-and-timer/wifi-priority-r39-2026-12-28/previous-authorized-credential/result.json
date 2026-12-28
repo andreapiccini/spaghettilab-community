@@ -1,0 +1,145 @@
+{
+  "completed": true,
+  "both_ready": true,
+  "scope": "R39 same firmware, only earlier user-provided credential for exact2.4SSID; no VM or timing test",
+  "memory_percent": [
+    92.04483032226562,
+    92.5516128540039,
+    92.59319305419922,
+    93.94378662109375,
+    93.94378662109375,
+    93.94378662109375
+  ],
+  "log_offset_before": 3600,
+  "before": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 21.0,
+    "slowest_turn_us": 0
+  },
+  "boot_before": 787,
+  "wifi_start": {
+    "board": 30962499065124,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 1,
+    "ble_state": 0
+  },
+  "states": [
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 1,
+      "ble_state": 0
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 1,
+      "ble_state": 0
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 1,
+      "ble_state": 0
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 1,
+      "ble_state": 0
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 1,
+      "ble_state": 0
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 2,
+      "ble_state": 0
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 2,
+      "ble_state": 1
+    },
+    {
+      "board": 30962499065124,
+      "enabled": true,
+      "paired": true,
+      "wifi_state": 2,
+      "ble_state": 2
+    }
+  ],
+  "ble_start": {
+    "board": 30962499065124,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 2,
+    "ble_state": 1
+  },
+  "ready_status": {
+    "board": 30962499065124,
+    "enabled": true,
+    "paired": true,
+    "wifi_state": 2,
+    "ble_state": 2
+  },
+  "elapsed_seconds": 6.8161626670043916,
+  "after": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 40.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 787,
+  "cleanup_completed": true,
+  "radio_reason_records": [
+    {
+      "stamp_ms": 57556,
+      "code": "0xce7c",
+      "level_boot": 78,
+      "source": 1,
+      "arg0": 0,
+      "arg1": 0
+    },
+    {
+      "stamp_ms": 57556,
+      "code": "0xce7b",
+      "level_boot": 78,
+      "source": 1,
+      "arg0": 0,
+      "arg1": 57927
+    },
+    {
+      "stamp_ms": 59019,
+      "code": "0xce7e",
+      "level_boot": 78,
+      "source": 1,
+      "arg0": 1,
+      "arg1": 0
+    },
+    {
+      "stamp_ms": 60038,
+      "code": "0xce7e",
+      "level_boot": 78,
+      "source": 1,
+      "arg0": 2,
+      "arg1": 0
+    }
+  ]
+}

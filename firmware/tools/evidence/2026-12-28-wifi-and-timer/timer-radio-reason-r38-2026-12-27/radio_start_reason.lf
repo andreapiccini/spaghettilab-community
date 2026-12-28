@@ -1,0 +1,5 @@
+# Include complete bounded heap-failure observer in the selected code budget.
+[mapping:sbb_radio_start_reason]
+archive: libesp32s3.a
+entries:
+    hal_radio_esp32s3:radioAllocFailed (noflash_text)

@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "frames_bytes": {
+    "fullTickProbe": 32,
+    "__wrap_esp_intr_alloc": 32,
+    "hal_native_timer_sample": 96,
+    "svc_time_now": 32
+  },
+  "original_handler_exactly_one_direct_call": true,
+  "allocator_passthrough_calls_real": true,
+  "static_delta_bytes": 2592,
+  "scope": "Registration uniqueness checked in runtime report; ISR callback bracket excludes vector prologue/epilogue"
+}

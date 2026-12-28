@@ -1,0 +1,20 @@
+{
+  "before": {
+    "deadline_checkpoint": 32,
+    "contextRuntime": 48,
+    "meter_capture_round": 1120,
+    "meter_recorder_round": 256,
+    "meter_round": 64,
+    "meter_frequency_round": 48
+  },
+  "after": {
+    "deadline_checkpoint": 32,
+    "contextRuntime": 48,
+    "meter_round_streams$part$0": 64,
+    "meter_round_streams": 32,
+    "meter_capture_round": 1120,
+    "meter_recorder_round": 256,
+    "meter_frequency_round": 48
+  },
+  "static_delta_bytes": 0
+}

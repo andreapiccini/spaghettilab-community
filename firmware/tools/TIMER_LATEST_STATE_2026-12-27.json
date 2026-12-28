@@ -16,7 +16,9 @@
     "early": 0,
     "physical_windows": 3,
     "seconds_per_window": 60,
-    "all_functions_universally_requalified": false
+    "all_functions_universally_requalified": false,
+    "historical_only": true,
+    "scope": "Three historical normalR13 windows on the prior network; not a bound for newer windows. Current new-network A2 observed max40 including startup."
   },
   "rejected": [
     "R11 service metadata DRAM",
@@ -28,27 +30,31 @@
     "R29b service canonical direct lookup: lower mean but higher peaks and slightly higher CPU",
     "R30c debug/fast fragment split: 768B recovered but mean and CPU worse",
     "R31 Capture idle queue guard: no net benefit established",
-    "R32 Capture idle prefix in RAM: CPU improves, max39us remains; not selected"
+    "R32 Capture idle prefix in RAM: CPU improves, max39us remains; not selected",
+    "R43 three Meter boundaries: fewer>10 but max41vs32, aggregateCPU88.78vs88.30 and compute-1.62%; not adopted",
+    "R44 one Capture boundary: max33vs32, aggregateCPU88.93vs88.30 and compute-2.15%; not adopted",
+    "R46 frequency roundIRAM: observed max28 but compute~1.82% below repeatedR13 control and CPU higher; not selected"
   ],
   "hardware": {
     "uid": "30962499065124",
     "usb_serial": "1C:29:04:C2:15:24",
     "active_firmware_confirmed": true,
-    "reason": "Exact selected R13 restored after R32; SDK confirmation and fresh 10s guard PASS, boot776/crash0, radioOFF/noVM/16rowsFREE",
+    "reason": "Exact normalR13 SDK-restored command40 and physical60s A2 control41 completed/cleaned. No candidate adopted, no running VM, radioOFF, rowsFREE.",
     "last_confirmed_image_sha256": "4b29fd9b49f07445c54bbfd2c90a7ba2e208fd7d73842bc86b1991bf4eaffd3f",
-    "last_confirmed_boot": 776,
-    "last_serial_owner": 157,
-    "last_command": 58,
+    "last_confirmed_boot": 797,
+    "last_serial_owner": 158,
+    "last_command": 41,
     "port_closed": false,
     "new_owner_started": true
   },
   "next_probe": {
-    "name": "Not implemented: correlate actual interrupted interval before a targeted correction",
+    "name": "R47 exact direct SDK clock caller attribution",
     "loaded": false,
-    "next": "Use existing timing delegation; record plan, select actual PC or interval-correlation probe; preserve all services and IRAM8192B cap. Never infer cause solely from last service name."
+    "work_dir": "work/timer-direct-clock-caller-r47-2026-12-28",
+    "next": "Prepare from private /tmp/sbb_prepare_r47.py after A2 cleanup; no image built/loaded yet. Record actual esp_timer_get_time return site, preserve original result. Require full IRAM<=8192, data<=4096, nested added ISR frames<=64; no kernel/priority/guard change based only on map."
   },
   "resume_order": [
-    "Inspect owner157 live state and last completed command58; never replay consumed files",
+    "Inspect owner158 current receipt; never replay consumed command files",
     "Verify selected normal image is R13 and no programs or radios are active",
     "Plan one targeted attribution probe; require calibrated and correlated evidence before a correction",
     "Physical60s, same fixture; no startup filtering or host builds during measurement",
@@ -62,12 +68,46 @@
     "R21": "Local body not proven responsible, IRQ outside it on largest events",
     "R22": "Also one long READY-to-clock interval; multiple sources",
     "R23b": "IRQ mostly outer checkpoint13 or Meter7; precise interrupted PC not measured",
-    "R25": "ICACHE_MISS-only counter not validated on S3 external cache; zeros cannot exclude cache; one1512us event at5.003741s retained"
+    "R25": "ICACHE_MISS-only counter not validated on S3 external cache; zeros cannot exclude cache; one1512us event at5.003741s retained",
+    "R33_R34": "Full tick callback overlap explains some small delays; multiple maxima already late before READY. No unique cause for all peaks.",
+    "R35c_R36": "SDK counter reads and complete clock calls short on sampled maxima; no evidence to replace clock or remove consistency loop.",
+    "R37b": "SDK-confirmed diagnostic, but Wi-Fi failed before VM Start; no physical timer result.",
+    "R38": "Wi-Fi SDK/HAL initialization OK, 0 failed allocations, DMA minimum58355 B. Disconnect reasons2/205/204; no CONNECTED/GOT_IP marker. Does not prove bad password. Correct2.4SSID scanned strong. Credentials remain private. Normal R13 restored.",
+    "R39": "Solved Wi-Fi by using earlier user-provided credential for exact2.4SSID. SDK priority23 did not resolve latest credential failure and was reverted. Exact normalR13/priority3 admission and60s passed integrity. No functional source change needed.",
+    "R37c": "Resumed60s after credential fix:38,351 samples,mean8.491382,max33,610over10,42over20,0early/missed. Frozen report540words valid;0 legacy flash guard intervals while timing, so no guard overlap; does not exclude other cache/IPC effects.",
+    "R40": "Complete12-read histories for4 retained maxima;3 intervals cross due beforeACK,1 outer clock invocation33.329us while counterbody0.658us. Does not identify interrupt/cache source.",
+    "R41": "ExactELF caller sites:2 long intervals from scheduler_round end into meter_round after capture/recorder/frequency,1 prepared-publish span,1 afterACK. Composite interval includes Registry/I/O; do not blame Meter alone. 38859 samples,mean8.593170,max50; temporary observer only.",
+    "R42": "Boundary markers isolate3 retained maxima to batching Capture/Recorder/Frequency with no checkpoint between; VM served after batch.4th maximum occurs afterACK. Instrumented elapsed intervals include observer/IRQ/cache costs, not pure function CPU.",
+    "R45": "4 retained maxima44/43/42/41: GPTimer last-entry bounds about-66..-61us beforedue and pending alreadytrue during retained Meter stages, no snapshot race, completehistories. Thus those cases delay service of an already pending prealert, not late GPTimer entry; other postACK peaks remain distinct."
   },
   "future_requirement": {
     "ticket": "FW-TIM-US-01",
     "file": "docs/backlog/DELAY_MICROSECONDS.md",
     "implementation_started": false,
     "target_max_error_ns_at_1us": 100
-  }
+  },
+  "fresh_normal_new_network": {
+    "samples": 41657,
+    "mean_extra_us": 6.996831264853446,
+    "max_extra_us": 32,
+    "over_10us": 376,
+    "early": 0,
+    "physical_seconds": 60,
+    "aggregate_cpu_percent": 88.30188679245283,
+    "compute_loops_per_second": 42607.949861784575,
+    "scope": "Wi-Fi/BLE READY, arithmetic peer, no radio data/ADC; aggregate CPU not idle/per-core"
+  },
+  "fresh_normal_new_network_control_A2": {
+    "samples": 41631,
+    "mean_extra_us": 7.000456390670414,
+    "max_extra_us": 40,
+    "max_from_start_us": 24335,
+    "over_10us": 366,
+    "early": 0,
+    "physical_seconds": 60,
+    "aggregate_cpu_percent": 88.66037735849056,
+    "compute_loops_per_second": 42559.52007944366,
+    "startup_included": true
+  },
+  "selected_normal_current_control": "fresh_normal_new_network_control_A2"
 }

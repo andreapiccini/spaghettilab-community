@@ -1,0 +1,71 @@
+diff --git a/firmware/platform/esp32s3/CMakeLists.txt b/firmware/platform/esp32s3/CMakeLists.txt
+index 727d93b..a979b9d 100644
+--- a/firmware/platform/esp32s3/CMakeLists.txt
++++ b/firmware/platform/esp32s3/CMakeLists.txt
+@@ -15,6 +15,9 @@ if(SBB_EXPERIMENT_DEADLINE_TIMER)
+ endif()
+ set(_usb_echo_src)
+ set(_timing_ldfragments)
++if(SBB_DIAG_RADIO_START_REASON)
++  list(APPEND _timing_ldfragments radio_start_reason.lf)
++endif()
+ if(SBB_EXPERIMENT_ROW_EMPTY_PREFIX)
+   list(APPEND _timing_ldfragments row_empty_prefix.lf)
+ endif()
+diff --git a/firmware/platform/esp32s3/hal_radio_esp32s3.c b/firmware/platform/esp32s3/hal_radio_esp32s3.c
+index 72221ec..64446d9 100644
+--- a/firmware/platform/esp32s3/hal_radio_esp32s3.c
++++ b/firmware/platform/esp32s3/hal_radio_esp32s3.c
+@@ -71,6 +71,8 @@ static void wifi_trace_mark(uint32_t marker)
+ #define WIFI_TRACE_MARK(n) ((void)0)
+ #endif
+ #if defined(SBB_DIAG_RADIO_START_REASON) && SBB_DIAG_RADIO_START_REASON
++#include "diagnostics.h"
++#include "system_tables.h"
+ static void radioDiagDisconnected(uint32_t reason);
+ #endif
+ static void wifiEvent(void *arg, esp_event_base_t base, int32_t id, void *data)
+@@ -81,6 +83,16 @@ static void wifiEvent(void *arg, esp_event_base_t base, int32_t id, void *data)
+     {
+         return;
+     }
++#if defined(SBB_DIAG_RADIO_START_REASON) && SBB_DIAG_RADIO_START_REASON
++    if (base == WIFI_EVENT && id == WIFI_EVENT_STA_CONNECTED)
++    {
++        diagnostics_log(LOG_INFO, LOG_SOURCE_HAL, 0xCE7E, 1, 0);
++    }
++    if (base == IP_EVENT && id == IP_EVENT_STA_GOT_IP)
++    {
++        diagnostics_log(LOG_INFO, LOG_SOURCE_HAL, 0xCE7E, 2, 0);
++    }
++#endif
+     if (base == WIFI_EVENT && (id == WIFI_EVENT_STA_STOP || id == WIFI_EVENT_AP_STOP))
+     {
+         atomic_store(&b->entropyOperation, 0);
+@@ -176,11 +188,12 @@ _Static_assert(sizeof(sbb_radio_start_diag) <= 80, "Radio bench metadata budget"
+ 
+ static void radioDiagDisconnected(uint32_t reason)
+ {
++    diagnostics_log(LOG_INFO, LOG_SOURCE_HAL, 0xCE7D, (int32_t)reason, 0);
+     atomic_store(&sbb_radio_start_diag.disconnectedReason, reason);
+     atomic_fetch_add(&sbb_radio_start_diag.disconnectedCount, 1);
+ }
+ 
+-static void IRAM_ATTR radioAllocFailed(size_t size, uint32_t caps, const char *function)
++static void radioAllocFailed(size_t size, uint32_t caps, const char *function)
+ {
+     (void)function;
+     if (!atomic_load_explicit(&sbb_radio_start_diag.capturing, memory_order_relaxed))
+@@ -419,6 +432,12 @@ static ErrorCode start(WifiBackend *b, uint32_t operation)
+     atomic_store(&sbb_radio_start_diag.capturing, 0);
+     sbb_radio_start_diag.hal_error = error;
+     sbb_radio_start_diag.dmaMinimum = heap_caps_get_minimum_free_size(caps);
++    diagnostics_log(LOG_INFO, LOG_SOURCE_HAL, 0xCE7C, sbb_radio_start_diag.sdkError, error);
++    diagnostics_log(LOG_INFO,
++                    LOG_SOURCE_HAL,
++                    0xCE7B,
++                    atomic_load(&sbb_radio_start_diag.failures),
++                    sbb_radio_start_diag.dmaMinimum);
+     return error;
+ }
+ #endif

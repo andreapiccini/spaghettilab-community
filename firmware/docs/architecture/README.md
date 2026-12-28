@@ -1,3 +1,5 @@
+> **Checkpoint timer28dicembre:** [Wi-Fi, cause misurate e confronti](../../tools/TIMER_WIFI_AND_OUTLIERS_2026-12-28.md). R13, due controlli sulla nuova rete: circa 7 µs medi, massimi 32/40 µs (avvio incluso); target sotto 10 µs aperto. R43/R44/R46 non adottate.
+
 > **Timer1ms: abbinamento dei contatori.** Correzione locale con0B RAM/IRAM aggiunti: due minuti fisici,70276attese,extra27,526µs medio,max283µs,2,235%oltre100µs. Nessuna soglia/frequenza/capacità cambiata; criterio tutte≤100µs ancora aperto. [Diagnosi e confronti](../../tools/TIMER_CLOCK_CAUSE_2026-12-25.md).
 
 > **Ultimo confronto publish:** cinque varianti fisiche da60s scartate, nessuna nuova modifica di produzione. Riferimento1bb4 conservato; obiettivo extra100us ancora aperto. [Esiti e ripresa](../../tools/PUBLISH_CONTINUATION_TRIALS_2026-12-25.md).
