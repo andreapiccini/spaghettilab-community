@@ -1,5 +1,25 @@
 # Riconnessione Flow, configurazione effettiva e programma attivo
 
+## Richiesta corrente: implementazione FLOW-REC-01
+
+Contratto funzionale richiesto: risposta autorevole in sola lettura dopo Hello
+per UID, avvio, generazione, immagine realmente associata, stato VM/transizione,
+staging distinto e riferimento di configurazione quando attestabile.
+Collegamenti Flow: **048, 049, 051, 052**.
+
+Ricognizione su `9eed26d9` completata: durante il trial lo slot persistente può
+ancora indicare A mentre la VM esegue B; il digest dell'ultimo LoadBegin non è
+un'identità per-slot. Serve quindi una pubblicazione esplicita dal proprietario
+Runtime, non una semplice estensione di Status.
+
+**Piano tecnico pronto, in attesa di conferma richiesta da AGENTS.md:**
+[DEC-FLOW-REC-01-IDENTITY](../architecture/PROPOSED_FLOW_REC_01_IDENTITY.md).
+Specifica schema additivo, disponibilità/stati, digest per-slot, avvio, coerenza,
+budget, matrice prove e fixture decoder. Nessuna implementazione, chiusura del
+ticket o attestazione di interoperabilità ancora eseguita. La registrazione
+originaria seguente rimane la cronologia e il perimetro dei ticket successivi.
+
+
 Richiesta del 21 dicembre 2026. **Backlog futuro: nessuna implementazione,
 modifica di protocollo o architettura approvata con questa registrazione.**
 Affianca i 106 ticket/256 criteri originali senza modificarli né chiuderli.
