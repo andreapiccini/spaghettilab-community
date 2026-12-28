@@ -1,5 +1,8 @@
 # Ripresa Wi-Fi e timer — checkpoint del28 dicembre2026
 
+> Aggiornamento successivo: [diagnosi completa R53–R59](TIMER_FOCUSED_RESIDUALS_2026-12-28.md). Priorità picchi<10µs, poi media idealmente<5µs. R59 normale scartato; ripristino R50 e nuovo controllo42717campioni/media6,995201/max52µs (avvio incluso). R60 diagnostica identità task in corso: leggere il JSON, non presumere R50 ancora installato. Leggere il JSON corrente per boot/ultimo comando: command1..90 consumati, non riprodurli. Archivio crash29/boot808 da errore della sonda R55 conservato. Nessuna variante diagnostica promossa. I numeri storici sotto restano tali.
+
+
 Wi-Fi risolto sulla rete2,4GHz `Starlink-WiFi-24ghz`: combinazione SSID/credenziale autorizzata. SDK/HAL inizializzano correttamente, nessuna allocazione fallita. Non serve cambiare firmware, autenticazione, eFuse o priorità Wi-Fi. Credenziali conservate soltanto nei file privati locali, non in Git. Il tentativo con priorità SDK23 non risolveva; ripristinata la priorità3 del riferimento.
 
 ## Esiti fisici confrontabili
@@ -33,7 +36,7 @@ R50 totale: **85687misure, media6.984490µs, massimo osservato23µs, 615oltre10�
 
 Scheda singola UID30962499065124; immagine di banco **R50** SHA256 8e424fba229b526e4d153e9888ba1777cbd89115f29f4c5ce41367df3726104d, ultima verifica avvioSDK e60 s nel ritornoR50. Programma fermato/eliminato, radio OFF,16 righe isolate, crashcounter invariato. OwnerUSB158 mantiene la porta aperta; non aprire un secondo client né riprodurre command1..61. Leggere prima lo stato reale e i ricevuti. Nessun altro dispositivo USB va coinvolto.
 
-Sorgente attivo nella working tree: solo prefisso catturaR50 con opzioni **defaultOFF**; nessuna promozione di preset di produzione/main/tag. L'affinità del timer daemon è soltanto nella configurazione dell'artefatto sperimentale, NON modificata nei default produzione. Per ricostruireR50: applicare la patch e il frammentoLF del suo `source-overlay`, i flag/config esatti di`candidate-build.json`, SDK5.5.4. SDKdelta rispettoR13 limitato a NO_AFFINITY y→n, CPU0 n→y, maschera derivata0x7fffffff→0. Non fidarsi della cache del build condiviso, attualmente rimastaR52. Le sondeR47/R48 sono disattivate/rimosse dall'albero di codice; overlay storici non sono default nuovi.
+Sorgente attivo nella working tree: solo prefisso catturaR50 con opzioni **defaultOFF**; nessuna promozione di preset di produzione/main/tag. L'affinità del timer daemon è soltanto nella configurazione dell'artefatto sperimentale, NON modificata nei default produzione. Per ricostruireR50: applicare la patch e il frammentoLF del suo `source-overlay`, i flag/config esatti di`candidate-build.json`, SDK5.5.4. SDKdelta rispettoR13 limitato a NO_AFFINITY y→n, CPU0 n→y, maschera derivata0x7fffffff→0. Non fidarsi della cache del build condiviso, da verificare tramite manifest: ultima compilazione R59 scartata, non usare la cache condivisa come prova di R50. Le sondeR47/R48 sono disattivate/rimosse dall'albero di codice; overlay storici non sono default nuovi.
 
 Riferimento di rollbackR13: SHA256 4b29fd9b49f07445c54bbfd2c90a7ba2e208fd7d73842bc86b1991bf4eaffd3f, configurazione originale e sorgenti precedenti al prefisso. Non cancellare NVS, eFuse o archivio.
 

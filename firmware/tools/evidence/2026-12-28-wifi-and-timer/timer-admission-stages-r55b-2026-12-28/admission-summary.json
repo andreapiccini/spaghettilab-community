@@ -1,0 +1,2369 @@
+{
+  "scope": "Diagnostic stage/caller brackets onR50, current waitIDs, 1us quantization, original time_now provider. Service phases do not prove exclusive CPU cost; IRQ/cache can extend a stage. Bracketed NativePoll call includes its lookup/cold fetch; timings retained with metadataflags.",
+  "header": {
+    "version": 36,
+    "frozen": 1,
+    "seen": 37710,
+    "missed": 0,
+    "invalid": 5037,
+    "early": 0,
+    "over10": 358,
+    "over20": 8,
+    "over40": 0,
+    "over100": 0,
+    "clockMatches": 37710,
+    "stageMatches": 32673,
+    "entryLate": 18,
+    "executorLate": 52,
+    "drainedLate": 61,
+    "handoffLate": 66,
+    "maxClockSpanCycles": 2150,
+    "maxEntryExecutorCycles": 196704,
+    "maxExecutorDrainCycles": 1691,
+    "maxDrainHandoffCycles": 1524,
+    "stageSequenceMismatch": 5037,
+    "stageOrderError": 0,
+    "wideClockSpan": 54,
+    "over80": 0,
+    "firstValue": 86145747,
+    "firstLateCount": 16
+  },
+  "records": [
+    {
+      "extra": 11,
+      "due": 86870330,
+      "value": 86870341,
+      "clockBefore": 3737696276,
+      "clockAfter": 3737696486,
+      "clockValue": 86870341,
+      "peerPc": 597,
+      "flags": 0,
+      "slot": 0,
+      "class": "first16_over10",
+      "waitSequence": 455,
+      "phase": 2,
+      "phase_name": "registry",
+      "clock_span_us": 0.875,
+      "stages": {
+        "entry": {
+          "cycles": 3737682809,
+          "sequence": 455,
+          "relative_due_bounds_us": [
+            -45.9875,
+            -44.1125
+          ]
+        },
+        "executor": {
+          "cycles": 3737684090,
+          "sequence": 455,
+          "relative_due_bounds_us": [
+            -40.65,
+            -38.775
+          ]
+        },
+        "drained": {
+          "cycles": 3737684187,
+          "sequence": 455,
+          "relative_due_bounds_us": [
+            -40.24583333333333,
+            -38.37083333333333
+          ]
+        },
+        "handoff": {
+          "cycles": 3737684356,
+          "sequence": 455,
+          "relative_due_bounds_us": [
+            -39.541666666666664,
+            -37.666666666666664
+          ]
+        }
+      },
+      "sequence_matches": true,
+      "stage_gaps_us": {
+        "entry_to_executor": 5.3375,
+        "executor_to_drained": 0.4041666666666667,
+        "drained_to_handoff": 0.7041666666666667
+      },
+      "handoff_to_vm_bounds_us": [
+        49.666666666666664,
+        50.541666666666664
+      ],
+      "last_observer_call": {
+        "begin": 3737672108,
+        "end": 3737672243,
+        "span_us": 0.5625,
+        "begin_relative_due_bounds_us": [
+          -90.575,
+          -88.7
+        ],
+        "end_relative_due_bounds_us": [
+          -90.0125,
+          -88.1375
+        ]
+      }
+    },
+    {
+      "extra": 11,
+      "due": 86939331,
+      "value": 86939342,
+      "clockBefore": 3754256425,
+      "clockAfter": 3754256654,
+      "clockValue": 86939342,
+      "peerPc": 610,
+      "flags": 0,
+      "slot": 1,
+      "class": "first16_over10",
+      "waitSequence": 498,
+      "phase": 2,
+      "phase_name": "registry",
+      "clock_span_us": 0.9541666666666667,
+      "stages": {
+        "entry": {
+          "cycles": 3754245716,
+          "sequence": 498,
+          "relative_due_bounds_us": [
+            -34.575,
+            -32.62083333333333
+          ]
+        },
+        "executor": {
+          "cycles": 3754245742,
+          "sequence": 498,
+          "relative_due_bounds_us": [
+            -34.46666666666667,
+            -32.5125
+          ]
+        },
+        "drained": {
+          "cycles": 3754245837,
+          "sequence": 498,
+          "relative_due_bounds_us": [
+            -34.07083333333333,
+            -32.11666666666667
+          ]
+        },
+        "handoff": {
+          "cycles": 3754246005,
+          "sequence": 498,
+          "relative_due_bounds_us": [
+            -33.37083333333333,
+            -31.416666666666664
+          ]
+        }
+      },
+      "sequence_matches": true,
+      "stage_gaps_us": {
+        "entry_to_executor": 0.10833333333333334,
+        "executor_to_drained": 0.3958333333333333,
+        "drained_to_handoff": 0.7
+      },
+      "handoff_to_vm_bounds_us": [
+        43.416666666666664,
+        44.37083333333333
+      ],
+      "last_observer_call": {
+        "begin": 3754237117,
+        "end": 3754237252,
+        "span_us": 0.5625,
+        "begin_relative_due_bounds_us": [
+          -70.40416666666667,
+          -68.45
+        ],
+        "end_relative_due_bounds_us": [
+          -69.84166666666667,
+          -67.8875
+        ]
+      }
+    },
+    {
+      "extra": 12,
+      "due": 87393334,
+      "value": 87393346,
+      "clockBefore": 3863217347,
+      "clockAfter": 3863217578,
+      "clockValue": 87393346,
+      "peerPc": 613,
+      "flags": 0,
+      "slot": 2,
+      "class": "first16_over10",
+      "waitSequence": 781,
+      "phase": 1,
+      "phase_name": "completion",
+      "clock_span_us": 0.9625,
+      "stages": {
+        "entry": {
+          "cycles": 3863206572,
+          "sequence": 781,
+          "relative_due_bounds_us": [
+            -33.858333333333334,
+            -31.895833333333336
+          ]
+        },
+        "executor": {
+          "cycles": 3863206606,
+          "sequence": 781,
+          "relative_due_bounds_us": [
+            -33.71666666666667,
+            -31.75416666666667
+          ]
+        },
+        "drained": {
+          "cycles": 3863206700,
+          "sequence": 781,
+          "relative_due_bounds_us": [
+            -33.325,
+            -31.362499999999997
+          ]
+        },
+        "handoff": {
+          "cycles": 3863206868,
+          "sequence": 781,
+          "relative_due_bounds_us": [
+            -32.625,
+            -30.6625
+          ]
+        }
+      },
+      "sequence_matches": true,
+      "stage_gaps_us": {
+        "entry_to_executor": 0.14166666666666666,
+        "executor_to_drained": 0.39166666666666666,
+        "drained_to_handoff": 0.7
+      },
+      "handoff_to_vm_bounds_us": [
+        43.6625,
+        44.625
+      ],
+      "last_observer_call": {
+        "begin": 3863196700,
+        "end": 3863196836,
+        "span_us": 0.5666666666666667,
+        "begin_relative_due_bounds_us": [
+          -74.99166666666666,
+          -73.02916666666667
+        ],
+        "end_relative_due_bounds_us": [
+          -74.425,
+          -72.4625
+        ]
+      }
+    },
+    {
+      "extra": 14,
+      "due": 87475797,
+      "value": 87475811,
+      "clockBefore": 3883008865,
+      "clockAfter": 3883009091,
+      "clockValue": 87475811,
+      "peerPc": 624,
+      "flags": 0,
+      "slot": 3,
+      "class": "first16_over10",
+      "waitSequence": 832,
+      "phase": 1,
+      "phase_name": "completion",
+      "clock_span_us": 0.9416666666666667,
+      "stages": {
+        "entry": {
+          "cycles": 3883006840,
+          "sequence": 832,
+          "relative_due_bounds_us": [
+            4.620833333333334,
+            6.5625
+          ]
+        },
+        "executor": {
+          "cycles": 3883006868,
+          "sequence": 832,
+          "relative_due_bounds_us": [
+            4.737500000000001,
+            6.679166666666667
+          ]
+        },
+        "drained": {
+          "cycles": 3883006965,
+          "sequence": 832,
+          "relative_due_bounds_us": [
+            5.1416666666666675,
+            7.083333333333333
+          ]
+        },
+        "handoff": {
+          "cycles": 3883007137,
+          "sequence": 832,
+          "relative_due_bounds_us": [
+            5.8583333333333325,
+            7.8
+          ]
+        }
+      },
+      "sequence_matches": true,
+      "stage_gaps_us": {
+        "entry_to_executor": 0.11666666666666667,
+        "executor_to_drained": 0.4041666666666667,
+        "drained_to_handoff": 0.7166666666666667
+      },
+      "handoff_to_vm_bounds_us": [
+        7.2,
+        8.141666666666667
+      ],
+      "last_observer_call": {
+        "begin": 3882988985,
+        "end": 3882991322,
+        "span_us": 9.7375,
+        "begin_relative_due_bounds_us": [
+          -69.775,
+          -67.83333333333333
+        ],
+        "end_relative_due_bounds_us": [
+          -60.037499999999994,
+          -58.09583333333333
+        ]
+      }
+    },
+    {
+      "extra": 11,
+      "due": 87485328,
+      "value": 87485339,
+      "clockBefore": 3885295813,
+      "clockAfter": 3885296024,
+      "clockValue": 87485339,
+      "peerPc": 625,
+      "flags": 0,
+      "slot": 4,
+      "class": "first16_over10",
+      "waitSequence": 838,
+      "phase": 4,
+      "phase_name": "scheduler",
+      "clock_span_us": 0.8791666666666667,
+      "stages": {
+        "entry": {
+          "cycles": 3885270325,
+          "sequence": 838,
+          "relative_due_bounds_us": [
+            -96.07916666666667,
+            -94.2
+          ]
+        },
+        "executor": {
+          "cycles": 3885280005,
+          "sequence": 838,
+          "relative_due_bounds_us": [
+            -55.74583333333334,
+            -53.86666666666666
+          ]
+        },
+        "drained": {
+          "cycles": 3885280099,
+          "sequence": 838,
+          "relative_due_bounds_us": [
+            -55.35416666666667,
+            -53.474999999999994
+          ]
+        },
+        "handoff": {
+          "cycles": 3885280271,
+          "sequence": 838,
+          "relative_due_bounds_us": [
+            -54.6375,
+            -52.75833333333334
+          ]
+        }
+      },
+      "sequence_matches": true,
+      "stage_gaps_us": {
+        "entry_to_executor": 40.333333333333336,
+        "executor_to_drained": 0.39166666666666666,
+        "drained_to_handoff": 0.7166666666666667
+      },
+      "handoff_to_vm_bounds_us": [
+        64.75833333333334,
+        65.6375
+      ],
+      "last_observer_call": {
+        "begin": 3885273292,
+        "end": 3885273398,
+        "span_us": 0.44166666666666665,
+        "begin_relative_due_bounds_us": [
+          -83.71666666666667,
+          -81.8375
+        ],
+        "end_relative_due_bounds_us": [
+          -83.275,
+          -81.39583333333333
+        ]
+      }
+    },
+    {
+      "extra": 12,
+      "due": 87518332,
+      "value": 87518344,
+      "clockBefore": 3893216797,
+      "clockAfter": 3893217026,
+      "clockValue": 87518344,
+      "peerPc": 626,
+      "flags": 0,
+      "slot": 5,
+      "class": "first16_over10",
+      "waitSequence": 858,
+      "phase": 3,
+      "phase_name": "debug",
+      "clock_span_us": 0.9541666666666667,
+      "stages": {
+        "entry": {
+          "cycles": 3893202576,
+          "sequence": 858,
+          "relative_due_bounds_us": [
+            -48.208333333333336,
+            -46.25416666666667
+          ]
+        },
+        "executor": {
+          "cycles": 3893202603,
+          "sequence": 858,
+          "relative_due_bounds_us": [
+            -48.09583333333333,
+            -46.141666666666666
+          ]
+        },
+        "drained": {
+          "cycles": 3893202697,
+          "sequence": 858,
+          "relative_due_bounds_us": [
+            -47.704166666666666,
+            -45.75
+          ]
+        },
+        "handoff": {
+          "cycles": 3893202865,
+          "sequence": 858,
+          "relative_due_bounds_us": [
+            -47.00416666666667,
+            -45.05
+          ]
+        }
+      },
+      "sequence_matches": true,
+      "stage_gaps_us": {
+        "entry_to_executor": 0.1125,
+        "executor_to_drained": 0.39166666666666666,
+        "drained_to_handoff": 0.7
+      },
+      "handoff_to_vm_bounds_us": [
+        58.05,
+        59.00416666666667
+      ],
+      "last_observer_call": {
+        "begin": 3893196096,
+        "end": 3893196204,
+        "span_us": 0.45,
+        "begin_relative_due_bounds_us": [
+          -75.20833333333333,
+          -73.25416666666666
+        ],
+        "end_relative_due_bounds_us": [
+          -74.75833333333334,
+          -72.80416666666666
+        ]
+      }
+    },
+    {
+      "extra": 11,
+      "due": 87831331,
+      "value": 87831342,
+      "clockBefore": 3968336510,
+      "clockAfter": 3968336739,
+      "clockValue": 87831342,
+      "peerPc": 624,
+      "flags": 0,
+      "slot": 6,
+      "class": "first16_over10",
+      "waitSequence": 1056,
+      "phase": 4,
+      "phase_name": "scheduler",
+      "clock_span_us": 0.9541666666666667,
+      "stages": {
+        "entry": {
+          "cycles": 3968318405,
+          "sequence": 1056,
+          "relative_due_bounds_us": [
+            -65.39166666666667,
+            -63.4375
+          ]
+        },
+        "executor": {
+          "cycles": 3968319360,
+          "sequence": 1056,
+          "relative_due_bounds_us": [
+            -61.412499999999994,
+            -59.45833333333333
+          ]
+        },
+        "drained": {
+          "cycles": 3968319459,
+          "sequence": 1056,
+          "relative_due_bounds_us": [
+            -61.0,
+            -59.045833333333334
+          ]
+        },
+        "handoff": {
+          "cycles": 3968319635,
+          "sequence": 1056,
+          "relative_due_bounds_us": [
+            -60.266666666666666,
+            -58.3125
+          ]
+        }
+      },
+      "sequence_matches": true,
+      "stage_gaps_us": {
+        "entry_to_executor": 3.9791666666666665,
+        "executor_to_drained": 0.4125,
+        "drained_to_handoff": 0.7333333333333333
+      },
+      "handoff_to_vm_bounds_us": [
+        70.3125,
+        71.26666666666667
+      ],
+      "last_observer_call": {
+        "begin": 3968317001,
+        "end": 3968317287,
+        "span_us": 1.1916666666666667,
+        "begin_relative_due_bounds_us": [
+          -71.24166666666666,
+          -69.2875
+        ],
+        "end_relative_due_bounds_us": [
+          -70.05,
+          -68.09583333333333
+        ]
+      }
+    },
+    {
+      "extra": 12,
+      "due": 87852327,
+      "value": 87852339,
+      "clockBefore": 3973374457,
+      "clockAfter": 3973375917,
+      "clockValue": 87852339,
+      "peerPc": 613,
+      "flags": 10,
+      "slot": 7,
+      "class": "first16_over10",
+      "waitSequence": 1069,
+      "phase": 4,
+      "phase_name": "scheduler",
+      "clock_span_us": 6.083333333333333,
+      "stages": {
+        "entry": {
+          "cycles": 3973071763,
+          "sequence": 1068,
+          "relative_due_bounds_us": [
+            -1255.3083333333334,
+            -1248.225
+          ]
+        },
+        "executor": {
+          "cycles": 3973358326,
+          "sequence": 1069,
+          "relative_due_bounds_us": [
+            -61.295833333333334,
+            -54.212500000000006
+          ]
+        },
+        "drained": {
+          "cycles": 3973358420,
+          "sequence": 1069,
+          "relative_due_bounds_us": [
+            -60.90416666666667,
+            -53.82083333333334
+          ]
+        },
+        "handoff": {
+          "cycles": 3973358590,
+          "sequence": 1069,
+          "relative_due_bounds_us": [
+            -60.19583333333334,
+            -53.1125
+          ]
+        }
+      },
+      "sequence_matches": false,
+      "stage_gaps_us": {
+        "entry_to_executor": 1194.0125,
+        "executor_to_drained": 0.39166666666666666,
+        "drained_to_handoff": 0.7083333333333334
+      },
+      "handoff_to_vm_bounds_us": [
+        66.1125,
+        72.19583333333334
+      ],
+      "last_observer_call": {
+        "begin": 3973162116,
+        "end": 3973163770,
+        "span_us": 6.891666666666667,
+        "begin_relative_due_bounds_us": [
+          -878.8375,
+          -871.7541666666667
+        ],
+        "end_relative_due_bounds_us": [
+          -871.9458333333333,
+          -864.8625
+        ]
+      }
+    },
+    {
+      "extra": 12,
+      "due": 87981330,
+      "value": 87981342,
+      "clockBefore": 4004336425,
+      "clockAfter": 4004336654,
+      "clockValue": 87981342,
+      "peerPc": 618,
+      "flags": 8,
+      "slot": 8,
+      "class": "first16_over10",
+      "waitSequence": 1149,
+      "phase": 4,
+      "phase_name": "scheduler",
+      "clock_span_us": 0.9541666666666667,
+      "stages": {
+        "entry": {
+          "cycles": 4004050048,
+          "sequence": 1148,
+          "relative_due_bounds_us": [
+            -1182.1916666666666,
+            -1180.2375
+          ]
+        },
+        "executor": {
+          "cycles": 4004321923,
+          "sequence": 1149,
+          "relative_due_bounds_us": [
+            -49.37916666666667,
+            -47.425
+          ]
+        },
+        "drained": {
+          "cycles": 4004322017,
+          "sequence": 1149,
+          "relative_due_bounds_us": [
+            -48.9875,
+            -47.03333333333333
+          ]
+        },
+        "handoff": {
+          "cycles": 4004322185,
+          "sequence": 1149,
+          "relative_due_bounds_us": [
+            -48.2875,
+            -46.333333333333336
+          ]
+        }
+      },
+      "sequence_matches": false,
+      "stage_gaps_us": {
+        "entry_to_executor": 1132.8125,
+        "executor_to_drained": 0.39166666666666666,
+        "drained_to_handoff": 0.7
+      },
+      "handoff_to_vm_bounds_us": [
+        59.333333333333336,
+        60.2875
+      ],
+      "last_observer_call": {
+        "begin": 4004121979,
+        "end": 4004122112,
+        "span_us": 0.5541666666666667,
+        "begin_relative_due_bounds_us": [
+          -882.4791666666666,
+          -880.525
+        ],
+        "end_relative_due_bounds_us": [
+          -881.925,
+          -879.9708333333333
+        ]
+      }
+    },
+    {
+      "extra": 12,
+      "due": 88362333,
+      "value": 88362345,
+      "clockBefore": 4095777055,
+      "clockAfter": 4095777284,
+      "clockValue": 88362345,
+      "peerPc": 611,
+      "flags": 0,
+      "slot": 9,
+      "class": "first16_over10",
+      "waitSequence": 1388,
+      "phase": 4,
+      "phase_name": "scheduler",
+      "clock_span_us": 0.9541666666666667,
+      "stages": {
+        "entry": {
+          "cycles": 4095615200,
+          "sequence": 1388,
+          "relative_due_bounds_us": [
+            -663.35,
+            -661.3958333333334
+          ]
+        },
+        "executor": {
+          "cycles": 4095762229,
+          "sequence": 1388,
+          "relative_due_bounds_us": [
+            -50.729166666666664,
+            -48.775
+          ]
+        },
+        "drained": {
+          "cycles": 4095762323,
+          "sequence": 1388,
+          "relative_due_bounds_us": [
+            -50.3375,
+            -48.38333333333333
+          ]
+        },
+        "handoff": {
+          "cycles": 4095762491,
+          "sequence": 1388,
+          "relative_due_bounds_us": [
+            -49.6375,
+            -47.68333333333333
+          ]
+        }
+      },
+      "sequence_matches": true,
+      "stage_gaps_us": {
+        "entry_to_executor": 612.6208333333333,
+        "executor_to_drained": 0.39166666666666666,
+        "drained_to_handoff": 0.7
+      },
+      "handoff_to_vm_bounds_us": [
+        60.68333333333333,
+        61.6375
+      ],
+      "last_observer_call": {
+        "begin": 4095619862,
+        "end": 4095619995,
+        "span_us": 0.5541666666666667,
+        "begin_relative_due_bounds_us": [
+          -643.925,
+          -641.9708333333333
+        ],
+        "end_relative_due_bounds_us": [
+          -643.3708333333333,
+          -641.4166666666666
+        ]
+      }
+    },
+    {
+      "extra": 11,
+      "due": 88394328,
+      "value": 88394339,
+      "clockBefore": 4103455743,
+      "clockAfter": 4103455931,
+      "clockValue": 88394339,
+      "peerPc": 617,
+      "flags": 0,
+      "slot": 10,
+      "class": "first16_over10",
+      "waitSequence": 1408,
+      "phase": 2,
+      "phase_name": "registry",
+      "clock_span_us": 0.7833333333333333,
+      "stages": {
+        "entry": {
+          "cycles": 4103440942,
+          "sequence": 1408,
+          "relative_due_bounds_us": [
+            -51.454166666666666,
+            -49.670833333333334
+          ]
+        },
+        "executor": {
+          "cycles": 4103440968,
+          "sequence": 1408,
+          "relative_due_bounds_us": [
+            -51.34583333333333,
+            -49.5625
+          ]
+        },
+        "drained": {
+          "cycles": 4103441062,
+          "sequence": 1408,
+          "relative_due_bounds_us": [
+            -50.954166666666666,
+            -49.170833333333334
+          ]
+        },
+        "handoff": {
+          "cycles": 4103441230,
+          "sequence": 1408,
+          "relative_due_bounds_us": [
+            -50.25416666666667,
+            -48.47083333333333
+          ]
+        }
+      },
+      "sequence_matches": true,
+      "stage_gaps_us": {
+        "entry_to_executor": 0.10833333333333334,
+        "executor_to_drained": 0.39166666666666666,
+        "drained_to_handoff": 0.7
+      },
+      "handoff_to_vm_bounds_us": [
+        60.47083333333333,
+        61.25416666666667
+      ],
+      "last_observer_call": {
+        "begin": 4103433533,
+        "end": 4103434091,
+        "span_us": 2.325,
+        "begin_relative_due_bounds_us": [
+          -82.325,
+          -80.54166666666667
+        ],
+        "end_relative_due_bounds_us": [
+          -80.0,
+          -78.21666666666667
+        ]
+      }
+    },
+    {
+      "extra": 12,
+      "due": 88570327,
+      "value": 88570339,
+      "clockBefore": 4145694521,
+      "clockAfter": 4145695963,
+      "clockValue": 88570339,
+      "peerPc": 618,
+      "flags": 10,
+      "slot": 11,
+      "class": "first16_over10",
+      "waitSequence": 1519,
+      "phase": 4,
+      "phase_name": "scheduler",
+      "clock_span_us": 6.008333333333334,
+      "stages": {
+        "entry": {
+          "cycles": 4145403208,
+          "sequence": 1518,
+          "relative_due_bounds_us": [
+            -1207.8125,
+            -1200.8041666666666
+          ]
+        },
+        "executor": {
+          "cycles": 4145681628,
+          "sequence": 1519,
+          "relative_due_bounds_us": [
+            -47.729166666666664,
+            -40.72083333333333
+          ]
+        },
+        "drained": {
+          "cycles": 4145681722,
+          "sequence": 1519,
+          "relative_due_bounds_us": [
+            -47.3375,
+            -40.329166666666666
+          ]
+        },
+        "handoff": {
+          "cycles": 4145681890,
+          "sequence": 1519,
+          "relative_due_bounds_us": [
+            -46.6375,
+            -39.62916666666667
+          ]
+        }
+      },
+      "sequence_matches": false,
+      "stage_gaps_us": {
+        "entry_to_executor": 1160.0833333333333,
+        "executor_to_drained": 0.39166666666666666,
+        "drained_to_handoff": 0.7
+      },
+      "handoff_to_vm_bounds_us": [
+        52.62916666666667,
+        58.6375
+      ],
+      "last_observer_call": {
+        "begin": 4145486246,
+        "end": 4145487492,
+        "span_us": 5.191666666666666,
+        "begin_relative_due_bounds_us": [
+          -861.8208333333333,
+          -854.8125
+        ],
+        "end_relative_due_bounds_us": [
+          -856.6291666666667,
+          -849.6208333333333
+        ]
+      }
+    },
+    {
+      "extra": 11,
+      "due": 88675328,
+      "value": 88675339,
+      "clockBefore": 4170895753,
+      "clockAfter": 4170895964,
+      "clockValue": 88675339,
+      "peerPc": 610,
+      "flags": 0,
+      "slot": 12,
+      "class": "first16_over10",
+      "waitSequence": 1585,
+      "phase": 2,
+      "phase_name": "registry",
+      "clock_span_us": 0.8791666666666667,
+      "stages": {
+        "entry": {
+          "cycles": 4170879826,
+          "sequence": 1585,
+          "relative_due_bounds_us": [
+            -56.24166666666666,
+            -54.3625
+          ]
+        },
+        "executor": {
+          "cycles": 4170879861,
+          "sequence": 1585,
+          "relative_due_bounds_us": [
+            -56.09583333333333,
+            -54.21666666666667
+          ]
+        },
+        "drained": {
+          "cycles": 4170879955,
+          "sequence": 1585,
+          "relative_due_bounds_us": [
+            -55.704166666666666,
+            -53.825
+          ]
+        },
+        "handoff": {
+          "cycles": 4170880123,
+          "sequence": 1585,
+          "relative_due_bounds_us": [
+            -55.00416666666666,
+            -53.125
+          ]
+        }
+      },
+      "sequence_matches": true,
+      "stage_gaps_us": {
+        "entry_to_executor": 0.14583333333333334,
+        "executor_to_drained": 0.39166666666666666,
+        "drained_to_handoff": 0.7
+      },
+      "handoff_to_vm_bounds_us": [
+        65.125,
+        66.00416666666666
+      ],
+      "last_observer_call": {
+        "begin": 4170873440,
+        "end": 4170873548,
+        "span_us": 0.45,
+        "begin_relative_due_bounds_us": [
+          -82.85,
+          -80.97083333333333
+        ],
+        "end_relative_due_bounds_us": [
+          -82.4,
+          -80.52083333333333
+        ]
+      }
+    },
+    {
+      "extra": 12,
+      "due": 88718327,
+      "value": 88718339,
+      "clockBefore": 4181214466,
+      "clockAfter": 4181215950,
+      "clockValue": 88718339,
+      "peerPc": 625,
+      "flags": 2,
+      "slot": 13,
+      "class": "first16_over10",
+      "waitSequence": 1612,
+      "phase": 4,
+      "phase_name": "scheduler",
+      "clock_span_us": 6.183333333333334,
+      "stages": {
+        "entry": {
+          "cycles": 4181103559,
+          "sequence": 1612,
+          "relative_due_bounds_us": [
+            -456.29583333333335,
+            -449.1125
+          ]
+        },
+        "executor": {
+          "cycles": 4181200565,
+          "sequence": 1612,
+          "relative_due_bounds_us": [
+            -52.10416666666667,
+            -44.920833333333334
+          ]
+        },
+        "drained": {
+          "cycles": 4181200659,
+          "sequence": 1612,
+          "relative_due_bounds_us": [
+            -51.7125,
+            -44.52916666666667
+          ]
+        },
+        "handoff": {
+          "cycles": 4181200827,
+          "sequence": 1612,
+          "relative_due_bounds_us": [
+            -51.0125,
+            -43.829166666666666
+          ]
+        }
+      },
+      "sequence_matches": true,
+      "stage_gaps_us": {
+        "entry_to_executor": 404.19166666666666,
+        "executor_to_drained": 0.39166666666666666,
+        "drained_to_handoff": 0.7
+      },
+      "handoff_to_vm_bounds_us": [
+        56.829166666666666,
+        63.0125
+      ],
+      "last_observer_call": {
+        "begin": 4181107948,
+        "end": 4181108080,
+        "span_us": 0.55,
+        "begin_relative_due_bounds_us": [
+          -438.0083333333333,
+          -430.825
+        ],
+        "end_relative_due_bounds_us": [
+          -437.4583333333333,
+          -430.275
+        ]
+      }
+    },
+    {
+      "extra": 12,
+      "due": 88767332,
+      "value": 88767344,
+      "clockBefore": 4192976785,
+      "clockAfter": 4192977014,
+      "clockValue": 88767344,
+      "peerPc": 604,
+      "flags": 0,
+      "slot": 14,
+      "class": "first16_over10",
+      "waitSequence": 1643,
+      "phase": 1,
+      "phase_name": "completion",
+      "clock_span_us": 0.9541666666666667,
+      "stages": {
+        "entry": {
+          "cycles": 4192960141,
+          "sequence": 1643,
+          "relative_due_bounds_us": [
+            -58.30416666666666,
+            -56.349999999999994
+          ]
+        },
+        "executor": {
+          "cycles": 4192960175,
+          "sequence": 1643,
+          "relative_due_bounds_us": [
+            -58.162499999999994,
+            -56.20833333333333
+          ]
+        },
+        "drained": {
+          "cycles": 4192960269,
+          "sequence": 1643,
+          "relative_due_bounds_us": [
+            -57.77083333333333,
+            -55.81666666666666
+          ]
+        },
+        "handoff": {
+          "cycles": 4192960437,
+          "sequence": 1643,
+          "relative_due_bounds_us": [
+            -57.07083333333334,
+            -55.11666666666666
+          ]
+        }
+      },
+      "sequence_matches": true,
+      "stage_gaps_us": {
+        "entry_to_executor": 0.14166666666666666,
+        "executor_to_drained": 0.39166666666666666,
+        "drained_to_handoff": 0.7
+      },
+      "handoff_to_vm_bounds_us": [
+        68.11666666666666,
+        69.07083333333334
+      ],
+      "last_observer_call": {
+        "begin": 4192952569,
+        "end": 4192952705,
+        "span_us": 0.5666666666666667,
+        "begin_relative_due_bounds_us": [
+          -89.85416666666667,
+          -87.9
+        ],
+        "end_relative_due_bounds_us": [
+          -89.2875,
+          -87.33333333333333
+        ]
+      }
+    },
+    {
+      "extra": 12,
+      "due": 88821331,
+      "value": 88821343,
+      "clockBefore": 4205936542,
+      "clockAfter": 4205936771,
+      "clockValue": 88821343,
+      "peerPc": 613,
+      "flags": 0,
+      "slot": 15,
+      "class": "first16_over10",
+      "waitSequence": 1677,
+      "phase": 204,
+      "phase_name": "meter_streams",
+      "clock_span_us": 0.9541666666666667,
+      "stages": {
+        "entry": {
+          "cycles": 4205920536,
+          "sequence": 1677,
+          "relative_due_bounds_us": [
+            -55.64583333333333,
+            -53.69166666666666
+          ]
+        },
+        "executor": {
+          "cycles": 4205920562,
+          "sequence": 1677,
+          "relative_due_bounds_us": [
+            -55.537499999999994,
+            -53.58333333333333
+          ]
+        },
+        "drained": {
+          "cycles": 4205920656,
+          "sequence": 1677,
+          "relative_due_bounds_us": [
+            -55.14583333333333,
+            -53.19166666666666
+          ]
+        },
+        "handoff": {
+          "cycles": 4205920824,
+          "sequence": 1677,
+          "relative_due_bounds_us": [
+            -54.44583333333334,
+            -52.49166666666666
+          ]
+        }
+      },
+      "sequence_matches": true,
+      "stage_gaps_us": {
+        "entry_to_executor": 0.10833333333333334,
+        "executor_to_drained": 0.39166666666666666,
+        "drained_to_handoff": 0.7
+      },
+      "handoff_to_vm_bounds_us": [
+        65.49166666666666,
+        66.44583333333334
+      ],
+      "last_observer_call": {
+        "begin": 4205913111,
+        "end": 4205913219,
+        "span_us": 0.45,
+        "begin_relative_due_bounds_us": [
+          -86.58333333333333,
+          -84.62916666666666
+        ],
+        "end_relative_due_bounds_us": [
+          -86.13333333333334,
+          -84.17916666666666
+        ]
+      }
+    },
+    {
+      "extra": 18,
+      "due": 144539831,
+      "value": 144539849,
+      "clockBefore": 398508939,
+      "clockAfter": 398509231,
+      "clockValue": 144539849,
+      "peerPc": 626,
+      "flags": 0,
+      "slot": 16,
+      "class": "highest16",
+      "waitSequence": 36695,
+      "phase": 2,
+      "phase_name": "registry",
+      "clock_span_us": 1.2166666666666666,
+      "stages": {
+        "entry": {
+          "cycles": 398505679,
+          "sequence": 36695,
+          "relative_due_bounds_us": [
+            3.1999999999999993,
+            5.416666666666666
+          ]
+        },
+        "executor": {
+          "cycles": 398506960,
+          "sequence": 36695,
+          "relative_due_bounds_us": [
+            8.5375,
+            10.754166666666666
+          ]
+        },
+        "drained": {
+          "cycles": 398507054,
+          "sequence": 36695,
+          "relative_due_bounds_us": [
+            8.929166666666667,
+            11.145833333333332
+          ]
+        },
+        "handoff": {
+          "cycles": 398507222,
+          "sequence": 36695,
+          "relative_due_bounds_us": [
+            9.629166666666666,
+            11.845833333333333
+          ]
+        }
+      },
+      "sequence_matches": true,
+      "stage_gaps_us": {
+        "entry_to_executor": 5.3375,
+        "executor_to_drained": 0.39166666666666666,
+        "drained_to_handoff": 0.7
+      },
+      "handoff_to_vm_bounds_us": [
+        7.154166666666667,
+        8.370833333333334
+      ],
+      "last_observer_call": {
+        "begin": 398489193,
+        "end": 398489594,
+        "span_us": 1.6708333333333334,
+        "begin_relative_due_bounds_us": [
+          -65.49166666666666,
+          -63.275000000000006
+        ],
+        "end_relative_due_bounds_us": [
+          -63.82083333333334,
+          -61.60416666666667
+        ]
+      }
+    },
+    {
+      "extra": 39,
+      "due": 91160775,
+      "value": 91160814,
+      "clockBefore": 472442289,
+      "clockAfter": 472442538,
+      "clockValue": 91160814,
+      "peerPc": 624,
+      "flags": 0,
+      "slot": 17,
+      "class": "highest16",
+      "waitSequence": 3144,
+      "phase": 2,
+      "phase_name": "registry",
+      "clock_span_us": 1.0375,
+      "stages": {
+        "entry": {
+          "cycles": 472440323,
+          "sequence": 3144,
+          "relative_due_bounds_us": [
+            29.770833333333336,
+            31.808333333333334
+          ]
+        },
+        "executor": {
+          "cycles": 472440358,
+          "sequence": 3144,
+          "relative_due_bounds_us": [
+            29.916666666666664,
+            31.954166666666666
+          ]
+        },
+        "drained": {
+          "cycles": 472440452,
+          "sequence": 3144,
+          "relative_due_bounds_us": [
+            30.308333333333334,
+            32.34583333333333
+          ]
+        },
+        "handoff": {
+          "cycles": 472440620,
+          "sequence": 3144,
+          "relative_due_bounds_us": [
+            31.008333333333333,
+            33.045833333333334
+          ]
+        }
+      },
+      "sequence_matches": true,
+      "stage_gaps_us": {
+        "entry_to_executor": 0.14583333333333334,
+        "executor_to_drained": 0.39166666666666666,
+        "drained_to_handoff": 0.7
+      },
+      "handoff_to_vm_bounds_us": [
+        6.954166666666667,
+        7.991666666666666
+      ],
+      "last_observer_call": {
+        "begin": 472415917,
+        "end": 472416025,
+        "span_us": 0.45,
+        "begin_relative_due_bounds_us": [
+          -71.92083333333333,
+          -69.88333333333334
+        ],
+        "end_relative_due_bounds_us": [
+          -71.47083333333333,
+          -69.43333333333334
+        ]
+      }
+    },
+    {
+      "extra": 22,
+      "due": 92667561,
+      "value": 92667583,
+      "clockBefore": 834066958,
+      "clockAfter": 834067213,
+      "clockValue": 92667583,
+      "peerPc": 625,
+      "flags": 0,
+      "slot": 18,
+      "class": "highest16",
+      "waitSequence": 4089,
+      "phase": 4,
+      "phase_name": "scheduler",
+      "clock_span_us": 1.0625,
+      "stages": {
+        "entry": {
+          "cycles": 833972565,
+          "sequence": 4089,
+          "relative_due_bounds_us": [
+            -372.3666666666667,
+            -370.3041666666667
+          ]
+        },
+        "executor": {
+          "cycles": 834065016,
+          "sequence": 4089,
+          "relative_due_bounds_us": [
+            12.845833333333333,
+            14.908333333333333
+          ]
+        },
+        "drained": {
+          "cycles": 834065110,
+          "sequence": 4089,
+          "relative_due_bounds_us": [
+            13.2375,
+            15.3
+          ]
+        },
+        "handoff": {
+          "cycles": 834065278,
+          "sequence": 4089,
+          "relative_due_bounds_us": [
+            13.9375,
+            16.0
+          ]
+        }
+      },
+      "sequence_matches": true,
+      "stage_gaps_us": {
+        "entry_to_executor": 385.2125,
+        "executor_to_drained": 0.39166666666666666,
+        "drained_to_handoff": 0.7
+      },
+      "handoff_to_vm_bounds_us": [
+        7.0,
+        8.0625
+      ],
+      "last_observer_call": {
+        "begin": 833978922,
+        "end": 833979055,
+        "span_us": 0.5541666666666667,
+        "begin_relative_due_bounds_us": [
+          -345.87916666666666,
+          -343.81666666666666
+        ],
+        "end_relative_due_bounds_us": [
+          -345.325,
+          -343.2625
+        ]
+      }
+    },
+    {
+      "extra": 36,
+      "due": 122567348,
+      "value": 122567384,
+      "clockBefore": 3715051768,
+      "clockAfter": 3715052016,
+      "clockValue": 122567384,
+      "peerPc": 624,
+      "flags": 8,
+      "slot": 19,
+      "class": "highest16",
+      "waitSequence": 22875,
+      "phase": 4,
+      "phase_name": "scheduler",
+      "clock_span_us": 1.0333333333333334,
+      "stages": {
+        "entry": {
+          "cycles": 3714749900,
+          "sequence": 22874,
+          "relative_due_bounds_us": [
+            -1222.8166666666666,
+            -1220.7833333333333
+          ]
+        },
+        "executor": {
+          "cycles": 3715049286,
+          "sequence": 22875,
+          "relative_due_bounds_us": [
+            24.625,
+            26.65833333333333
+          ]
+        },
+        "drained": {
+          "cycles": 3715049380,
+          "sequence": 22875,
+          "relative_due_bounds_us": [
+            25.016666666666666,
+            27.05
+          ]
+        },
+        "handoff": {
+          "cycles": 3715049548,
+          "sequence": 22875,
+          "relative_due_bounds_us": [
+            25.71666666666667,
+            27.75
+          ]
+        }
+      },
+      "sequence_matches": false,
+      "stage_gaps_us": {
+        "entry_to_executor": 1247.4416666666666,
+        "executor_to_drained": 0.39166666666666666,
+        "drained_to_handoff": 0.7
+      },
+      "handoff_to_vm_bounds_us": [
+        9.25,
+        10.283333333333333
+      ],
+      "last_observer_call": {
+        "begin": 3714835468,
+        "end": 3714836805,
+        "span_us": 5.570833333333334,
+        "begin_relative_due_bounds_us": [
+          -866.2833333333333,
+          -864.25
+        ],
+        "end_relative_due_bounds_us": [
+          -860.7125,
+          -858.6791666666667
+        ]
+      }
+    },
+    {
+      "extra": 18,
+      "due": 131835391,
+      "value": 131835409,
+      "clockBefore": 1644410509,
+      "clockAfter": 1644410756,
+      "clockValue": 131835409,
+      "peerPc": 620,
+      "flags": 0,
+      "slot": 20,
+      "class": "highest16",
+      "waitSequence": 28701,
+      "phase": 2,
+      "phase_name": "registry",
+      "clock_span_us": 1.0291666666666666,
+      "stages": {
+        "entry": {
+          "cycles": 1644407253,
+          "sequence": 28701,
+          "relative_due_bounds_us": [
+            3.404166666666667,
+            5.433333333333334
+          ]
+        },
+        "executor": {
+          "cycles": 1644408547,
+          "sequence": 28701,
+          "relative_due_bounds_us": [
+            8.795833333333333,
+            10.825
+          ]
+        },
+        "drained": {
+          "cycles": 1644408641,
+          "sequence": 28701,
+          "relative_due_bounds_us": [
+            9.1875,
+            11.216666666666667
+          ]
+        },
+        "handoff": {
+          "cycles": 1644408809,
+          "sequence": 28701,
+          "relative_due_bounds_us": [
+            9.8875,
+            11.916666666666668
+          ]
+        }
+      },
+      "sequence_matches": true,
+      "stage_gaps_us": {
+        "entry_to_executor": 5.391666666666667,
+        "executor_to_drained": 0.39166666666666666,
+        "drained_to_handoff": 0.7
+      },
+      "handoff_to_vm_bounds_us": [
+        7.083333333333333,
+        8.1125
+      ],
+      "last_observer_call": {
+        "begin": 1644387804,
+        "end": 1644389210,
+        "span_us": 5.858333333333333,
+        "begin_relative_due_bounds_us": [
+          -77.63333333333334,
+          -75.60416666666667
+        ],
+        "end_relative_due_bounds_us": [
+          -71.775,
+          -69.74583333333334
+        ]
+      }
+    },
+    {
+      "extra": 21,
+      "due": 129164759,
+      "value": 129164780,
+      "clockBefore": 1003459729,
+      "clockAfter": 1003459976,
+      "clockValue": 129164780,
+      "peerPc": 597,
+      "flags": 0,
+      "slot": 21,
+      "class": "highest16",
+      "waitSequence": 27022,
+      "phase": 2,
+      "phase_name": "registry",
+      "clock_span_us": 1.0291666666666666,
+      "stages": {
+        "entry": {
+          "cycles": 1003456481,
+          "sequence": 27022,
+          "relative_due_bounds_us": [
+            6.4375,
+            8.466666666666667
+          ]
+        },
+        "executor": {
+          "cycles": 1003457775,
+          "sequence": 27022,
+          "relative_due_bounds_us": [
+            11.829166666666667,
+            13.858333333333333
+          ]
+        },
+        "drained": {
+          "cycles": 1003457869,
+          "sequence": 27022,
+          "relative_due_bounds_us": [
+            12.220833333333333,
+            14.25
+          ]
+        },
+        "handoff": {
+          "cycles": 1003458037,
+          "sequence": 27022,
+          "relative_due_bounds_us": [
+            12.920833333333333,
+            14.95
+          ]
+        }
+      },
+      "sequence_matches": true,
+      "stage_gaps_us": {
+        "entry_to_executor": 5.391666666666667,
+        "executor_to_drained": 0.39166666666666666,
+        "drained_to_handoff": 0.7
+      },
+      "handoff_to_vm_bounds_us": [
+        7.05,
+        8.079166666666667
+      ],
+      "last_observer_call": {
+        "begin": 1003438223,
+        "end": 1003438359,
+        "span_us": 0.5666666666666667,
+        "begin_relative_due_bounds_us": [
+          -69.6375,
+          -67.60833333333333
+        ],
+        "end_relative_due_bounds_us": [
+          -69.07083333333334,
+          -67.04166666666667
+        ]
+      }
+    },
+    {
+      "extra": 19,
+      "due": 94846119,
+      "value": 94846138,
+      "clockBefore": 1356920103,
+      "clockAfter": 1356920350,
+      "clockValue": 94846138,
+      "peerPc": 605,
+      "flags": 0,
+      "slot": 22,
+      "class": "highest16",
+      "waitSequence": 5460,
+      "phase": 4,
+      "phase_name": "scheduler",
+      "clock_span_us": 1.0291666666666666,
+      "stages": {
+        "entry": {
+          "cycles": 1356893704,
+          "sequence": 5460,
+          "relative_due_bounds_us": [
+            -92.025,
+            -89.99583333333334
+          ]
+        },
+        "executor": {
+          "cycles": 1356918177,
+          "sequence": 5460,
+          "relative_due_bounds_us": [
+            9.945833333333333,
+            11.975
+          ]
+        },
+        "drained": {
+          "cycles": 1356918271,
+          "sequence": 5460,
+          "relative_due_bounds_us": [
+            10.3375,
+            12.366666666666667
+          ]
+        },
+        "handoff": {
+          "cycles": 1356918439,
+          "sequence": 5460,
+          "relative_due_bounds_us": [
+            11.0375,
+            13.066666666666666
+          ]
+        }
+      },
+      "sequence_matches": true,
+      "stage_gaps_us": {
+        "entry_to_executor": 101.97083333333333,
+        "executor_to_drained": 0.39166666666666666,
+        "drained_to_handoff": 0.7
+      },
+      "handoff_to_vm_bounds_us": [
+        6.933333333333334,
+        7.9625
+      ],
+      "last_observer_call": {
+        "begin": 1356899676,
+        "end": 1356899809,
+        "span_us": 0.5541666666666667,
+        "begin_relative_due_bounds_us": [
+          -67.14166666666667,
+          -65.1125
+        ],
+        "end_relative_due_bounds_us": [
+          -66.5875,
+          -64.55833333333334
+        ]
+      }
+    },
+    {
+      "extra": 23,
+      "due": 144889300,
+      "value": 144889323,
+      "clockBefore": 482382561,
+      "clockAfter": 482382808,
+      "clockValue": 144889323,
+      "peerPc": 610,
+      "flags": 0,
+      "slot": 23,
+      "class": "highest16",
+      "waitSequence": 36917,
+      "phase": 2,
+      "phase_name": "registry",
+      "clock_span_us": 1.0291666666666666,
+      "stages": {
+        "entry": {
+          "cycles": 482380595,
+          "sequence": 36917,
+          "relative_due_bounds_us": [
+            13.779166666666667,
+            15.808333333333334
+          ]
+        },
+        "executor": {
+          "cycles": 482380629,
+          "sequence": 36917,
+          "relative_due_bounds_us": [
+            13.920833333333333,
+            15.95
+          ]
+        },
+        "drained": {
+          "cycles": 482380723,
+          "sequence": 36917,
+          "relative_due_bounds_us": [
+            14.3125,
+            16.34166666666667
+          ]
+        },
+        "handoff": {
+          "cycles": 482380891,
+          "sequence": 36917,
+          "relative_due_bounds_us": [
+            15.0125,
+            17.041666666666668
+          ]
+        }
+      },
+      "sequence_matches": true,
+      "stage_gaps_us": {
+        "entry_to_executor": 0.14166666666666666,
+        "executor_to_drained": 0.39166666666666666,
+        "drained_to_handoff": 0.7
+      },
+      "handoff_to_vm_bounds_us": [
+        6.958333333333333,
+        7.9875
+      ],
+      "last_observer_call": {
+        "begin": 482359670,
+        "end": 482363678,
+        "span_us": 16.7,
+        "begin_relative_due_bounds_us": [
+          -73.40833333333333,
+          -71.37916666666666
+        ],
+        "end_relative_due_bounds_us": [
+          -56.70833333333333,
+          -54.67916666666666
+        ]
+      }
+    },
+    {
+      "extra": 17,
+      "due": 116831391,
+      "value": 116831408,
+      "clockBefore": 2338417526,
+      "clockAfter": 2338417749,
+      "clockValue": 116831408,
+      "peerPc": 624,
+      "flags": 0,
+      "slot": 24,
+      "class": "highest16",
+      "waitSequence": 19279,
+      "phase": 3,
+      "phase_name": "debug",
+      "clock_span_us": 0.9291666666666667,
+      "stages": {
+        "entry": {
+          "cycles": 2338415521,
+          "sequence": 19279,
+          "relative_due_bounds_us": [
+            7.716666666666667,
+            9.645833333333334
+          ]
+        },
+        "executor": {
+          "cycles": 2338415548,
+          "sequence": 19279,
+          "relative_due_bounds_us": [
+            7.8291666666666675,
+            9.758333333333333
+          ]
+        },
+        "drained": {
+          "cycles": 2338415644,
+          "sequence": 19279,
+          "relative_due_bounds_us": [
+            8.229166666666666,
+            10.158333333333333
+          ]
+        },
+        "handoff": {
+          "cycles": 2338415817,
+          "sequence": 19279,
+          "relative_due_bounds_us": [
+            8.95,
+            10.879166666666666
+          ]
+        }
+      },
+      "sequence_matches": true,
+      "stage_gaps_us": {
+        "entry_to_executor": 0.1125,
+        "executor_to_drained": 0.4,
+        "drained_to_handoff": 0.7208333333333333
+      },
+      "handoff_to_vm_bounds_us": [
+        7.120833333333334,
+        8.05
+      ],
+      "last_observer_call": {
+        "begin": 2338397163,
+        "end": 2338398326,
+        "span_us": 4.845833333333333,
+        "begin_relative_due_bounds_us": [
+          -68.775,
+          -66.84583333333333
+        ],
+        "end_relative_due_bounds_us": [
+          -63.92916666666666,
+          -62.0
+        ]
+      }
+    },
+    {
+      "extra": 24,
+      "due": 118061698,
+      "value": 118061722,
+      "clockBefore": 2633692910,
+      "clockAfter": 2633693133,
+      "clockValue": 118061722,
+      "peerPc": 613,
+      "flags": 0,
+      "slot": 25,
+      "class": "highest16",
+      "waitSequence": 20043,
+      "phase": 10,
+      "phase_name": "program_manager",
+      "clock_span_us": 0.9291666666666667,
+      "stages": {
+        "entry": {
+          "cycles": 2633690944,
+          "sequence": 20043,
+          "relative_due_bounds_us": [
+            14.879166666666666,
+            16.808333333333334
+          ]
+        },
+        "executor": {
+          "cycles": 2633690979,
+          "sequence": 20043,
+          "relative_due_bounds_us": [
+            15.025,
+            16.954166666666666
+          ]
+        },
+        "drained": {
+          "cycles": 2633691073,
+          "sequence": 20043,
+          "relative_due_bounds_us": [
+            15.416666666666666,
+            17.34583333333333
+          ]
+        },
+        "handoff": {
+          "cycles": 2633691241,
+          "sequence": 20043,
+          "relative_due_bounds_us": [
+            16.116666666666667,
+            18.045833333333334
+          ]
+        }
+      },
+      "sequence_matches": true,
+      "stage_gaps_us": {
+        "entry_to_executor": 0.14583333333333334,
+        "executor_to_drained": 0.39166666666666666,
+        "drained_to_handoff": 0.7
+      },
+      "handoff_to_vm_bounds_us": [
+        6.954166666666667,
+        7.883333333333334
+      ],
+      "last_observer_call": {
+        "begin": 2633663631,
+        "end": 2633663767,
+        "span_us": 0.5666666666666667,
+        "begin_relative_due_bounds_us": [
+          -98.925,
+          -96.99583333333334
+        ],
+        "end_relative_due_bounds_us": [
+          -98.35833333333333,
+          -96.42916666666666
+        ]
+      }
+    },
+    {
+      "extra": 17,
+      "due": 121671522,
+      "value": 121671539,
+      "clockBefore": 3500048978,
+      "clockAfter": 3500049201,
+      "clockValue": 121671539,
+      "peerPc": 597,
+      "flags": 0,
+      "slot": 26,
+      "class": "highest16",
+      "waitSequence": 22311,
+      "phase": 2,
+      "phase_name": "registry",
+      "clock_span_us": 0.9291666666666667,
+      "stages": {
+        "entry": {
+          "cycles": 3500045766,
+          "sequence": 22311,
+          "relative_due_bounds_us": [
+            2.6875,
+            4.616666666666667
+          ]
+        },
+        "executor": {
+          "cycles": 3500047048,
+          "sequence": 22311,
+          "relative_due_bounds_us": [
+            8.029166666666667,
+            9.958333333333334
+          ]
+        },
+        "drained": {
+          "cycles": 3500047142,
+          "sequence": 22311,
+          "relative_due_bounds_us": [
+            8.420833333333333,
+            10.35
+          ]
+        },
+        "handoff": {
+          "cycles": 3500047310,
+          "sequence": 22311,
+          "relative_due_bounds_us": [
+            9.120833333333334,
+            11.05
+          ]
+        }
+      },
+      "sequence_matches": true,
+      "stage_gaps_us": {
+        "entry_to_executor": 5.341666666666667,
+        "executor_to_drained": 0.39166666666666666,
+        "drained_to_handoff": 0.7
+      },
+      "handoff_to_vm_bounds_us": [
+        6.95,
+        7.879166666666666
+      ],
+      "last_observer_call": {
+        "begin": 3500027594,
+        "end": 3500030047,
+        "span_us": 10.220833333333333,
+        "begin_relative_due_bounds_us": [
+          -73.02916666666667,
+          -71.1
+        ],
+        "end_relative_due_bounds_us": [
+          -62.80833333333334,
+          -60.87916666666666
+        ]
+      }
+    },
+    {
+      "extra": 16,
+      "due": 121898331,
+      "value": 121898347,
+      "clockBefore": 3554483024,
+      "clockAfter": 3554483229,
+      "clockValue": 121898347,
+      "peerPc": 597,
+      "flags": 8,
+      "slot": 27,
+      "class": "highest16",
+      "waitSequence": 22453,
+      "phase": 4,
+      "phase_name": "scheduler",
+      "clock_span_us": 0.8541666666666666,
+      "stages": {
+        "entry": {
+          "cycles": 3554178794,
+          "sequence": 22452,
+          "relative_due_bounds_us": [
+            -1252.4791666666667,
+            -1250.625
+          ]
+        },
+        "executor": {
+          "cycles": 3554464472,
+          "sequence": 22453,
+          "relative_due_bounds_us": [
+            -62.15416666666667,
+            -60.3
+          ]
+        },
+        "drained": {
+          "cycles": 3554464566,
+          "sequence": 22453,
+          "relative_due_bounds_us": [
+            -61.7625,
+            -59.90833333333333
+          ]
+        },
+        "handoff": {
+          "cycles": 3554464734,
+          "sequence": 22453,
+          "relative_due_bounds_us": [
+            -61.0625,
+            -59.20833333333333
+          ]
+        }
+      },
+      "sequence_matches": false,
+      "stage_gaps_us": {
+        "entry_to_executor": 1190.325,
+        "executor_to_drained": 0.39166666666666666,
+        "drained_to_handoff": 0.7
+      },
+      "handoff_to_vm_bounds_us": [
+        76.20833333333333,
+        77.0625
+      ],
+      "last_observer_call": {
+        "begin": 3554268628,
+        "end": 3554269359,
+        "span_us": 3.0458333333333334,
+        "begin_relative_due_bounds_us": [
+          -878.1708333333333,
+          -876.3166666666667
+        ],
+        "end_relative_due_bounds_us": [
+          -875.125,
+          -873.2708333333334
+        ]
+      }
+    },
+    {
+      "extra": 17,
+      "due": 143354194,
+      "value": 143354211,
+      "clockBefore": 113955641,
+      "clockAfter": 113955889,
+      "clockValue": 143354211,
+      "peerPc": 624,
+      "flags": 0,
+      "slot": 28,
+      "class": "highest16",
+      "waitSequence": 35952,
+      "phase": 4,
+      "phase_name": "scheduler",
+      "clock_span_us": 1.0333333333333334,
+      "stages": {
+        "entry": {
+          "cycles": 113792239,
+          "sequence": 35952,
+          "relative_due_bounds_us": [
+            -664.875,
+            -662.8416666666667
+          ]
+        },
+        "executor": {
+          "cycles": 113953739,
+          "sequence": 35952,
+          "relative_due_bounds_us": [
+            8.041666666666666,
+            10.075
+          ]
+        },
+        "drained": {
+          "cycles": 113953833,
+          "sequence": 35952,
+          "relative_due_bounds_us": [
+            8.433333333333334,
+            10.466666666666667
+          ]
+        },
+        "handoff": {
+          "cycles": 113954002,
+          "sequence": 35952,
+          "relative_due_bounds_us": [
+            9.1375,
+            11.170833333333334
+          ]
+        }
+      },
+      "sequence_matches": true,
+      "stage_gaps_us": {
+        "entry_to_executor": 672.9166666666666,
+        "executor_to_drained": 0.39166666666666666,
+        "drained_to_handoff": 0.7041666666666667
+      },
+      "handoff_to_vm_bounds_us": [
+        6.829166666666667,
+        7.8625
+      ],
+      "last_observer_call": {
+        "begin": 113794414,
+        "end": 113794547,
+        "span_us": 0.5541666666666667,
+        "begin_relative_due_bounds_us": [
+          -655.8125,
+          -653.7791666666667
+        ],
+        "end_relative_due_bounds_us": [
+          -655.2583333333333,
+          -653.225
+        ]
+      }
+    },
+    {
+      "extra": 17,
+      "due": 121999689,
+      "value": 121999706,
+      "clockBefore": 3578809115,
+      "clockAfter": 3578809363,
+      "clockValue": 121999706,
+      "peerPc": 617,
+      "flags": 0,
+      "slot": 29,
+      "class": "highest16",
+      "waitSequence": 22517,
+      "phase": 2,
+      "phase_name": "registry",
+      "clock_span_us": 1.0333333333333334,
+      "stages": {
+        "entry": {
+          "cycles": 3578807125,
+          "sequence": 22517,
+          "relative_due_bounds_us": [
+            7.675000000000001,
+            9.708333333333334
+          ]
+        },
+        "executor": {
+          "cycles": 3578807159,
+          "sequence": 22517,
+          "relative_due_bounds_us": [
+            7.816666666666666,
+            9.85
+          ]
+        },
+        "drained": {
+          "cycles": 3578807253,
+          "sequence": 22517,
+          "relative_due_bounds_us": [
+            8.208333333333334,
+            10.241666666666667
+          ]
+        },
+        "handoff": {
+          "cycles": 3578807421,
+          "sequence": 22517,
+          "relative_due_bounds_us": [
+            8.908333333333333,
+            10.941666666666666
+          ]
+        }
+      },
+      "sequence_matches": true,
+      "stage_gaps_us": {
+        "entry_to_executor": 0.14166666666666666,
+        "executor_to_drained": 0.39166666666666666,
+        "drained_to_handoff": 0.7
+      },
+      "handoff_to_vm_bounds_us": [
+        7.058333333333334,
+        8.091666666666667
+      ],
+      "last_observer_call": {
+        "begin": 3578790458,
+        "end": 3578790592,
+        "span_us": 0.5583333333333333,
+        "begin_relative_due_bounds_us": [
+          -61.77083333333333,
+          -59.7375
+        ],
+        "end_relative_due_bounds_us": [
+          -61.212500000000006,
+          -59.17916666666666
+        ]
+      }
+    },
+    {
+      "extra": 21,
+      "due": 107365423,
+      "value": 107365444,
+      "clockBefore": 66586148,
+      "clockAfter": 66586399,
+      "clockValue": 107365444,
+      "peerPc": 625,
+      "flags": 0,
+      "slot": 30,
+      "class": "highest16",
+      "waitSequence": 13333,
+      "phase": 4,
+      "phase_name": "scheduler",
+      "clock_span_us": 1.0458333333333334,
+      "stages": {
+        "entry": {
+          "cycles": 66442466,
+          "sequence": 13333,
+          "relative_due_bounds_us": [
+            -578.7208333333333,
+            -576.675
+          ]
+        },
+        "executor": {
+          "cycles": 66584244,
+          "sequence": 13333,
+          "relative_due_bounds_us": [
+            12.020833333333334,
+            14.066666666666666
+          ]
+        },
+        "drained": {
+          "cycles": 66584338,
+          "sequence": 13333,
+          "relative_due_bounds_us": [
+            12.4125,
+            14.458333333333332
+          ]
+        },
+        "handoff": {
+          "cycles": 66584506,
+          "sequence": 13333,
+          "relative_due_bounds_us": [
+            13.1125,
+            15.158333333333333
+          ]
+        }
+      },
+      "sequence_matches": true,
+      "stage_gaps_us": {
+        "entry_to_executor": 590.7416666666667,
+        "executor_to_drained": 0.39166666666666666,
+        "drained_to_handoff": 0.7
+      },
+      "handoff_to_vm_bounds_us": [
+        6.841666666666667,
+        7.8875
+      ],
+      "last_observer_call": {
+        "begin": 66444660,
+        "end": 66444784,
+        "span_us": 0.5166666666666667,
+        "begin_relative_due_bounds_us": [
+          -569.5791666666667,
+          -567.5333333333333
+        ],
+        "end_relative_due_bounds_us": [
+          -569.0625,
+          -567.0166666666667
+        ]
+      }
+    },
+    {
+      "extra": 39,
+      "due": 110953544,
+      "value": 110953583,
+      "clockBefore": 927739598,
+      "clockAfter": 927739821,
+      "clockValue": 110953583,
+      "peerPc": 624,
+      "flags": 0,
+      "slot": 31,
+      "class": "highest16",
+      "waitSequence": 15589,
+      "phase": 2,
+      "phase_name": "registry",
+      "clock_span_us": 0.9291666666666667,
+      "stages": {
+        "entry": {
+          "cycles": 927737632,
+          "sequence": 15589,
+          "relative_due_bounds_us": [
+            29.879166666666666,
+            31.808333333333334
+          ]
+        },
+        "executor": {
+          "cycles": 927737666,
+          "sequence": 15589,
+          "relative_due_bounds_us": [
+            30.020833333333336,
+            31.95
+          ]
+        },
+        "drained": {
+          "cycles": 927737760,
+          "sequence": 15589,
+          "relative_due_bounds_us": [
+            30.4125,
+            32.34166666666667
+          ]
+        },
+        "handoff": {
+          "cycles": 927737928,
+          "sequence": 15589,
+          "relative_due_bounds_us": [
+            31.1125,
+            33.041666666666664
+          ]
+        }
+      },
+      "sequence_matches": true,
+      "stage_gaps_us": {
+        "entry_to_executor": 0.14166666666666666,
+        "executor_to_drained": 0.39166666666666666,
+        "drained_to_handoff": 0.7
+      },
+      "handoff_to_vm_bounds_us": [
+        6.958333333333333,
+        7.8875
+      ],
+      "last_observer_call": {
+        "begin": 927715148,
+        "end": 927716196,
+        "span_us": 4.366666666666666,
+        "begin_relative_due_bounds_us": [
+          -63.80416666666666,
+          -61.875
+        ],
+        "end_relative_due_bounds_us": [
+          -59.4375,
+          -57.50833333333334
+        ]
+      }
+    }
+  ]
+}

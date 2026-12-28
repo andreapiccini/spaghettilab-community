@@ -1,0 +1,96 @@
+{
+  "completed": true,
+  "scope": "Exact R50 return after rejected R59 attribution, original signal unchanged",
+  "image_sha256": "8e424fba229b526e4d153e9888ba1777cbd89115f29f4c5ce41367df3726104d",
+  "image_bytes": 1443504,
+  "readback_deferred": true,
+  "events": {
+    "retained_in": "result.full.json.gz",
+    "count": 4
+  },
+  "persistent_connection": true,
+  "preflight_warmup": "2s active keepalive/drain after cold identity/Standby/output checks; no passive gap",
+  "info_before": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "can_phase_source_level": 2,
+  "status_before": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 21.0,
+    "slowest_turn_us": 0
+  },
+  "archive_before": {
+    "generation": 29,
+    "boot_count": 808,
+    "reset_reason": 2,
+    "cause": 0,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 9,
+    "data_sha256": "43478433fbd1431dd0553db8b70b3fbfabbc29559f27621785d9fbaa1b62e050"
+  },
+  "boot_count_before_upload": 814,
+  "firmware_begin_seconds": 16.890580250066705,
+  "last_chunk_sent": 2819,
+  "firmware_end_request_id": 1843498605,
+  "firmware_end_retries": [
+    {
+      "attempt": 1,
+      "same_request_id": 1843498605
+    },
+    {
+      "attempt": 2,
+      "same_request_id": 1843498605
+    }
+  ],
+  "firmware_end_retry_policy": "at most2 exact logical duplicates1s apart within original30s deadline; no new id, body or upload",
+  "firmware_end_seconds": 5.333285457920283,
+  "ota": {
+    "remote_confirmed": 0,
+    "gateway_trial_selected": true
+  },
+  "transfer_seconds": 82.80427216691896,
+  "startup_watchdog_lines": [],
+  "events_before_postboot_hello": {
+    "retained_in": "result.full.json.gz",
+    "count": 2913
+  },
+  "info_after": {
+    "unique_id": "30962499065124",
+    "hardware": "backbone",
+    "firmware_version": "1.0.0",
+    "isa_major": 1,
+    "api_level": 1,
+    "max_package_bytes": 131072,
+    "max_protothreads": 32,
+    "max_topics": 192,
+    "protocol_version": 1,
+    "optional_hardware_known": true
+  },
+  "startup_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 29.0,
+    "slowest_turn_us": 0
+  },
+  "sdk_confirmation_observed": true,
+  "installation_only": true,
+  "archival_projection": {
+    "scope": "Exact original receipt losslessly compressed; events omitted only in projection",
+    "original_sha256": "640dba312ae3b2be4135bab2be905d96dcc67bfe26aa4eff260b715f3c59b318",
+    "original_bytes": 282636
+  }
+}

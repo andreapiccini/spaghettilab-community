@@ -1,0 +1,177 @@
+Activating ESP-IDF 5.5
+Setting IDF_PATH to '/Users/andreapiccini/esp/esp-idf'.
+* Checking python version ... 3.15.2
+* Checking python dependencies ... OK
+* Deactivating the current ESP-IDF environment (if any) ... OK
+* Establishing a new ESP-IDF environment ... OK
+* Identifying shell ... zsh
+* Detecting outdated tools in system ... OK - no outdated tools found
+* Shell completion ... Autocompletion code generated
+[1/122] Building C object esp-idf/esp32s3/CMakeFiles/__idf_esp32s3.dir/hal_comm_esp32s3.c.obj
+[2/122] Building C object esp-idf/esp32s3/CMakeFiles/__idf_esp32s3.dir/hal_deadline_esp32s3.c.obj
+[3/122] Building C object esp-idf/esp32s3/CMakeFiles/__idf_esp32s3.dir/hal_led_strip_esp32s3.c.obj
+[4/122] Building C object esp-idf/esp32s3/CMakeFiles/__idf_esp32s3.dir/hal_bus_esp32s3.c.obj
+[5/122] Building C object esp-idf/esp32s3/CMakeFiles/__idf_esp32s3.dir/hal_analog_esp32s3.c.obj
+[6/122] Building C object esp-idf/esp32s3/CMakeFiles/__idf_esp32s3.dir/hal_native_fixture_esp32s3.c.obj
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/platform/esp32s3/hal_native_fixture_esp32s3.c: In function 'hal_native_timer_sample':
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/platform/esp32s3/hal_native_fixture_esp32s3.c:204:34: warning: iteration 16 invokes undefined behavior [-Waggressive-loop-optimizations]
+  204 |         if (nativeReport.peaks[i].extra < minimum)
+      |             ~~~~~~~~~~~~~~~~~~~~~^~~~~~
+/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/cpu-diagnostic-counters/firmware/platform/esp32s3/hal_native_fixture_esp32s3.c:202:29: note: within this loop
+  202 |     for (uint32_t i = 16; i < 42; i++)
+      |                           ~~^~~~
+[7/122] Building C object esp-idf/esp32s3/CMakeFiles/__idf_esp32s3.dir/radio_ble.c.obj
+[8/122] Building C object esp-idf/esp32s3/CMakeFiles/__idf_esp32s3.dir/hal_platform_services_esp32s3.c.obj
+[9/122] Building C object esp-idf/esp32s3/CMakeFiles/__idf_esp32s3.dir/hal_pulse_esp32s3.c.obj
+[10/122] Building C object esp-idf/esp32s3/CMakeFiles/__idf_esp32s3.dir/hal_pwm_capture_esp32s3.c.obj
+[11/122] Building C object esp-idf/esp32s3/CMakeFiles/__idf_esp32s3.dir/hal_radio_esp32s3.c.obj
+[12/122] Building C object esp-idf/esp32s3/CMakeFiles/__idf_esp32s3.dir/hal_rows_esp32s3.c.obj
+[13/122] Building C object esp-idf/esp32s3/CMakeFiles/__idf_esp32s3.dir/hal_sampler_esp32s3.c.obj
+[14/122] Building C object esp-idf/esp32s3/CMakeFiles/__idf_esp32s3.dir/bench/bench_bus.c.obj
+[15/122] Building C object esp-idf/esp32s3/CMakeFiles/__idf_esp32s3.dir/hal_system_esp32s3.c.obj
+[16/122] Building C object esp-idf/esp32s3/CMakeFiles/__idf_esp32s3.dir/bench/bench_can.c.obj
+[17/122] Building C object esp-idf/esp32s3/CMakeFiles/__idf_esp32s3.dir/bench/bench_irq.c.obj
+[18/122] Building C object esp-idf/esp32s3/CMakeFiles/__idf_esp32s3.dir/__/radio_core/radio_core.c.obj
+[19/122] Building C object esp-idf/esp32s3/CMakeFiles/__idf_esp32s3.dir/bench/bench_pin.c.obj
+[20/122] Building C object esp-idf/esp32s3/CMakeFiles/__idf_esp32s3.dir/bench/bench_pulse.c.obj
+[21/122] Building C object esp-idf/esp32s3/CMakeFiles/__idf_esp32s3.dir/bench/bench_rows.c.obj
+[22/122] Building C object esp-idf/esp32s3/CMakeFiles/__idf_esp32s3.dir/bench/bench_pwm.c.obj
+[23/122] Building C object esp-idf/esp32s3/CMakeFiles/__idf_esp32s3.dir/bench/bench_system.c.obj
+[24/122] Building C object esp-idf/esp32s3/CMakeFiles/__idf_esp32s3.dir/bench/bench_sampler.c.obj
+[25/122] Building C object esp-idf/entry/CMakeFiles/__idf_entry.dir/entry.c.obj
+[26/122] Building C object esp-idf/entry/CMakeFiles/__idf_entry.dir/contexts.c.obj
+[27/122] Building C object esp-idf/topology_discovery/CMakeFiles/__idf_topology_discovery.dir/flow.c.obj
+[28/122] Building C object esp-idf/topology_discovery/CMakeFiles/__idf_topology_discovery.dir/diff.c.obj
+[29/122] Building C object esp-idf/topology_discovery/CMakeFiles/__idf_topology_discovery.dir/apply.c.obj
+[30/122] Linking C static library esp-idf/esp32s3/libesp32s3.a
+[31/122] Building C object esp-idf/mode_manager/CMakeFiles/__idf_mode_manager.dir/boot_check.c.obj
+[32/122] Building C object esp-idf/topology_discovery/CMakeFiles/__idf_topology_discovery.dir/transfer.c.obj
+[33/122] Linking C static library esp-idf/entry/libentry.a
+[34/122] Building C object esp-idf/program_manager/CMakeFiles/__idf_program_manager.dir/loader.c.obj
+[35/122] Building C object esp-idf/mode_manager/CMakeFiles/__idf_mode_manager.dir/mode_manager.c.obj
+[36/122] Building C object esp-idf/program_manager/CMakeFiles/__idf_program_manager.dir/manual_rows.c.obj
+[37/122] Building C object esp-idf/program_manager/CMakeFiles/__idf_program_manager.dir/reconfigure.c.obj
+[38/122] Building C object esp-idf/program_manager/CMakeFiles/__idf_program_manager.dir/program_manager.c.obj
+[39/122] Building C object esp-idf/topology_discovery/CMakeFiles/__idf_topology_discovery.dir/topology_discovery.c.obj
+[40/122] Building C object esp-idf/program_manager/CMakeFiles/__idf_program_manager.dir/swap.c.obj
+[41/122] Linking C static library esp-idf/topology_discovery/libtopology_discovery.a
+[42/122] Linking C static library esp-idf/mode_manager/libmode_manager.a
+[43/122] Building C object esp-idf/firmware_update/CMakeFiles/__idf_firmware_update.dir/firmware_target.c.obj
+[44/122] Building C object esp-idf/firmware_update/CMakeFiles/__idf_firmware_update.dir/firmware_update.c.obj
+[45/122] Building C object esp-idf/led_manager/CMakeFiles/__idf_led_manager.dir/led_manager.c.obj
+[46/122] Building C object esp-idf/firmware_update/CMakeFiles/__idf_firmware_update.dir/firmware_master.c.obj
+[47/122] Building C object esp-idf/debug_control/CMakeFiles/__idf_debug_control.dir/debug_control.c.obj
+[48/122] Building C object esp-idf/runtime_services/CMakeFiles/__idf_runtime_services.dir/runtime_services.c.obj
+[49/122] Building C object esp-idf/debug_control/CMakeFiles/__idf_debug_control.dir/watchpoints.c.obj
+[50/122] Building C object esp-idf/interpreter/CMakeFiles/__idf_interpreter.dir/services.c.obj
+[51/122] Building C object esp-idf/interpreter/CMakeFiles/__idf_interpreter.dir/svc_dev.c.obj
+[52/122] Building C object esp-idf/interpreter/CMakeFiles/__idf_interpreter.dir/svc_bus.c.obj
+[53/122] Building C object esp-idf/interpreter/CMakeFiles/__idf_interpreter.dir/svc_time.c.obj
+[54/122] Building C object esp-idf/scheduler/CMakeFiles/__idf_scheduler.dir/scheduler.c.obj
+[55/122] Building C object esp-idf/interpreter/CMakeFiles/__idf_interpreter.dir/svc_io.c.obj
+[56/122] Building C object esp-idf/interpreter/CMakeFiles/__idf_interpreter.dir/interpreter.c.obj
+[57/122] Building C object esp-idf/meter/CMakeFiles/__idf_meter.dir/continuous.c.obj
+[58/122] Building C object esp-idf/generator/CMakeFiles/__idf_generator.dir/generator.c.obj
+[59/122] Building C object esp-idf/program_manager/CMakeFiles/__idf_program_manager.dir/verify.c.obj
+[60/122] Building C object esp-idf/meter/CMakeFiles/__idf_meter.dir/capture.c.obj
+[61/122] Linking C static library esp-idf/program_manager/libprogram_manager.a
+[62/122] Building C object esp-idf/meter/CMakeFiles/__idf_meter.dir/recorder.c.obj
+[63/122] Linking C static library esp-idf/firmware_update/libfirmware_update.a
+[64/122] Linking C static library esp-idf/led_manager/libled_manager.a
+[65/122] Building C object esp-idf/device_registry/CMakeFiles/__idf_device_registry.dir/device_registry.c.obj
+[66/122] Linking C static library esp-idf/debug_control/libdebug_control.a
+[67/122] Building C object esp-idf/device_registry/CMakeFiles/__idf_device_registry.dir/health.c.obj
+[68/122] Building C object esp-idf/io_access/CMakeFiles/__idf_io_access.dir/io_access.c.obj
+[69/122] Linking C static library esp-idf/scheduler/libscheduler.a
+[70/122] Building C object esp-idf/device_registry/CMakeFiles/__idf_device_registry.dir/commands.c.obj
+[71/122] Linking C static library esp-idf/runtime_services/libruntime_services.a
+[72/122] Building C object esp-idf/io_access/CMakeFiles/__idf_io_access.dir/io_bus.c.obj
+[73/122] Building C object esp-idf/device_registry/CMakeFiles/__idf_device_registry.dir/remote.c.obj
+[74/122] Building C object esp-idf/io_access/CMakeFiles/__idf_io_access.dir/io_pulse.c.obj
+[75/122] Linking C static library esp-idf/interpreter/libinterpreter.a
+[76/122] Linking C static library esp-idf/generator/libgenerator.a
+[77/122] Building C object esp-idf/power/CMakeFiles/__idf_power.dir/power.c.obj
+[78/122] Linking C static library esp-idf/meter/libmeter.a
+[79/122] Building C object esp-idf/power/CMakeFiles/__idf_power.dir/power_quota.c.obj
+[80/122] Linking C static library esp-idf/device_registry/libdevice_registry.a
+[81/122] Linking C static library esp-idf/io_access/libio_access.a
+[82/122] Building C object esp-idf/can_bridge/CMakeFiles/__idf_can_bridge.dir/command_rpc.c.obj
+[83/122] Building C object esp-idf/safety_supervisor/CMakeFiles/__idf_safety_supervisor.dir/safety_supervisor.c.obj
+[84/122] Building C object esp-idf/can_bridge/CMakeFiles/__idf_can_bridge.dir/can_bridge.c.obj
+[85/122] Building C object esp-idf/can_bridge/CMakeFiles/__idf_can_bridge.dir/management.c.obj
+[86/122] Building C object esp-idf/row_manager/CMakeFiles/__idf_row_manager.dir/row_manager.c.obj
+[87/122] Building C object esp-idf/can_bridge/CMakeFiles/__idf_can_bridge.dir/clock_network.c.obj
+[88/122] Building C object esp-idf/can_bridge/CMakeFiles/__idf_can_bridge.dir/signals.c.obj
+[89/122] Linking C static library esp-idf/row_manager/librow_manager.a
+[90/122] Building C object esp-idf/can_bridge/CMakeFiles/__idf_can_bridge.dir/identity.c.obj
+[91/122] Linking C static library esp-idf/safety_supervisor/libsafety_supervisor.a
+[92/122] Building C object esp-idf/can_bridge/CMakeFiles/__idf_can_bridge.dir/tunnel_history.c.obj
+[93/122] Building C object esp-idf/can_bridge/CMakeFiles/__idf_can_bridge.dir/receive.c.obj
+[94/122] Linking C static library esp-idf/power/libpower.a
+[95/122] Building C object esp-idf/settings/CMakeFiles/__idf_settings.dir/settings_flow.c.obj
+[96/122] Building C object esp-idf/settings/CMakeFiles/__idf_settings.dir/settings.c.obj
+[97/122] Building C object esp-idf/health_supervisor/CMakeFiles/__idf_health_supervisor.dir/resources.c.obj
+[98/122] Building C object esp-idf/flow_channel/CMakeFiles/__idf_flow_channel.dir/black_box.c.obj
+[99/122] Building C object esp-idf/health_supervisor/CMakeFiles/__idf_health_supervisor.dir/health_supervisor.c.obj
+[100/122] Building C object esp-idf/flow_channel/CMakeFiles/__idf_flow_channel.dir/logs.c.obj
+[101/122] Building C object esp-idf/flow_channel/CMakeFiles/__idf_flow_channel.dir/bridge.c.obj
+[102/122] Building C object esp-idf/flow_channel/CMakeFiles/__idf_flow_channel.dir/radio_pairing.c.obj
+[103/122] Building C object esp-idf/can_bridge/CMakeFiles/__idf_can_bridge.dir/tunnel.c.obj
+[104/122] Building C object esp-idf/flow_channel/CMakeFiles/__idf_flow_channel.dir/radio_flow.c.obj
+[105/122] Building C object esp-idf/flow_channel/CMakeFiles/__idf_flow_channel.dir/flow_channel.c.obj
+[106/122] Linking C static library esp-idf/can_bridge/libcan_bridge.a
+[107/122] Linking C static library esp-idf/settings/libsettings.a
+[108/122] Linking C static library esp-idf/health_supervisor/libhealth_supervisor.a
+[109/122] Building C object esp-idf/diagnostics/CMakeFiles/__idf_diagnostics.dir/diagnostics.c.obj
+[110/122] Building C object esp-idf/flow_channel/CMakeFiles/__idf_flow_channel.dir/tx.c.obj
+[111/122] Building C object esp-idf/diagnostics/CMakeFiles/__idf_diagnostics.dir/black_box.c.obj
+[112/122] Linking C static library esp-idf/flow_channel/libflow_channel.a
+[113/122] Building C object esp-idf/internal_bus/CMakeFiles/__idf_internal_bus.dir/internal_bus.c.obj
+[114/122] Linking C static library esp-idf/internal_bus/libinternal_bus.a
+[115/122] Linking C static library esp-idf/diagnostics/libdiagnostics.a
+[116/122] Performing build step for 'bootloader'
+[0/1] Re-running CMake...
+-- Minimal build - OFF
+-- Building ESP-IDF components for target esp32s3
+-- ESP-TEE is currently supported only on the esp32c6;esp32h2;esp32c5 SoCs
+-- Project sdkconfig file /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-single-board-final-2026-12-25/sdk-work/sdkconfig
+-- Compiler supported targets: xtensa-esp-elf
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Adding linker script /Users/andreapiccini/esp/esp-idf/components/soc/esp32s3/ld/esp32s3.peripherals.ld
+-- Bootloader project name: "bootloader" version: 1
+-- Adding linker script /Users/andreapiccini/esp/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.ld
+-- Adding linker script /Users/andreapiccini/esp/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.api.ld
+-- Adding linker script /Users/andreapiccini/esp/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.bt_funcs.ld
+-- Adding linker script /Users/andreapiccini/esp/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.libgcc.ld
+-- Adding linker script /Users/andreapiccini/esp/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.wdt.ld
+-- Adding linker script /Users/andreapiccini/esp/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.version.ld
+-- Adding linker script /Users/andreapiccini/esp/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.libc.ld
+-- Adding linker script /Users/andreapiccini/esp/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.newlib.ld
+-- Adding linker script /Users/andreapiccini/esp/esp-idf/components/bootloader/subproject/main/ld/esp32s3/bootloader.rom.ld
+-- Components: bootloader bootloader_support efuse esp_app_format esp_bootloader_format esp_common esp_hw_support esp_rom esp_security esp_system esptool_py freertos hal log main micro-ecc newlib partition_table soc spi_flash xtensa
+-- Component paths: /Users/andreapiccini/esp/esp-idf/components/bootloader /Users/andreapiccini/esp/esp-idf/components/bootloader_support /Users/andreapiccini/esp/esp-idf/components/efuse /Users/andreapiccini/esp/esp-idf/components/esp_app_format /Users/andreapiccini/esp/esp-idf/components/esp_bootloader_format /Users/andreapiccini/esp/esp-idf/components/esp_common /Users/andreapiccini/esp/esp-idf/components/esp_hw_support /Users/andreapiccini/esp/esp-idf/components/esp_rom /Users/andreapiccini/esp/esp-idf/components/esp_security /Users/andreapiccini/esp/esp-idf/components/esp_system /Users/andreapiccini/esp/esp-idf/components/esptool_py /Users/andreapiccini/esp/esp-idf/components/freertos /Users/andreapiccini/esp/esp-idf/components/hal /Users/andreapiccini/esp/esp-idf/components/log /Users/andreapiccini/esp/esp-idf/components/bootloader/subproject/main /Users/andreapiccini/esp/esp-idf/components/bootloader/subproject/components/micro-ecc /Users/andreapiccini/esp/esp-idf/components/newlib /Users/andreapiccini/esp/esp-idf/components/partition_table /Users/andreapiccini/esp/esp-idf/components/soc /Users/andreapiccini/esp/esp-idf/components/spi_flash /Users/andreapiccini/esp/esp-idf/components/xtensa
+-- Adding linker script /Users/andreapiccini/esp/esp-idf/components/bootloader/subproject/main/ld/esp32s3/bootloader.ld
+-- Configuring done (1.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-single-board-final-2026-12-25/sdk-work/bootloader
+[1/2] cd /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-single-board-final-2026-12-25/sdk-work/bootloader/esp-idf/esptool_py && python /Users/andreapiccini/esp/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-single-board-final-2026-12-25/sdk-work/bootloader/bootloader.bin
+Bootloader binary size 0x51b0 bytes. 0x2e50 bytes (36%) free.
+[117/122] No install step for 'bootloader'
+[118/122] Completed 'bootloader'
+[119/122] Generating esp-idf/esp_system/ld/sections.ld
+[120/122] Linking CXX executable backbone.elf
+[121/122] Generating binary image from built executable
+esptool.py v4.14.0
+Creating esp32s3 image...
+Merged 2 ELF sections
+Successfully created esp32s3 image.
+Generated /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-single-board-final-2026-12-25/sdk-work/backbone.bin
+[122/122] cd /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-single-board-final-2026-12-25/sdk-work/esp-idf/esptool_py && python /Users/andreapiccini/esp/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-single-board-final-2026-12-25/sdk-work/partition_table/partition-table.bin /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-single-board-final-2026-12-25/sdk-work/backbone.bin
+backbone.bin binary size 0x160d60 bytes. Smallest app partition is 0x180000 bytes. 0x1f2a0 bytes (8%) free.

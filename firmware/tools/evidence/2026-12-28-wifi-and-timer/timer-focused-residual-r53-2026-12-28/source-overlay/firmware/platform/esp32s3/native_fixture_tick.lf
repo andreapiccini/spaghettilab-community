@@ -1,0 +1,5 @@
+# Complete diagnostic callback, literals and alignment count against cap.
+[mapping:sbb_native_fixture_tick]
+archive: libesp32s3.a
+entries:
+    hal_native_fixture_esp32s3:fullTickProbe (noflash_text)

@@ -1,9 +1,10 @@
 {
   "scope": "Timer only; preserve all functions and thresholds; 60s physical iterations",
   "target": {
-    "mean_extra_us_strictly_less_than": 10,
+    "mean_extra_us_strictly_less_than": 5,
     "max_extra_us_strictly_less_than": 10,
-    "reached": false
+    "reached": false,
+    "priority": "max first, mean secondary"
   },
   "selected_source_checkpoint": "d7141f4",
   "preset": "timer-round-accounting-candidate",
@@ -33,24 +34,26 @@
     "R32 Capture idle prefix in RAM: CPU improves, max39us remains; not selected",
     "R43 three Meter boundaries: fewer>10 but max41vs32, aggregateCPU88.78vs88.30 and compute-1.62%; not adopted",
     "R44 one Capture boundary: max33vs32, aggregateCPU88.93vs88.30 and compute-2.15%; not adopted",
-    "R46 frequency roundIRAM: observed max28 but compute~1.82% below repeatedR13 control and CPU higher; not selected"
+    "R46 frequency roundIRAM: observed max28 but compute~1.82% below repeatedR13 control and CPU higher; not selected",
+    "R59 bounded caller pending recheck: normal max29 vs R50max23/17, no mean/CPU/work benefit established; source removed, archived."
   ],
   "hardware": {
     "uid": "30962499065124",
     "usb_serial": "1C:29:04:C2:15:24",
     "active_firmware_confirmed": true,
-    "reason": "ExactR50 return afterR52 confirmedSDK+60s, cleanupcomplete; experimental bench only, not production promotion.",
+    "reason": "ExactR50restore89 and60s90 complete: mean6.995201,max52 atstartup0.900293s included. R60taskidentitydiagnostic install91inprogress; not yet confirmed.",
     "last_confirmed_image_sha256": "8e424fba229b526e4d153e9888ba1777cbd89115f29f4c5ce41367df3726104d",
-    "last_confirmed_boot": 805,
+    "last_confirmed_boot": 815,
     "last_serial_owner": 158,
-    "last_command": 61,
+    "last_command": 91,
     "port_closed": false,
     "new_owner_started": true
   },
   "next_probe": {
-    "name": "Focused residual attribution onR50, not yet designed/loaded",
+    "name": "R60 prealert task identity",
     "loaded": false,
-    "next": "Read new resume guide. Attribute IRQ/tick/checkpoint/ACK/VM intervals with minimal observer on exactR50 before further changes. Goalstillopen. Same4KiBtemporary/8KiBselectedIRAMcaps; no maskingIRQ, droppingfunctions or thresholdwidening."
+    "work_dir": "work/timer-prealert-task-r60-2026-12-28",
+    "next": "Require91SDKconfirm then92physical60s,93v40/416wordreport; taskmaps stable before/after. No newapprovalneeded, no replay."
   },
   "resume_order": [
     "Read TIMER_RESUME_2026-12-28.md and latest owner158 receipt; do not replaycommand1..61.",
@@ -80,7 +83,8 @@
     "r48c_task_identity": {
       "report": "firmware/tools/evidence/2026-12-28-wifi-and-timer/timer-selected-task-r48c-2026-12-28/selected-task-summary.json",
       "scope": "Measured Runtime -> Tmr Svc -> Runtime in19/21us category, not global52/40us maxima. Observer durations not normal performance."
-    }
+    },
+    "R57": "All38845targetmatches,0missed/invalid,hardwarelag<=5us. Largest4 afterRegistrycompleted, so no exclusiveRegistrycause. Mean6.995469/max29 diagnostic, no productionpromotion."
   },
   "future_requirement": {
     "ticket": "FW-TIM-US-01",
@@ -129,6 +133,17 @@
     ],
     "production_promoted": false,
     "selected_for": "Further targeted residual diagnosis; optional capturecode defaultsOFF. TimerdaemonCore0 only artifact config.",
-    "resume_guide": "firmware/tools/TIMER_RESUME_2026-12-28.md"
+    "resume_guide": "firmware/tools/TIMER_RESUME_2026-12-28.md",
+    "new_control_after_R59": {
+      "samples": 42717,
+      "mean_extra_us": 6.99520097385116,
+      "max_extra_us": 52,
+      "over_10us": 337,
+      "early": 0,
+      "startup_peak_at_us": 900293,
+      "aggregate_cpu_percent": 88.39622641509433,
+      "work_per_second": 43981.841276702566,
+      "work_dir": "timer-r50-return-after-r59-2026-12-28"
+    }
   }
 }

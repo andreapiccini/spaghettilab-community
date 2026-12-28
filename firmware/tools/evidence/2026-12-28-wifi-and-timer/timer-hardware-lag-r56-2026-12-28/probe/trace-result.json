@@ -1,0 +1,10 @@
+{
+  "completed": false,
+  "scope": "Read complete frozen Flash phase and kernel and task selection version37 report through existing authenticated Flow log stream after Stop/Delete/radioOFF; no JTAG or core halt",
+  "debugger_connected": false,
+  "core_halt_used": false,
+  "transport": "existing_log_records",
+  "image_identity_method": "Exact OTA image receipt plus SDK confirmation and Hello before physical window",
+  "image_sha256": "5c1486775d2854b15785bcecd2c8201b3b1879aec8810ba77ad7a839a7c01e0c",
+  "error": "AssertionError()"
+}

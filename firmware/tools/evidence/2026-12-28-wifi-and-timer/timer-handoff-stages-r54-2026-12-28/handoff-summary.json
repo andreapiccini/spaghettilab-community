@@ -1,0 +1,1313 @@
+{
+  "scope": "Diagnostic stage brackets on R50, current wait IDs, 1us quantization, original time_now provider. Service phase names do not prove exclusive CPU cost; IRQ/cache can extend a stage. Timings with metadata flags retained.",
+  "header": {
+    "version": 35,
+    "frozen": 1,
+    "seen": 38156,
+    "missed": 0,
+    "invalid": 0,
+    "early": 0,
+    "over10": 304,
+    "over20": 3,
+    "over40": 0,
+    "over100": 0,
+    "clockMatches": 38156,
+    "stageMatches": 38156,
+    "handoffDefinitelyLate": 23,
+    "ackDefinitelyOver2": 42,
+    "ackWakeOver2": 10272,
+    "wakeVmOver2": 38156,
+    "maxClockSpanCycles": 2126,
+    "maxAckWakeCycles": 2035,
+    "maxWakeVmCycles": 3662,
+    "over80": 0,
+    "stageSequenceMismatch": 0,
+    "stageOrderError": 0,
+    "wideClockSpan": 33,
+    "reserved": 0,
+    "firstValue": 32944759,
+    "firstLateCount": 16
+  },
+  "records": [
+    {
+      "extra": 12,
+      "due": 33076328,
+      "value": 33076340,
+      "clockBefore": 3712219529,
+      "clockAfter": 3712219741,
+      "clockValue": 33076340,
+      "peerPc": 624,
+      "flags": 0,
+      "handoffCycles": 3712204074,
+      "ackCycles": 3712216953,
+      "wakeCycles": 3712217432,
+      "handoffSequence": 84,
+      "ackSequence": 84,
+      "wakeSequence": 84,
+      "waitSequence": 84,
+      "phase": 4,
+      "slot": 0,
+      "class": "first16_over10",
+      "phase_name": "scheduler",
+      "clock_span_us": 0.8833333333333333,
+      "sequence_matches": true,
+      "handoffCycles_relative_due_bounds_us": [
+        -53.27916666666667,
+        -51.39583333333333
+      ],
+      "ackCycles_relative_due_bounds_us": [
+        0.38333333333333286,
+        2.2666666666666675
+      ],
+      "wakeCycles_relative_due_bounds_us": [
+        2.3791666666666664,
+        4.262499999999999
+      ],
+      "ack_to_wake_us": 1.9958333333333333,
+      "wake_to_vm_read_bounds_us": [
+        8.7375,
+        9.620833333333334
+      ]
+    },
+    {
+      "extra": 11,
+      "due": 33325330,
+      "value": 33325341,
+      "clockBefore": 3771979917,
+      "clockAfter": 3771980146,
+      "clockValue": 33325341,
+      "peerPc": 626,
+      "flags": 0,
+      "handoffCycles": 3771967359,
+      "ackCycles": 3771977361,
+      "wakeCycles": 3771977840,
+      "handoffSequence": 242,
+      "ackSequence": 242,
+      "wakeSequence": 242,
+      "waitSequence": 242,
+      "phase": 4,
+      "slot": 1,
+      "class": "first16_over10",
+      "phase_name": "scheduler",
+      "clock_span_us": 0.9541666666666667,
+      "sequence_matches": true,
+      "handoffCycles_relative_due_bounds_us": [
+        -42.27916666666667,
+        -40.325
+      ],
+      "ackCycles_relative_due_bounds_us": [
+        -0.6041666666666661,
+        1.3499999999999996
+      ],
+      "wakeCycles_relative_due_bounds_us": [
+        1.3916666666666675,
+        3.345833333333333
+      ],
+      "ack_to_wake_us": 1.9958333333333333,
+      "wake_to_vm_read_bounds_us": [
+        8.654166666666667,
+        9.608333333333333
+      ]
+    },
+    {
+      "extra": 11,
+      "due": 33483926,
+      "value": 33483937,
+      "clockBefore": 3810042924,
+      "clockAfter": 3810043171,
+      "clockValue": 33483937,
+      "peerPc": 605,
+      "flags": 0,
+      "handoffCycles": 3810041217,
+      "ackCycles": 3810041466,
+      "wakeCycles": 3810041945,
+      "handoffSequence": 343,
+      "ackSequence": 343,
+      "wakeSequence": 343,
+      "waitSequence": 343,
+      "phase": 4,
+      "slot": 2,
+      "class": "first16_over10",
+      "phase_name": "scheduler",
+      "clock_span_us": 1.0291666666666666,
+      "sequence_matches": true,
+      "handoffCycles_relative_due_bounds_us": [
+        2.8583333333333325,
+        4.8875
+      ],
+      "ackCycles_relative_due_bounds_us": [
+        3.895833333333333,
+        5.925
+      ],
+      "wakeCycles_relative_due_bounds_us": [
+        5.891666666666667,
+        7.920833333333333
+      ],
+      "ack_to_wake_us": 1.9958333333333333,
+      "wake_to_vm_read_bounds_us": [
+        4.079166666666667,
+        5.108333333333333
+      ]
+    },
+    {
+      "extra": 11,
+      "due": 34076333,
+      "value": 34076344,
+      "clockBefore": 3952220643,
+      "clockAfter": 3952220872,
+      "clockValue": 34076344,
+      "peerPc": 597,
+      "flags": 0,
+      "handoffCycles": 3952206448,
+      "ackCycles": 3952218042,
+      "wakeCycles": 3952219649,
+      "handoffSequence": 718,
+      "ackSequence": 718,
+      "wakeSequence": 718,
+      "waitSequence": 718,
+      "phase": 4,
+      "slot": 3,
+      "class": "first16_over10",
+      "phase_name": "scheduler",
+      "clock_span_us": 0.9541666666666667,
+      "sequence_matches": true,
+      "handoffCycles_relative_due_bounds_us": [
+        -49.1,
+        -47.145833333333336
+      ],
+      "ackCycles_relative_due_bounds_us": [
+        -0.7916666666666661,
+        1.1624999999999996
+      ],
+      "wakeCycles_relative_due_bounds_us": [
+        5.904166666666667,
+        7.858333333333333
+      ],
+      "ack_to_wake_us": 6.695833333333334,
+      "wake_to_vm_read_bounds_us": [
+        4.141666666666667,
+        5.095833333333333
+      ]
+    },
+    {
+      "extra": 12,
+      "due": 34174329,
+      "value": 34174341,
+      "clockBefore": 3975739792,
+      "clockAfter": 3975740002,
+      "clockValue": 34174341,
+      "peerPc": 624,
+      "flags": 0,
+      "handoffCycles": 3975724465,
+      "ackCycles": 3975737145,
+      "wakeCycles": 3975737600,
+      "handoffSequence": 781,
+      "ackSequence": 781,
+      "wakeSequence": 781,
+      "waitSequence": 781,
+      "phase": 4,
+      "slot": 4,
+      "class": "first16_over10",
+      "phase_name": "scheduler",
+      "clock_span_us": 0.875,
+      "sequence_matches": true,
+      "handoffCycles_relative_due_bounds_us": [
+        -52.7375,
+        -50.8625
+      ],
+      "ackCycles_relative_due_bounds_us": [
+        0.09583333333333321,
+        1.9708333333333332
+      ],
+      "wakeCycles_relative_due_bounds_us": [
+        1.9916666666666671,
+        3.866666666666667
+      ],
+      "ack_to_wake_us": 1.8958333333333333,
+      "wake_to_vm_read_bounds_us": [
+        9.133333333333333,
+        10.008333333333333
+      ]
+    },
+    {
+      "extra": 11,
+      "due": 34460328,
+      "value": 34460339,
+      "clockBefore": 4044379490,
+      "clockAfter": 4044379702,
+      "clockValue": 34460339,
+      "peerPc": 604,
+      "flags": 0,
+      "handoffCycles": 4044367006,
+      "ackCycles": 4044376908,
+      "wakeCycles": 4044377387,
+      "handoffSequence": 963,
+      "ackSequence": 963,
+      "wakeSequence": 963,
+      "waitSequence": 963,
+      "phase": 4,
+      "slot": 5,
+      "class": "first16_over10",
+      "phase_name": "scheduler",
+      "clock_span_us": 0.8833333333333333,
+      "sequence_matches": true,
+      "handoffCycles_relative_due_bounds_us": [
+        -41.9,
+        -40.016666666666666
+      ],
+      "ackCycles_relative_due_bounds_us": [
+        -0.6416666666666675,
+        1.2416666666666671
+      ],
+      "wakeCycles_relative_due_bounds_us": [
+        1.354166666666666,
+        3.2375000000000007
+      ],
+      "ack_to_wake_us": 1.9958333333333333,
+      "wake_to_vm_read_bounds_us": [
+        8.7625,
+        9.645833333333334
+      ]
+    },
+    {
+      "extra": 12,
+      "due": 34987327,
+      "value": 34987339,
+      "clockBefore": 4170859372,
+      "clockAfter": 4170859582,
+      "clockValue": 34987339,
+      "peerPc": 615,
+      "flags": 0,
+      "handoffCycles": 4170844616,
+      "ackCycles": 4170856722,
+      "wakeCycles": 4170857204,
+      "handoffSequence": 1299,
+      "ackSequence": 1299,
+      "wakeSequence": 1299,
+      "waitSequence": 1299,
+      "phase": 4,
+      "slot": 6,
+      "class": "first16_over10",
+      "phase_name": "scheduler",
+      "clock_span_us": 0.875,
+      "sequence_matches": true,
+      "handoffCycles_relative_due_bounds_us": [
+        -50.358333333333334,
+        -48.483333333333334
+      ],
+      "ackCycles_relative_due_bounds_us": [
+        0.08333333333333393,
+        1.958333333333334
+      ],
+      "wakeCycles_relative_due_bounds_us": [
+        2.091666666666667,
+        3.966666666666667
+      ],
+      "ack_to_wake_us": 2.0083333333333333,
+      "wake_to_vm_read_bounds_us": [
+        9.033333333333333,
+        9.908333333333333
+      ]
+    },
+    {
+      "extra": 15,
+      "due": 35358239,
+      "value": 35358254,
+      "clockBefore": 4259878986,
+      "clockAfter": 4259879210,
+      "clockValue": 35358254,
+      "peerPc": 624,
+      "flags": 0,
+      "handoffCycles": 4259877250,
+      "ackCycles": 4259877501,
+      "wakeCycles": 4259877993,
+      "handoffSequence": 1535,
+      "ackSequence": 1535,
+      "wakeSequence": 1535,
+      "waitSequence": 1535,
+      "phase": 4,
+      "slot": 7,
+      "class": "first16_over10",
+      "phase_name": "scheduler",
+      "clock_span_us": 0.9333333333333333,
+      "sequence_matches": true,
+      "handoffCycles_relative_due_bounds_us": [
+        6.833333333333334,
+        8.766666666666666
+      ],
+      "ackCycles_relative_due_bounds_us": [
+        7.879166666666666,
+        9.8125
+      ],
+      "wakeCycles_relative_due_bounds_us": [
+        9.929166666666667,
+        11.8625
+      ],
+      "ack_to_wake_us": 2.05,
+      "wake_to_vm_read_bounds_us": [
+        4.1375,
+        5.070833333333334
+      ]
+    },
+    {
+      "extra": 12,
+      "due": 35715331,
+      "value": 35715343,
+      "clockBefore": 50612924,
+      "clockAfter": 50613153,
+      "clockValue": 35715343,
+      "peerPc": 597,
+      "flags": 0,
+      "handoffCycles": 50595593,
+      "ackCycles": 50610329,
+      "wakeCycles": 50611931,
+      "handoffSequence": 1762,
+      "ackSequence": 1762,
+      "wakeSequence": 1762,
+      "waitSequence": 1762,
+      "phase": 4,
+      "slot": 8,
+      "class": "first16_over10",
+      "phase_name": "scheduler",
+      "clock_span_us": 0.9541666666666667,
+      "sequence_matches": true,
+      "handoffCycles_relative_due_bounds_us": [
+        -61.16666666666667,
+        -59.212500000000006
+      ],
+      "ackCycles_relative_due_bounds_us": [
+        0.2333333333333325,
+        2.1875
+      ],
+      "wakeCycles_relative_due_bounds_us": [
+        6.908333333333333,
+        8.8625
+      ],
+      "ack_to_wake_us": 6.675,
+      "wake_to_vm_read_bounds_us": [
+        4.1375,
+        5.091666666666667
+      ]
+    },
+    {
+      "extra": 12,
+      "due": 35743329,
+      "value": 35743341,
+      "clockBefore": 57332469,
+      "clockAfter": 57332655,
+      "clockValue": 35743341,
+      "peerPc": 604,
+      "flags": 0,
+      "handoffCycles": 57318357,
+      "ackCycles": 57329843,
+      "wakeCycles": 57330298,
+      "handoffSequence": 1780,
+      "ackSequence": 1780,
+      "wakeSequence": 1780,
+      "waitSequence": 1780,
+      "phase": 2,
+      "slot": 9,
+      "class": "first16_over10",
+      "phase_name": "registry",
+      "clock_span_us": 0.775,
+      "sequence_matches": true,
+      "handoffCycles_relative_due_bounds_us": [
+        -47.575,
+        -45.8
+      ],
+      "ackCycles_relative_due_bounds_us": [
+        0.2833333333333332,
+        2.0583333333333336
+      ],
+      "wakeCycles_relative_due_bounds_us": [
+        2.179166666666667,
+        3.9541666666666675
+      ],
+      "ack_to_wake_us": 1.8958333333333333,
+      "wake_to_vm_read_bounds_us": [
+        9.045833333333333,
+        9.820833333333333
+      ]
+    },
+    {
+      "extra": 12,
+      "due": 35978328,
+      "value": 35978340,
+      "clockBefore": 113732208,
+      "clockAfter": 113732418,
+      "clockValue": 35978340,
+      "peerPc": 611,
+      "flags": 0,
+      "handoffCycles": 113717424,
+      "ackCycles": 113729639,
+      "wakeCycles": 113730094,
+      "handoffSequence": 1928,
+      "ackSequence": 1928,
+      "wakeSequence": 1928,
+      "waitSequence": 1928,
+      "phase": 4,
+      "slot": 10,
+      "class": "first16_over10",
+      "phase_name": "scheduler",
+      "clock_span_us": 0.875,
+      "sequence_matches": true,
+      "handoffCycles_relative_due_bounds_us": [
+        -50.475,
+        -48.6
+      ],
+      "ackCycles_relative_due_bounds_us": [
+        0.4208333333333325,
+        2.2958333333333325
+      ],
+      "wakeCycles_relative_due_bounds_us": [
+        2.3166666666666664,
+        4.191666666666666
+      ],
+      "ack_to_wake_us": 1.8958333333333333,
+      "wake_to_vm_read_bounds_us": [
+        8.808333333333334,
+        9.683333333333334
+      ]
+    },
+    {
+      "extra": 12,
+      "due": 36203333,
+      "value": 36203345,
+      "clockBefore": 167733578,
+      "clockAfter": 167733783,
+      "clockValue": 36203345,
+      "peerPc": 610,
+      "flags": 0,
+      "handoffCycles": 167715725,
+      "ackCycles": 167732091,
+      "wakeCycles": 167732605,
+      "handoffSequence": 2071,
+      "ackSequence": 2071,
+      "wakeSequence": 2071,
+      "waitSequence": 2071,
+      "phase": 8,
+      "slot": 11,
+      "class": "first16_over10",
+      "phase_name": "row_manager",
+      "clock_span_us": 0.8541666666666666,
+      "sequence_matches": true,
+      "handoffCycles_relative_due_bounds_us": [
+        -63.24166666666666,
+        -61.3875
+      ],
+      "ackCycles_relative_due_bounds_us": [
+        4.95,
+        6.804166666666666
+      ],
+      "wakeCycles_relative_due_bounds_us": [
+        7.091666666666667,
+        8.945833333333333
+      ],
+      "ack_to_wake_us": 2.1416666666666666,
+      "wake_to_vm_read_bounds_us": [
+        4.054166666666666,
+        4.908333333333333
+      ]
+    },
+    {
+      "extra": 15,
+      "due": 36609723,
+      "value": 36609738,
+      "clockBefore": 265267705,
+      "clockAfter": 265267953,
+      "clockValue": 36609738,
+      "peerPc": 620,
+      "flags": 0,
+      "handoffCycles": 265265957,
+      "ackCycles": 265266224,
+      "wakeCycles": 265266707,
+      "handoffSequence": 2331,
+      "ackSequence": 2331,
+      "wakeSequence": 2331,
+      "waitSequence": 2331,
+      "phase": 4,
+      "slot": 12,
+      "class": "first16_over10",
+      "phase_name": "scheduler",
+      "clock_span_us": 1.0333333333333334,
+      "sequence_matches": true,
+      "handoffCycles_relative_due_bounds_us": [
+        6.683333333333334,
+        8.716666666666667
+      ],
+      "ackCycles_relative_due_bounds_us": [
+        7.795833333333333,
+        9.829166666666666
+      ],
+      "wakeCycles_relative_due_bounds_us": [
+        9.808333333333334,
+        11.841666666666667
+      ],
+      "ack_to_wake_us": 2.0125,
+      "wake_to_vm_read_bounds_us": [
+        4.158333333333333,
+        5.191666666666666
+      ]
+    },
+    {
+      "extra": 11,
+      "due": 37773330,
+      "value": 37773341,
+      "clockBefore": 544532562,
+      "clockAfter": 544532793,
+      "clockValue": 37773341,
+      "peerPc": 597,
+      "flags": 0,
+      "handoffCycles": 544516636,
+      "ackCycles": 544530026,
+      "wakeCycles": 544530512,
+      "handoffSequence": 3073,
+      "ackSequence": 3073,
+      "wakeSequence": 3073,
+      "waitSequence": 3073,
+      "phase": 4,
+      "slot": 13,
+      "class": "first16_over10",
+      "phase_name": "scheduler",
+      "clock_span_us": 0.9625,
+      "sequence_matches": true,
+      "handoffCycles_relative_due_bounds_us": [
+        -56.32083333333334,
+        -54.358333333333334
+      ],
+      "ackCycles_relative_due_bounds_us": [
+        -0.5291666666666668,
+        1.4333333333333336
+      ],
+      "wakeCycles_relative_due_bounds_us": [
+        1.4958333333333336,
+        3.458333333333334
+      ],
+      "ack_to_wake_us": 2.025,
+      "wake_to_vm_read_bounds_us": [
+        8.541666666666666,
+        9.504166666666666
+      ]
+    },
+    {
+      "extra": 11,
+      "due": 37869330,
+      "value": 37869341,
+      "clockBefore": 567572651,
+      "clockAfter": 567572880,
+      "clockValue": 37869341,
+      "peerPc": 624,
+      "flags": 0,
+      "handoffCycles": 567557169,
+      "ackCycles": 567570056,
+      "wakeCycles": 567570535,
+      "handoffSequence": 3134,
+      "ackSequence": 3134,
+      "wakeSequence": 3134,
+      "waitSequence": 3134,
+      "phase": 9,
+      "slot": 14,
+      "class": "first16_over10",
+      "phase_name": "generator",
+      "clock_span_us": 0.9541666666666667,
+      "sequence_matches": true,
+      "handoffCycles_relative_due_bounds_us": [
+        -54.462500000000006,
+        -52.50833333333334
+      ],
+      "ackCycles_relative_due_bounds_us": [
+        -0.7666666666666675,
+        1.1875
+      ],
+      "wakeCycles_relative_due_bounds_us": [
+        1.229166666666666,
+        3.1833333333333336
+      ],
+      "ack_to_wake_us": 1.9958333333333333,
+      "wake_to_vm_read_bounds_us": [
+        8.816666666666666,
+        9.770833333333334
+      ]
+    },
+    {
+      "extra": 12,
+      "due": 38090333,
+      "value": 38090345,
+      "clockBefore": 620613415,
+      "clockAfter": 620613645,
+      "clockValue": 38090345,
+      "peerPc": 610,
+      "flags": 0,
+      "handoffCycles": 620597142,
+      "ackCycles": 620611906,
+      "wakeCycles": 620612419,
+      "handoffSequence": 3273,
+      "ackSequence": 3273,
+      "wakeSequence": 3273,
+      "waitSequence": 3273,
+      "phase": 6,
+      "slot": 15,
+      "class": "first16_over10",
+      "phase_name": "io_access",
+      "clock_span_us": 0.9583333333333334,
+      "sequence_matches": true,
+      "handoffCycles_relative_due_bounds_us": [
+        -56.7625,
+        -54.80416666666666
+      ],
+      "ackCycles_relative_due_bounds_us": [
+        4.754166666666666,
+        6.7125
+      ],
+      "wakeCycles_relative_due_bounds_us": [
+        6.891666666666667,
+        8.85
+      ],
+      "ack_to_wake_us": 2.1375,
+      "wake_to_vm_read_bounds_us": [
+        4.15,
+        5.108333333333333
+      ]
+    },
+    {
+      "extra": 16,
+      "due": 42040427,
+      "value": 42040443,
+      "clockBefore": 1568637002,
+      "clockAfter": 1568637225,
+      "clockValue": 42040443,
+      "peerPc": 625,
+      "flags": 0,
+      "handoffCycles": 1568635300,
+      "ackCycles": 1568635550,
+      "wakeCycles": 1568636029,
+      "handoffSequence": 5785,
+      "ackSequence": 5785,
+      "wakeSequence": 5785,
+      "waitSequence": 5785,
+      "phase": 4,
+      "slot": 16,
+      "class": "highest16",
+      "phase_name": "scheduler",
+      "clock_span_us": 0.9291666666666667,
+      "sequence_matches": true,
+      "handoffCycles_relative_due_bounds_us": [
+        7.979166666666666,
+        9.908333333333333
+      ],
+      "ackCycles_relative_due_bounds_us": [
+        9.020833333333332,
+        10.95
+      ],
+      "wakeCycles_relative_due_bounds_us": [
+        11.016666666666666,
+        12.945833333333333
+      ],
+      "ack_to_wake_us": 1.9958333333333333,
+      "wake_to_vm_read_bounds_us": [
+        4.054166666666666,
+        4.983333333333333
+      ]
+    },
+    {
+      "extra": 14,
+      "due": 43408332,
+      "value": 43408346,
+      "clockBefore": 1896933703,
+      "clockAfter": 1896933933,
+      "clockValue": 43408346,
+      "peerPc": 604,
+      "flags": 0,
+      "handoffCycles": 1896922219,
+      "ackCycles": 1896930524,
+      "wakeCycles": 1896932218,
+      "handoffSequence": 6648,
+      "ackSequence": 6648,
+      "wakeSequence": 6648,
+      "waitSequence": 6648,
+      "phase": 4,
+      "slot": 17,
+      "class": "highest16",
+      "phase_name": "scheduler",
+      "clock_span_us": 0.9583333333333334,
+      "sequence_matches": true,
+      "handoffCycles_relative_due_bounds_us": [
+        -34.80833333333333,
+        -32.85
+      ],
+      "ackCycles_relative_due_bounds_us": [
+        -0.2041666666666675,
+        1.7541666666666664
+      ],
+      "wakeCycles_relative_due_bounds_us": [
+        6.854166666666667,
+        8.8125
+      ],
+      "ack_to_wake_us": 7.058333333333334,
+      "wake_to_vm_read_bounds_us": [
+        6.1875,
+        7.145833333333333
+      ]
+    },
+    {
+      "extra": 14,
+      "due": 43944330,
+      "value": 43944344,
+      "clockBefore": 2025573203,
+      "clockAfter": 2025573432,
+      "clockValue": 43944344,
+      "peerPc": 613,
+      "flags": 0,
+      "handoffCycles": 2025560693,
+      "ackCycles": 2025570139,
+      "wakeCycles": 2025570605,
+      "handoffSequence": 6988,
+      "ackSequence": 6988,
+      "wakeSequence": 6988,
+      "waitSequence": 6988,
+      "phase": 10,
+      "slot": 18,
+      "class": "highest16",
+      "phase_name": "program_manager",
+      "clock_span_us": 0.9541666666666667,
+      "sequence_matches": true,
+      "handoffCycles_relative_due_bounds_us": [
+        -39.079166666666666,
+        -37.125
+      ],
+      "ackCycles_relative_due_bounds_us": [
+        0.2791666666666668,
+        2.2333333333333325
+      ],
+      "wakeCycles_relative_due_bounds_us": [
+        2.220833333333333,
+        4.175000000000001
+      ],
+      "ack_to_wake_us": 1.9416666666666667,
+      "wake_to_vm_read_bounds_us": [
+        10.825,
+        11.779166666666667
+      ]
+    },
+    {
+      "extra": 14,
+      "due": 73602330,
+      "value": 73602344,
+      "clockBefore": 553558650,
+      "clockAfter": 553558855,
+      "clockValue": 73602344,
+      "peerPc": 613,
+      "flags": 0,
+      "handoffCycles": 553544593,
+      "ackCycles": 553555584,
+      "wakeCycles": 553556064,
+      "handoffSequence": 25847,
+      "ackSequence": 25847,
+      "wakeSequence": 25847,
+      "waitSequence": 25847,
+      "phase": 4,
+      "slot": 19,
+      "class": "highest16",
+      "phase_name": "scheduler",
+      "clock_span_us": 0.8541666666666666,
+      "sequence_matches": true,
+      "handoffCycles_relative_due_bounds_us": [
+        -45.425,
+        -43.57083333333333
+      ],
+      "ackCycles_relative_due_bounds_us": [
+        0.37083333333333357,
+        2.2249999999999996
+      ],
+      "wakeCycles_relative_due_bounds_us": [
+        2.3708333333333336,
+        4.225
+      ],
+      "ack_to_wake_us": 2.0,
+      "wake_to_vm_read_bounds_us": [
+        10.775,
+        11.629166666666666
+      ]
+    },
+    {
+      "extra": 14,
+      "due": 80255332,
+      "value": 80255346,
+      "clockBefore": 2150279111,
+      "clockAfter": 2150279341,
+      "clockValue": 80255346,
+      "peerPc": 626,
+      "flags": 0,
+      "handoffCycles": 2150264570,
+      "ackCycles": 2150276094,
+      "wakeCycles": 2150278129,
+      "handoffSequence": 30081,
+      "ackSequence": 30081,
+      "wakeSequence": 30081,
+      "waitSequence": 30081,
+      "phase": 4,
+      "slot": 20,
+      "class": "highest16",
+      "phase_name": "scheduler",
+      "clock_span_us": 0.9583333333333334,
+      "sequence_matches": true,
+      "handoffCycles_relative_due_bounds_us": [
+        -47.545833333333334,
+        -45.5875
+      ],
+      "ackCycles_relative_due_bounds_us": [
+        0.4708333333333332,
+        2.429166666666667
+      ],
+      "wakeCycles_relative_due_bounds_us": [
+        8.95,
+        10.908333333333333
+      ],
+      "ack_to_wake_us": 8.479166666666666,
+      "wake_to_vm_read_bounds_us": [
+        4.091666666666667,
+        5.05
+      ]
+    },
+    {
+      "extra": 17,
+      "due": 83756329,
+      "value": 83756346,
+      "clockBefore": 2990519146,
+      "clockAfter": 2990519356,
+      "clockValue": 83756346,
+      "peerPc": 605,
+      "flags": 0,
+      "handoffCycles": 2990505467,
+      "ackCycles": 2990515240,
+      "wakeCycles": 2990515694,
+      "handoffSequence": 32309,
+      "ackSequence": 32309,
+      "wakeSequence": 32309,
+      "waitSequence": 32309,
+      "phase": 4,
+      "slot": 21,
+      "class": "highest16",
+      "phase_name": "scheduler",
+      "clock_span_us": 0.875,
+      "sequence_matches": true,
+      "handoffCycles_relative_due_bounds_us": [
+        -40.87083333333333,
+        -38.99583333333333
+      ],
+      "ackCycles_relative_due_bounds_us": [
+        -0.14999999999999858,
+        1.7250000000000014
+      ],
+      "wakeCycles_relative_due_bounds_us": [
+        1.7416666666666671,
+        3.616666666666667
+      ],
+      "ack_to_wake_us": 1.8916666666666666,
+      "wake_to_vm_read_bounds_us": [
+        14.383333333333333,
+        15.258333333333333
+      ]
+    },
+    {
+      "extra": 27,
+      "due": 50468467,
+      "value": 50468494,
+      "clockBefore": 3591369218,
+      "clockAfter": 3591369465,
+      "clockValue": 50468494,
+      "peerPc": 618,
+      "flags": 0,
+      "handoffCycles": 3591367525,
+      "ackCycles": 3591367776,
+      "wakeCycles": 3591368244,
+      "handoffSequence": 11129,
+      "ackSequence": 11129,
+      "wakeSequence": 11129,
+      "waitSequence": 11129,
+      "phase": 4,
+      "slot": 22,
+      "class": "highest16",
+      "phase_name": "scheduler",
+      "clock_span_us": 1.0291666666666666,
+      "sequence_matches": true,
+      "handoffCycles_relative_due_bounds_us": [
+        18.916666666666664,
+        20.945833333333333
+      ],
+      "ackCycles_relative_due_bounds_us": [
+        19.9625,
+        21.991666666666667
+      ],
+      "wakeCycles_relative_due_bounds_us": [
+        21.9125,
+        23.941666666666666
+      ],
+      "ack_to_wake_us": 1.95,
+      "wake_to_vm_read_bounds_us": [
+        4.058333333333334,
+        5.0875
+      ]
+    },
+    {
+      "extra": 21,
+      "due": 50949506,
+      "value": 50949527,
+      "clockBefore": 3706817185,
+      "clockAfter": 3706817436,
+      "clockValue": 50949527,
+      "peerPc": 624,
+      "flags": 0,
+      "handoffCycles": 3706815498,
+      "ackCycles": 3706815725,
+      "wakeCycles": 3706816204,
+      "handoffSequence": 11434,
+      "ackSequence": 11434,
+      "wakeSequence": 11434,
+      "waitSequence": 11434,
+      "phase": 4,
+      "slot": 23,
+      "class": "highest16",
+      "phase_name": "scheduler",
+      "clock_span_us": 1.0458333333333334,
+      "sequence_matches": true,
+      "handoffCycles_relative_due_bounds_us": [
+        12.925,
+        14.970833333333333
+      ],
+      "ackCycles_relative_due_bounds_us": [
+        13.870833333333334,
+        15.916666666666668
+      ],
+      "wakeCycles_relative_due_bounds_us": [
+        15.866666666666667,
+        17.9125
+      ],
+      "ack_to_wake_us": 1.9958333333333333,
+      "wake_to_vm_read_bounds_us": [
+        4.0875,
+        5.133333333333334
+      ]
+    },
+    {
+      "extra": 14,
+      "due": 88458332,
+      "value": 88458346,
+      "clockBefore": 4118999249,
+      "clockAfter": 4118999455,
+      "clockValue": 88458346,
+      "peerPc": 615,
+      "flags": 0,
+      "handoffCycles": 4118983425,
+      "ackCycles": 4118996094,
+      "wakeCycles": 4118997789,
+      "handoffSequence": 35296,
+      "ackSequence": 35296,
+      "wakeSequence": 35296,
+      "waitSequence": 35296,
+      "phase": 4,
+      "slot": 24,
+      "class": "highest16",
+      "phase_name": "scheduler",
+      "clock_span_us": 0.8583333333333333,
+      "sequence_matches": true,
+      "handoffCycles_relative_due_bounds_us": [
+        -52.79166666666667,
+        -50.93333333333334
+      ],
+      "ackCycles_relative_due_bounds_us": [
+        -0.00416666666666643,
+        1.854166666666666
+      ],
+      "wakeCycles_relative_due_bounds_us": [
+        7.058333333333334,
+        8.916666666666668
+      ],
+      "ack_to_wake_us": 7.0625,
+      "wake_to_vm_read_bounds_us": [
+        6.083333333333333,
+        6.941666666666666
+      ]
+    },
+    {
+      "extra": 19,
+      "due": 91599011,
+      "value": 91599030,
+      "clockBefore": 577796089,
+      "clockAfter": 577796337,
+      "clockValue": 91599030,
+      "peerPc": 624,
+      "flags": 0,
+      "handoffCycles": 577793807,
+      "ackCycles": 577794056,
+      "wakeCycles": 577794535,
+      "handoffSequence": 37298,
+      "ackSequence": 37298,
+      "wakeSequence": 37298,
+      "waitSequence": 37298,
+      "phase": 4,
+      "slot": 25,
+      "class": "highest16",
+      "phase_name": "scheduler",
+      "clock_span_us": 1.0333333333333334,
+      "sequence_matches": true,
+      "handoffCycles_relative_due_bounds_us": [
+        8.458333333333334,
+        10.491666666666667
+      ],
+      "ackCycles_relative_due_bounds_us": [
+        9.495833333333334,
+        11.529166666666667
+      ],
+      "wakeCycles_relative_due_bounds_us": [
+        11.491666666666667,
+        13.525
+      ],
+      "ack_to_wake_us": 1.9958333333333333,
+      "wake_to_vm_read_bounds_us": [
+        6.475,
+        7.508333333333334
+      ]
+    },
+    {
+      "extra": 15,
+      "due": 35358239,
+      "value": 35358254,
+      "clockBefore": 4259878986,
+      "clockAfter": 4259879210,
+      "clockValue": 35358254,
+      "peerPc": 624,
+      "flags": 0,
+      "handoffCycles": 4259877250,
+      "ackCycles": 4259877501,
+      "wakeCycles": 4259877993,
+      "handoffSequence": 1535,
+      "ackSequence": 1535,
+      "wakeSequence": 1535,
+      "waitSequence": 1535,
+      "phase": 4,
+      "slot": 26,
+      "class": "highest16",
+      "phase_name": "scheduler",
+      "clock_span_us": 0.9333333333333333,
+      "sequence_matches": true,
+      "handoffCycles_relative_due_bounds_us": [
+        6.833333333333334,
+        8.766666666666666
+      ],
+      "ackCycles_relative_due_bounds_us": [
+        7.879166666666666,
+        9.8125
+      ],
+      "wakeCycles_relative_due_bounds_us": [
+        9.929166666666667,
+        11.8625
+      ],
+      "ack_to_wake_us": 2.05,
+      "wake_to_vm_read_bounds_us": [
+        4.1375,
+        5.070833333333334
+      ]
+    },
+    {
+      "extra": 13,
+      "due": 61277328,
+      "value": 61277341,
+      "clockBefore": 1890525182,
+      "clockAfter": 1890525392,
+      "clockValue": 61277341,
+      "peerPc": 613,
+      "flags": 0,
+      "handoffCycles": 1890507502,
+      "ackCycles": 1890522463,
+      "wakeCycles": 1890522952,
+      "handoffSequence": 17997,
+      "ackSequence": 17997,
+      "wakeSequence": 17997,
+      "waitSequence": 17997,
+      "phase": 1,
+      "slot": 27,
+      "class": "highest16",
+      "phase_name": "completion",
+      "clock_span_us": 0.875,
+      "sequence_matches": true,
+      "handoffCycles_relative_due_bounds_us": [
+        -61.54166666666667,
+        -59.66666666666667
+      ],
+      "ackCycles_relative_due_bounds_us": [
+        0.7958333333333325,
+        2.6708333333333325
+      ],
+      "wakeCycles_relative_due_bounds_us": [
+        2.833333333333334,
+        4.708333333333334
+      ],
+      "ack_to_wake_us": 2.0375,
+      "wake_to_vm_read_bounds_us": [
+        9.291666666666666,
+        10.166666666666666
+      ]
+    },
+    {
+      "extra": 25,
+      "due": 62003940,
+      "value": 62003965,
+      "clockBefore": 2064915043,
+      "clockAfter": 2064915290,
+      "clockValue": 62003965,
+      "peerPc": 624,
+      "flags": 0,
+      "handoffCycles": 2064913347,
+      "ackCycles": 2064913591,
+      "wakeCycles": 2064914070,
+      "handoffSequence": 18459,
+      "ackSequence": 18459,
+      "wakeSequence": 18459,
+      "waitSequence": 18459,
+      "phase": 2,
+      "slot": 28,
+      "class": "highest16",
+      "phase_name": "registry",
+      "clock_span_us": 1.0291666666666666,
+      "sequence_matches": true,
+      "handoffCycles_relative_due_bounds_us": [
+        16.90416666666667,
+        18.933333333333334
+      ],
+      "ackCycles_relative_due_bounds_us": [
+        17.920833333333334,
+        19.95
+      ],
+      "wakeCycles_relative_due_bounds_us": [
+        19.916666666666668,
+        21.945833333333333
+      ],
+      "ack_to_wake_us": 1.9958333333333333,
+      "wake_to_vm_read_bounds_us": [
+        4.054166666666666,
+        5.083333333333333
+      ]
+    },
+    {
+      "extra": 13,
+      "due": 66086386,
+      "value": 66086399,
+      "clockBefore": 3044699110,
+      "clockAfter": 3044699357,
+      "clockValue": 66086399,
+      "peerPc": 610,
+      "flags": 0,
+      "handoffCycles": 3044697390,
+      "ackCycles": 3044697658,
+      "wakeCycles": 3044698137,
+      "handoffSequence": 21065,
+      "ackSequence": 21065,
+      "wakeSequence": 21065,
+      "waitSequence": 21065,
+      "phase": 204,
+      "slot": 29,
+      "class": "highest16",
+      "phase_name": "meter_streams",
+      "clock_span_us": 1.0291666666666666,
+      "sequence_matches": true,
+      "handoffCycles_relative_due_bounds_us": [
+        4.804166666666667,
+        6.833333333333333
+      ],
+      "ackCycles_relative_due_bounds_us": [
+        5.920833333333333,
+        7.95
+      ],
+      "wakeCycles_relative_due_bounds_us": [
+        7.916666666666667,
+        9.945833333333333
+      ],
+      "ack_to_wake_us": 1.9958333333333333,
+      "wake_to_vm_read_bounds_us": [
+        4.054166666666666,
+        5.083333333333333
+      ]
+    },
+    {
+      "extra": 14,
+      "due": 67225504,
+      "value": 67225518,
+      "clockBefore": 3318087631,
+      "clockAfter": 3318087878,
+      "clockValue": 67225518,
+      "peerPc": 626,
+      "flags": 0,
+      "handoffCycles": 3318085936,
+      "ackCycles": 3318086179,
+      "wakeCycles": 3318086658,
+      "handoffSequence": 21792,
+      "ackSequence": 21792,
+      "wakeSequence": 21792,
+      "waitSequence": 21792,
+      "phase": 3,
+      "slot": 30,
+      "class": "highest16",
+      "phase_name": "debug",
+      "clock_span_us": 1.0291666666666666,
+      "sequence_matches": true,
+      "handoffCycles_relative_due_bounds_us": [
+        5.908333333333333,
+        7.9375
+      ],
+      "ackCycles_relative_due_bounds_us": [
+        6.920833333333333,
+        8.95
+      ],
+      "wakeCycles_relative_due_bounds_us": [
+        8.916666666666668,
+        10.945833333333333
+      ],
+      "ack_to_wake_us": 1.9958333333333333,
+      "wake_to_vm_read_bounds_us": [
+        4.054166666666666,
+        5.083333333333333
+      ]
+    },
+    {
+      "extra": 15,
+      "due": 36609723,
+      "value": 36609738,
+      "clockBefore": 265267705,
+      "clockAfter": 265267953,
+      "clockValue": 36609738,
+      "peerPc": 620,
+      "flags": 0,
+      "handoffCycles": 265265957,
+      "ackCycles": 265266224,
+      "wakeCycles": 265266707,
+      "handoffSequence": 2331,
+      "ackSequence": 2331,
+      "wakeSequence": 2331,
+      "waitSequence": 2331,
+      "phase": 4,
+      "slot": 31,
+      "class": "highest16",
+      "phase_name": "scheduler",
+      "clock_span_us": 1.0333333333333334,
+      "sequence_matches": true,
+      "handoffCycles_relative_due_bounds_us": [
+        6.683333333333334,
+        8.716666666666667
+      ],
+      "ackCycles_relative_due_bounds_us": [
+        7.795833333333333,
+        9.829166666666666
+      ],
+      "wakeCycles_relative_due_bounds_us": [
+        9.808333333333334,
+        11.841666666666667
+      ],
+      "ack_to_wake_us": 2.0125,
+      "wake_to_vm_read_bounds_us": [
+        4.158333333333333,
+        5.191666666666666
+      ]
+    }
+  ]
+}

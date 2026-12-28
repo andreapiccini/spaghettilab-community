@@ -1,0 +1,59 @@
+Activating ESP-IDF 5.5
+Setting IDF_PATH to '/Users/andreapiccini/esp/esp-idf'.
+* Checking python version ... 3.15.2
+* Checking python dependencies ... OK
+* Deactivating the current ESP-IDF environment (if any) ... OK
+* Establishing a new ESP-IDF environment ... OK
+* Identifying shell ... zsh
+* Detecting outdated tools in system ... OK - no outdated tools found
+* Shell completion ... Autocompletion code generated
+[1/11] Building C object esp-idf/entry/CMakeFiles/__idf_entry.dir/contexts.c.obj
+[2/11] Linking C static library esp-idf/entry/libentry.a
+[3/11] Building C object esp-idf/scheduler/CMakeFiles/__idf_scheduler.dir/scheduler.c.obj
+[4/11] Linking C static library esp-idf/scheduler/libscheduler.a
+[5/11] Performing build step for 'bootloader'
+[0/1] Re-running CMake...
+-- Minimal build - OFF
+-- Building ESP-IDF components for target esp32s3
+-- ESP-TEE is currently supported only on the esp32c6;esp32h2;esp32c5 SoCs
+-- Project sdkconfig file /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-single-board-final-2026-12-25/sdk-work/sdkconfig
+-- Compiler supported targets: xtensa-esp-elf
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Adding linker script /Users/andreapiccini/esp/esp-idf/components/soc/esp32s3/ld/esp32s3.peripherals.ld
+-- Bootloader project name: "bootloader" version: 1
+-- Adding linker script /Users/andreapiccini/esp/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.ld
+-- Adding linker script /Users/andreapiccini/esp/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.api.ld
+-- Adding linker script /Users/andreapiccini/esp/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.bt_funcs.ld
+-- Adding linker script /Users/andreapiccini/esp/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.libgcc.ld
+-- Adding linker script /Users/andreapiccini/esp/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.wdt.ld
+-- Adding linker script /Users/andreapiccini/esp/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.version.ld
+-- Adding linker script /Users/andreapiccini/esp/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.libc.ld
+-- Adding linker script /Users/andreapiccini/esp/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.newlib.ld
+-- Adding linker script /Users/andreapiccini/esp/esp-idf/components/bootloader/subproject/main/ld/esp32s3/bootloader.rom.ld
+-- Components: bootloader bootloader_support efuse esp_app_format esp_bootloader_format esp_common esp_hw_support esp_rom esp_security esp_system esptool_py freertos hal log main micro-ecc newlib partition_table soc spi_flash xtensa
+-- Component paths: /Users/andreapiccini/esp/esp-idf/components/bootloader /Users/andreapiccini/esp/esp-idf/components/bootloader_support /Users/andreapiccini/esp/esp-idf/components/efuse /Users/andreapiccini/esp/esp-idf/components/esp_app_format /Users/andreapiccini/esp/esp-idf/components/esp_bootloader_format /Users/andreapiccini/esp/esp-idf/components/esp_common /Users/andreapiccini/esp/esp-idf/components/esp_hw_support /Users/andreapiccini/esp/esp-idf/components/esp_rom /Users/andreapiccini/esp/esp-idf/components/esp_security /Users/andreapiccini/esp/esp-idf/components/esp_system /Users/andreapiccini/esp/esp-idf/components/esptool_py /Users/andreapiccini/esp/esp-idf/components/freertos /Users/andreapiccini/esp/esp-idf/components/hal /Users/andreapiccini/esp/esp-idf/components/log /Users/andreapiccini/esp/esp-idf/components/bootloader/subproject/main /Users/andreapiccini/esp/esp-idf/components/bootloader/subproject/components/micro-ecc /Users/andreapiccini/esp/esp-idf/components/newlib /Users/andreapiccini/esp/esp-idf/components/partition_table /Users/andreapiccini/esp/esp-idf/components/soc /Users/andreapiccini/esp/esp-idf/components/spi_flash /Users/andreapiccini/esp/esp-idf/components/xtensa
+-- Adding linker script /Users/andreapiccini/esp/esp-idf/components/bootloader/subproject/main/ld/esp32s3/bootloader.ld
+-- Configuring done (1.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-single-board-final-2026-12-25/sdk-work/bootloader
+[1/2] cd /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-single-board-final-2026-12-25/sdk-work/bootloader/esp-idf/esptool_py && python /Users/andreapiccini/esp/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-single-board-final-2026-12-25/sdk-work/bootloader/bootloader.bin
+Bootloader binary size 0x51b0 bytes. 0x2e50 bytes (36%) free.
+[6/11] No install step for 'bootloader'
+[7/11] Completed 'bootloader'
+[8/11] Generating esp-idf/esp_system/ld/sections.ld
+[9/11] Linking CXX executable backbone.elf
+[10/11] Generating binary image from built executable
+esptool.py v4.14.0
+Creating esp32s3 image...
+Merged 2 ELF sections
+Successfully created esp32s3 image.
+Generated /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-single-board-final-2026-12-25/sdk-work/backbone.bin
+[11/11] cd /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-single-board-final-2026-12-25/sdk-work/esp-idf/esptool_py && python /Users/andreapiccini/esp/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-single-board-final-2026-12-25/sdk-work/partition_table/partition-table.bin /Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/v1-single-board-final-2026-12-25/sdk-work/backbone.bin
+backbone.bin binary size 0x160ba0 bytes. Smallest app partition is 0x180000 bytes. 0x1f460 bytes (8%) free.

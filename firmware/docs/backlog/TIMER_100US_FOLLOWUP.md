@@ -1,3 +1,5 @@
+> 28 dicembre: [R53–R59, prove e limiti](../../tools/TIMER_FOCUSED_RESIDUALS_2026-12-28.md). Priorità picchi<10µs, poi media idealmente<5µs; obiettivo aperto. R59 non selezionato; nuovo controllo R50max52µs incluso avvio. Diagnosi task R60 separata, nessuna nuova chiusura o promozione.
+
 > Richiesta futura separata: [delayMicroseconds, massimo 100 ns su 1 µs](DELAY_MICROSECONDS.md). Non cambia il criterio corrente sotto 10 µs e non ne interrompe l’ottimizzazione.
 
 > Aggiornamento: R13, 3 finestre60s, 124.764 campioni/media6,996818µs/max34µs, 1.021oltre10. **Obiettivo medio e massimo<10µs ancora aperto.** [Diagnosi e ripresa](../../tools/TIMER_DIAGNOSIS_RESUME_2026-12-27.md). Nessuna nuova funzionalità o obiettivo di qualifica aggiunto.

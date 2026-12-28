@@ -1,0 +1,191 @@
+{
+  "completed": true,
+  "scope": "Physical60s1ms waits with new local histogram bins; original math peer unchanged; fresh baseline for modified statistics fixture; no recorder, no GPIO accuracy or CPU-free claim",
+  "package_sha256": "fd32c0568ae6b23912b09994e8d413c932cb1620ecf65b985d2a8412d2e7be4d",
+  "criterion_passed": true,
+  "target100us_passed": true,
+  "initial_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 36.0,
+    "slowest_turn_us": 0
+  },
+  "boot_before": 812,
+  "archive_before": {
+    "generation": 29,
+    "boot_count": 808,
+    "reset_reason": 2,
+    "cause": 0,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 9,
+    "data_sha256": "43478433fbd1431dd0553db8b70b3fbfabbc29559f27621785d9fbaa1b62e050"
+  },
+  "crash_counter_before": 0,
+  "running_status": {
+    "program_state": 4,
+    "board_mode": 2,
+    "running": [
+      0,
+      1
+    ],
+    "cpu_load": 90.0,
+    "slowest_turn_us": 1296
+  },
+  "host_guard_elapsed_s": 62.01455112500116,
+  "timed_snapshot": {
+    "snapshot": 1,
+    "protothread": 0,
+    "position": 583,
+    "state": 5,
+    "error_code": 0,
+    "error_position": 0,
+    "debug_flags": 0,
+    "stack": [],
+    "locals": [
+      38845,
+      18655677,
+      78656902,
+      7,
+      0,
+      29,
+      271739,
+      0,
+      0,
+      75956311,
+      78656909,
+      60001232,
+      0,
+      310,
+      0,
+      2302204
+    ]
+  },
+  "throughput_mcu": {
+    "loops": 2302204,
+    "window_us": 60001605,
+    "loops_per_second": 38369.04029483878,
+    "score_at_us_mod32": 78657282,
+    "method": "Counter in G30 copied to PT0L15 at final MCU campaign point; markerG31 after copy; excludes host snapshot/pause delays"
+  },
+  "phase": {
+    "all": [
+      4295,
+      4470,
+      3875,
+      3408,
+      3572,
+      3704,
+      3570,
+      3961,
+      3963,
+      4027
+    ],
+    "late_over10": [
+      8,
+      8,
+      3,
+      2,
+      9,
+      6,
+      252,
+      8,
+      6,
+      8
+    ],
+    "over_10_20_40_60": [
+      310,
+      4,
+      0,
+      0
+    ],
+    "normalized_late_fraction": [
+      0.0018626309662398137,
+      0.0017897091722595079,
+      0.0007741935483870968,
+      0.0005868544600938967,
+      0.0025195968645016797,
+      0.0016198704103671706,
+      0.07058823529411765,
+      0.002019691996970462,
+      0.001514004542013626,
+      0.0019865905140302956
+    ]
+  },
+  "timing": {
+    "samples": 38845,
+    "mean_extra_us": 6.995469172351654,
+    "max_extra_us": 29,
+    "sum_extra_us": 271739,
+    "early_count": 0,
+    "over_10us": 310,
+    "over_80us": 0,
+    "over_100us": 0,
+    "over_1000us": 0,
+    "already_due_before_wait": 0,
+    "mcu_window_us": 60001232,
+    "max_at_us_mod32": 75956311,
+    "max_at_from_start_us": 57300634
+  },
+  "compute_pause": {
+    "protothread": 1,
+    "position": 624,
+    "reason": 2,
+    "sequence": 1
+  },
+  "compute_progress": {
+    "snapshot": 2,
+    "protothread": 1,
+    "position": 624,
+    "state": 0,
+    "error_code": 0,
+    "error_position": 0,
+    "debug_flags": 1,
+    "stack": [
+      838,
+      1
+    ],
+    "locals": [
+      1274041950,
+      0,
+      838,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "crash_counter_after": 0,
+  "final_status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 89.0,
+    "slowest_turn_us": 0
+  },
+  "boot_after": 812,
+  "archive_after": {
+    "generation": 29,
+    "boot_count": 808,
+    "reset_reason": 2,
+    "cause": 0,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 9,
+    "data_sha256": "43478433fbd1431dd0553db8b70b3fbfabbc29559f27621785d9fbaa1b62e050"
+  },
+  "cleanup_completed": true,
+  "levels_restored": true
+}

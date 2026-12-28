@@ -1,0 +1,47 @@
+{
+  "hal_native_timer_sample": {
+    "address": "0x4200df0c",
+    "bytes": 336,
+    "entry": "366100",
+    "frame_bytes": 48
+  },
+  "svc_time_now": {
+    "address": "0x4038e900",
+    "bytes": 36,
+    "entry": "364100",
+    "frame_bytes": 32
+  },
+  "alarm_callback": {
+    "address": "0x403803a4",
+    "bytes": 70,
+    "entry": "364100",
+    "frame_bytes": 32
+  },
+  "deadlineAcknowledge": {
+    "address": "0x4038f824",
+    "bytes": 71,
+    "entry": "364100",
+    "frame_bytes": 32
+  },
+  "hal_deadline_ack": {
+    "address": "0x403803ec",
+    "bytes": 108,
+    "entry": "364100",
+    "frame_bytes": 32
+  },
+  "wake_waits": {
+    "address": "0x4038fe2c",
+    "bytes": 579,
+    "entry": "36a100",
+    "frame_bytes": 80
+  },
+  "scheduler_executor_checkpoint": {
+    "address": "0x4038fac4",
+    "bytes": 684,
+    "entry": "36a100",
+    "frame_bytes": 80
+  },
+  "static_delta_bytes": 1112,
+  "no_irq_wrapper": true,
+  "method": "Exact ELF entry opcode/imm12 decoded; flash map labels sometimes make objdump render instructions as rawdata."
+}

@@ -1,0 +1,18 @@
+{
+  "completed": false,
+  "scope": "R48 selected task observation, original stack guard unchanged",
+  "image_sha256": "567e20ef9a8a27d3844c4f5e97625f58f986b946ac4193a77d86d6efa11e1348",
+  "image_bytes": 1445216,
+  "readback_deferred": true,
+  "events": {
+    "retained_in": "result.full.json.gz",
+    "count": 0
+  },
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/andreapiccini/.codex/.chatgpt-projects/g-p-69ecc56b01448191ad75ea03ebb19144/work/timer-admission-stages-r55b-2026-12-28/install/screen_persistent.py\", line 48, in <module>\n    p=EXISTING_PORT;originalReadTimeout=p.timeout;p.timeout=0.002;live=EXISTING_CLIENT;pre=bytearray();hello=live.hello();assert str(hello.unique_id)=='30962499065124';assert live.read_setting(0x30)==bytes([2]*32);d['persistent_connection']=True;d['preflight_warmup']='2s active keepalive/drain after cold identity/Standby/output checks; no passive gap'\n                                                                                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "archival_projection": {
+    "scope": "Exact receipt retained losslessly in result.full.json.gz, notification array omitted only in readable projection",
+    "original_sha256": "f3941bfd8026e9bbf0bb462ba76bdecb900b62a4b24fa1d58016e92f1e7cd623",
+    "original_bytes": 1120
+  }
+}

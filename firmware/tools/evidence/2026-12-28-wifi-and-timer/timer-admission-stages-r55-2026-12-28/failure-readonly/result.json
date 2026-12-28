@@ -1,0 +1,30 @@
+{
+  "uid": "30962499065124",
+  "status": {
+    "program_state": 0,
+    "board_mode": 1,
+    "running": [],
+    "cpu_load": 21.0,
+    "slowest_turn_us": 0
+  },
+  "boot": 809,
+  "crash": 1,
+  "radio": {
+    "board": 30962499065124,
+    "enabled": false,
+    "paired": true,
+    "wifi_state": 0,
+    "ble_state": 0
+  },
+  "black_box": {
+    "generation": 29,
+    "boot_count": 808,
+    "reset_reason": 2,
+    "cause": 0,
+    "detail": -1,
+    "isolation_confirmed": false,
+    "cleanup_error": 0,
+    "total_records": 9,
+    "data_hex": "4800000001f000a20300000028030000e000000002f016a200000000010000002504000009f010a15c00000001000000550c000006f00ba20000000000000000720c000007f00ba20000000000000000750c000006f00ba20000000000000000d02c000007f00ba20000000000000000d32c000006f00ba200000000000000000c2e000002f016a20100000002000000"
+  }
+}

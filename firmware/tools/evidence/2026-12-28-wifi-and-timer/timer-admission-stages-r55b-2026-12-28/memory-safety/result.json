@@ -1,0 +1,15 @@
+{
+  "scope": "Observer bounds only, generated timestamps NOT performance measurements",
+  "asan": "Runtime hung before a result; own child terminated after73s. No ASan PASS claimed. Compiler-inserted bounds traps avoid that host-runtime limitation.",
+  "runs": {
+    "bad": {
+      "exit_code": -5,
+      "compiler_bounds_trap": true
+    },
+    "fixed": {
+      "exit_code": 0,
+      "compiler_bounds_trap": false
+    }
+  },
+  "fixed_source_sha256": "4b87fc8e780bc73c79c2d5a9b869e91ba74dbd3831dfea2a14d982085d2e2412"
+}

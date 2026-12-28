@@ -1,0 +1,33 @@
+{
+  "fullTickProbe": {
+    "address": "0x40380598",
+    "bytes": 64,
+    "frame_bytes": 32
+  },
+  "hal_native_timer_sample": {
+    "address": "0x420f8c10",
+    "bytes": 847,
+    "frame_bytes": 144
+  },
+  "svc_time_now": {
+    "address": "0x4038e924",
+    "bytes": 60,
+    "frame_bytes": 32
+  },
+  "static_delta_bytes": 2296,
+  "original_tick_handler_called_exactly_once": true,
+  "sdkconfig_delta": {
+    "CONFIG_FREERTOS_TIMER_SERVICE_TASK_CORE_AFFINITY": [
+      "0x7FFFFFFF",
+      "0x0"
+    ],
+    "CONFIG_FREERTOS_TIMER_TASK_AFFINITY_CPU0": [
+      "n",
+      "y"
+    ],
+    "CONFIG_FREERTOS_TIMER_TASK_NO_AFFINITY": [
+      "y",
+      "n"
+    ]
+  }
+}
